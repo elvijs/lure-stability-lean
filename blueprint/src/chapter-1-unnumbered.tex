@@ -28,6 +28,35 @@
   modulus of one of its eigenvalues.
 \end{proof}
 
+\begin{lemma}[Trajectories of linear systems]
+  \label{lem:trajectory-exists-unique}
+  \uses{def:2.1.2}
+  \lean{LureStability.LinearSystem.existsUnique_trajectory}
+  \leanok
+  For $(A, B, C, D) \in \Sys(m, n, p; \F)$, every input $u$ and initial state $\xi$ determine
+  exactly one trajectory $(u, x, y) \in \Beh(A, B, C, D)$ with $x(0) = \xi$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Define $x$ by the recursion and $y$ by the output equation; any trajectory with the same
+  input and initial state agrees with them, by induction on $t$.
+\end{proof}
+
+\begin{lemma}[Variation of constants]
+  \label{lem:variation-of-constants}
+  \uses{def:2.1.2}
+  \lean{LureStability.LinearSystem.state_eq}
+  \leanok
+  If $(u, x, y) \in \Beh(A, B, C, D)$, then
+  $x(t) = A^t x(0) + \sum_{s=0}^{t-1} A^{t-1-s} B u(s)$ for all $t \in \N_0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Induction on $t$.
+\end{proof}
+
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
   \uses{def:3.1.1}
