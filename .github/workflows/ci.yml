@@ -26,11 +26,14 @@ jobs:
           done
           exit $status
       - uses: leanprover/lean-action@v1.7.1
-        env:
-          # leanchecker loads each module's full import environment; one thread keeps memory in bounds.
-          LEAN_NUM_THREADS: "1"
         with:
           build-args: "--wfail"
           axiom-audit: true
-          leanchecker: true
-          leanchecker-args: "LureStability"
+      - name: Re-check every module's declarations with Lean's kernel
+        # One leanchecker run per module: a single run over several modules crashes (exit 139).
+        run: |
+          for file in $(find LureStability -name '*.lean' | sort); do
+            module=$(echo "${file%.lean}" | tr / .)
+            echo "leanchecker ${module}"
+            lake env leanchecker "${module}"
+          done

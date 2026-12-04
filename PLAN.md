@@ -50,6 +50,7 @@ Stage 0.4 confirms these.
 - Vectors live in `EuclideanSpace 𝕜 (Fin n)`. Matrices are `Matrix (Fin p) (Fin m) 𝕜` with the L² operator norm (Mathlib's scoped `Matrix.Norms.L2Operator` instances).
 - Signals are sequences `ℕ → E`.
 - Every declaration lives in the `LureStability` namespace, which is what the axiom audit covers.
+- No module's name extends another's (`Foo/Basic.lean`, not `Foo.lean` next to `Foo/`), because the kernel re-check must run on one module at a time.
 - A matrix is Schur stable when its spectral radius over ℂ is less than 1. Stage 1.2 proves this equivalent to ‖Aᵗ‖ ≤ c·aᵗ for some c > 0 and a < 1.
 - Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1).
 - For stabilisable and detectable systems, S_C(G) = {K ∈ A_C(D) : A_K is Schur stable}. This agrees with Definition 3.2.1 by Lemma 3.2.2.
