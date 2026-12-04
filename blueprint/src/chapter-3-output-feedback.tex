@@ -85,7 +85,7 @@
 
 \begin{lemma}[p.~33]
   \label{lem:3.2.2}
-  \uses{def:2.1.1, def:2.2.2}
+  \uses{def:2.1.1, def:2.2.2, def:schur-stable}
   Let $(A, B, C, D)$ have transfer function $G$. Then $\sigma(A) \subseteq \Disc$ if and
   only if $(A, B, C, D)$ is stabilizable and detectable and $G \in \Hinf$.
 \end{lemma}
@@ -274,7 +274,7 @@
 
 \begin{definition}[Complex structured stability radius; p.~39]
   \label{def:3.2.14}
-  \uses{def:2.1.1}
+  \uses{def:2.1.1, def:schur-stable}
   For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with $\sigma(A) \subseteq \Disc$,
   $\rC(A; B, C) := \inf\{\norm{M} : M \in \C^{m \times p},\ \sigma(A + BMC) \not\subseteq \Disc\}$.
 \end{definition}
