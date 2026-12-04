@@ -1,0 +1,212 @@
+% Chapter 2 of the thesis: linear state-space systems, the bounded real lemma, output
+% injection and omega-limit sets.
+
+\chapter{Preliminaries}
+
+\section{Linear state-space systems}
+
+\begin{definition}[Linear systems; p.~19]
+  \label{def:2.1.1}
+  \uses{def:schur-stable}
+  A linear state-space system is a quadruple
+  $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
+  these form the set $\Sys(m, n, p; \F)$. Its transfer function is
+  $G(z) := C(zI - A)^{-1}B + D \in \F(z)^{p \times m}$. The system is controllable if
+  $\operatorname{rank} [B \; AB \; \cdots \; A^{n-1}B] = n$, observable if
+  $(A^*, C^*, B^*, D^*)$ is controllable, stabilizable if $\sigma(A + BM) \subseteq \Disc$ for
+  some $M \in \F^{m \times n}$, and detectable if $(A^*, C^*, B^*, D^*)$ is stabilizable.
+\end{definition}
+
+\begin{definition}[Behaviour; p.~19]
+  \label{def:2.1.2}
+  \uses{def:2.1.1}
+  The behaviour $\Beh(A, B, C, D)$ is the set of trajectories
+  $(u, x, y) \in (\F^m)^{\N_0} \times (\F^n)^{\N_0} \times (\F^p)^{\N_0}$ with
+  $x(t+1) = Ax(t) + Bu(t)$ and $y(t) = Cx(t) + Du(t)$ for all $t \in \N_0$.
+\end{definition}
+
+\section{Bounded real lemma}
+
+\begin{lemma}[p.~20]
+  \label{lem:2.2.1}
+  Let $P = P^* \in \F^{n \times n}$ be positive semi-definite and $V(\xi) := \ip{P\xi}{\xi}$.
+  Then $V^{-1}(0) = \ker P$, and there are a projection $\Pi$ with $\ker \Pi = \ker P$ and
+  $c > 0$ such that $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi \in \F^n$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~21: diagonalise $P$ by the spectral theorem and take $\Pi$ the orthogonal
+  projection onto $(\ker P)^\perp$.
+\end{proof}
+
+\begin{definition}[Hardy space; p.~21]
+  \label{def:2.2.2}
+  $\Hinf = \Hinf(\Ext, \C^{p \times m})$ is the space of bounded analytic
+  $F \colon \Ext \to \C^{p \times m}$, normed by $\Hnorm{F} := \sup_{z \in \Ext} \norm{F(z)}$.
+\end{definition}
+
+\begin{lemma}[Bounded real lemma, stabilizable and detectable systems; p.~22]
+  \label{lem:2.2.3}
+  \uses{def:2.1.1, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, $\Hnorm{G} \le 1$ and $\norm{G(z_0)} < 1$ for some $\abs{z_0} = 1$. Then
+  there are matrices $L$, $W$ and a positive semi-definite $P = P^* \in \F^{n \times n}$ with
+  \[
+    A^*PA - P + C^*C = -L^*L, \quad A^*PB + C^*D = -L^*W, \quad B^*PB + D^*D = I - W^*W.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.2.2}
+  Cited: Wimmer~[62, Theorem~5.3], which is complex; the thesis extends it to $\F = \R$ by
+  inspection (Finding~F3). Before citing it, the thesis notes $\sigma(A) \subseteq \Disc$,
+  which is Lemma~\ref{lem:3.2.2}. In Lean this is the named hypothesis
+  \texttt{BoundedRealLemma}.
+\end{proof}
+
+\begin{lemma}[Bounded real lemma, minimal systems; p.~22]
+  \label{lem:2.2.4}
+  \uses{def:2.1.1, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$ and $\Hnorm{G} \le 1$. Then there are $L$, $W$ and a positive semi-definite
+  $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}.
+\end{lemma}
+
+\begin{proof}
+  Cited: Haddad and Bernstein~[22, Lemma~3.1], which is real; the thesis extends it to
+  $\F = \C$ by inspection. In Lean this is part of the named hypothesis
+  \texttt{BoundedRealLemma}.
+\end{proof}
+
+\begin{lemma}[p.~23]
+  \label{lem:2.2.5}
+  \uses{def:2.1.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G \in \Hinf$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Then
+  there is a positive semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(x(t+1)) - V(x(t)) \le \norm{u(t)}^2 - \Hnorm{G}^{-2} \norm{y(t)}^2
+  \]
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$. Moreover there are a
+  projection $\Pi$ with $\ker \Pi \subseteq \ker C$ and $c > 0$ such that
+  $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.3, lem:2.2.1}
+  Thesis pp.~23--24: apply Lemma~\ref{lem:2.2.3} to $(A, \rho B, C, \rho D)$ with
+  $\rho := \Hnorm{G}^{-1}$, expand $V(x(t+1)) - V(x(t))$ with the bounded real equations,
+  and take $\Pi$ from Lemma~\ref{lem:2.2.1}.
+\end{proof}
+
+\begin{lemma}[p.~24]
+  \label{lem:2.2.6}
+  \uses{def:2.1.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and detectable with transfer
+  function $G \in \Hinf$. Then the conclusions of Lemma~\ref{lem:2.2.5} hold.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.4, lem:2.2.1}
+  The thesis omits the proof (``an almost identical line of reasoning''). Without the
+  assumption on the unit circle, Lemma~\ref{lem:2.2.3} does not apply. A route: apply
+  Lemma~\ref{lem:2.2.4} to the observable part of $(A, B, C, D)$ in a Kalman
+  decomposition, which is controllable and observable and has transfer function $G$, and
+  argue as in Lemma~\ref{lem:2.2.5}.
+\end{proof}
+
+\begin{definition}[Positive real; p.~25]
+  \label{def:2.2.7}
+  \uses{def:2.1.1}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$. Then $G$ is positive
+  real if $G(z)^* + G(z) \ge 0$ for every $z \in \Ext$ that is not a pole of $G$; strictly
+  positive real if $z \mapsto G(\rho z)$ is positive real for some $\rho > 1$; and strongly
+  positive real if it is strictly positive real and $D^* + D > 0$.
+\end{definition}
+
+\begin{lemma}[Positive real lemma; p.~25]
+  \label{lem:2.2.8}
+  \uses{def:2.2.7}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \R)$ be controllable and observable with transfer
+  function $G$. Then $G$ is positive real if and only if there are $L$, $W$ and a positive
+  definite $P = P^* \in \R^{n \times n}$ with
+  \[
+    A^*PA - P = -LL^*, \quad A^*PB - C^* = -LW, \quad D + D^* - B^*PB = W^*W.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Cited: [28]. In Lean this is the named hypothesis \texttt{PositiveRealLemma}, stated over
+  $\C$ because Lemmas~\ref{lem:2.2.9} and~\ref{lem:3.2.13} apply it to complex systems
+  (Finding~F6).
+\end{proof}
+
+\begin{lemma}[p.~25; proof in Appendix~A.1, p.~199]
+  \label{lem:2.2.9}
+  \uses{def:2.1.2, def:2.2.7}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ be controllable and observable with positive
+  real transfer function. Then there is a positive definite $P = P^*$ such that
+  $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(x(t+1)) \le V(x(t)) + \tfrac{1}{2} \bigl(\norm{u(t) + y(t)}^2 - \norm{u(t) - y(t)}^2\bigr)
+  \]
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.8}
+  Thesis p.~199: take $P$ from the positive real lemma and expand
+  $V(x(t+1)) - V(x(t))$. For $\F = \C$ this uses Lemma~\ref{lem:2.2.8} beyond its stated
+  real setting (Finding~F6).
+\end{proof}
+
+\begin{lemma}[p.~25]
+  \label{lem:2.2.10}
+  \uses{def:2.2.7, def:2.2.2}
+  Let $G \in \F(z)^{m \times m}$. Then $G$ is positive real if and only if $I + G$ is
+  invertible and $\Hnorm{(I - G)(I + G)^{-1}} \le 1$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~26: a direct computation with the Cayley transform
+  $F := (I - G)(I + G)^{-1}$, for which $G = (I - F)(I + F)^{-1}$.
+\end{proof}
+
+\section{Output injection}
+
+\begin{lemma}[p.~26]
+  \label{lem:2.3.1}
+  \uses{def:2.1.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable. Then there are a positive definite
+  $P = P^*$ and $\delta > 0$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(x(t+1)) - V(x(t)) \le -\delta \norm{x(t)}^2 + \norm{y(t)}^2 + \norm{u(t)}^2
+  \]
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~27: choose $H$ with $\sigma(A + HC) \subseteq \Disc$, solve the discrete
+  Lyapunov equation $(A + HC)^*Q(A + HC) - Q = -I$ with $Q > 0$, and estimate the cross
+  terms with Cauchy--Schwarz and Young's inequality.
+\end{proof}
+
+\section{$\omega$-limit set}
+
+\begin{definition}[$\omega$-limit set; p.~27]
+  \label{def:2.4.1}
+  For $v \in (\F^m)^{\N_0}$, $\Omega_v$ is the set of $\xi \in \F^m$ such that
+  $v(t_j) \to \xi$ along some sequence $t_j \to \infty$. For nonempty $S \subseteq \F^m$,
+  $\operatorname{dist}(\xi, S) := \inf_{\mu \in S} \norm{\xi - \mu}$.
+\end{definition}
+
+\begin{lemma}[p.~28]
+  \label{lem:2.4.2}
+  \uses{def:2.4.1}
+  If $v \in (\F^m)^{\N_0}$ is bounded, then $\Omega_v$ is nonempty and
+  $\operatorname{dist}(v(t), \Omega_v) \to 0$ as $t \to \infty$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~28: the Bolzano--Weierstrass theorem, twice.
+\end{proof}

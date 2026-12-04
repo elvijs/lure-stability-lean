@@ -1,0 +1,353 @@
+% Chapter 3 of the thesis: linear output feedback, the loop shift, stabilizing feedback
+% matrices and the ball condition.
+
+\chapter{Stabilization by linear output feedback}
+
+\section{Linear output feedback}
+
+\begin{definition}[Admissible output feedback; p.~30]
+  \label{def:3.1.1}
+  \uses{def:2.1.1}
+  For $(A, B, C, D) \in \Sys(m, n, p; \F)$,
+  $\AC(D) := \{K \in \F^{m \times p} : \det(I_p - DK) \ne 0\}$. Lean takes $K$ complex for
+  both fields (Finding~F1).
+\end{definition}
+
+\begin{lemma}[p.~30]
+  \label{lem:3.1.2}
+  \uses{def:3.1.1}
+  For $D \in \F^{p \times m}$ and $K \in \F^{m \times p}$, $\det(I_p - DK) \ne 0$ if and
+  only if $\det(I_m - KD) \ne 0$. In particular $K \in \AC(D)$ if and only if
+  $D \in \AC(K)$.
+\end{lemma}
+
+\begin{proof}
+  Sylvester's determinant theorem (thesis p.~30).
+\end{proof}
+
+\begin{lemma}[p.~30]
+  \label{lem:3.1.3}
+  \uses{def:3.1.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \AC(D)$. Then $I_p - GK$ and $I_m - KG$ are invertible in the rational matrices,
+  and $(I_p - GK)^{-1}G = G(I_m - KG)^{-1}$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.2}
+  Thesis p.~30: invertibility from $\det(I_p - G(\infty)K) \ne 0$ and
+  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$.
+\end{proof}
+
+\begin{lemma}[Loop shift lemma; p.~31]
+  \label{lem:3.1.4}
+  \uses{def:2.1.2, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \AC(D)$.
+  \begin{enumerate}
+    \item[(a)] $(u, x, y) \in \Beh(A, B, C, D)$ if and only if
+      $(u - Ky, x, y) \in \Beh(A_K, B_K, C_K, D_K)$.
+    \item[(b)] The transfer function of $(A_K, B_K, C_K, D_K)$ is $G^K$.
+    \item[(c)] $(A, B, C, D)$ is stabilizable and detectable if and only if
+      $(A_K, B_K, C_K, D_K)$ is.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.2, lem:3.1.3}
+  Thesis pp.~31--32: (a) by solving the output equation for $y$; (b) by a computation
+  using Lemmas~\ref{lem:3.1.2} and~\ref{lem:3.1.3}; (c) by the Hautus test, using
+  $B_K = B(I_m - KD)^{-1}$.
+\end{proof}
+
+\begin{lemma}[p.~32]
+  \label{lem:3.1.5}
+  \uses{def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, let
+  $K \in \AC(D)$ and $M \in \F^{m \times p}$. Then $M \in \AC(D^K)$ if and only if
+  $K + M \in \AC(D)$, and then $(G^K)^M = G^{K+M}$.
+\end{lemma}
+
+\begin{proof}
+  Thesis pp.~32--33: $(I - DK)^{-1}(I - DK - DM) = I - D^K M$, and a similar identity for
+  $G$.
+\end{proof}
+
+\section{Stabilization by linear output feedback}
+
+\begin{definition}[Stabilizing output feedback; p.~33]
+  \label{def:3.2.1}
+  \uses{def:loop-shift, def:2.2.2}
+  For $(A, B, C, D) \in \Sys(m, n, p; \F)$ with transfer function $G$,
+  $\SC(G) := \{K \in \AC(D) : G^K \in \Hinf\}$. Lean takes $K$ complex for both fields
+  (Finding~F1).
+\end{definition}
+
+\begin{lemma}[p.~33]
+  \label{lem:3.2.2}
+  \uses{def:2.1.1, def:2.2.2, def:schur-stable}
+  Let $(A, B, C, D)$ have transfer function $G$. Then $\sigma(A) \subseteq \Disc$ if and
+  only if $(A, B, C, D)$ is stabilizable and detectable and $G \in \Hinf$.
+\end{lemma}
+
+\begin{proof}
+  Cited: [42, Theorem~2]. In Lean this is the named hypothesis
+  \texttt{StableIffStabilisableDetectableHInf}.
+\end{proof}
+
+\begin{lemma}[p.~34]
+  \label{lem:3.2.3}
+  \uses{def:2.1.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G \in \Hinf$. Then there are $c > 0$ and $a \in (0, 1)$ with
+  $\norm{x(t)} \le c a^t \norm{x(0)} + c \max_{0 \le s \le t} \norm{u(s)}$ for all
+  $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.2.2}
+  Thesis p.~34: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and
+  $x(t) = A^t x(0) + \sum_{s < t} A^{t-1-s} B u(s)$.
+\end{proof}
+
+\begin{lemma}[p.~34]
+  \label{lem:3.2.4}
+  Let $D \in \F^{p \times m} \setminus \{0\}$.
+  \begin{enumerate}
+    \item[(a)] If $M \in \F^{m \times p}$ and $\det(I_p - DM) = 0$, then
+      $\norm{D} \ge 1/\norm{M}$.
+    \item[(b)] There is $M \in \F^{m \times p}$ with $\norm{D} = 1/\norm{M}$ and
+      $\det(I_p - DM) = 0$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Thesis pp.~34--35: (a) from $DM\xi = \xi$ for some $\xi \ne 0$; (b) with
+  $M := \norm{D}^{-2} \xi\xi^* D^*$ for a unit vector $\xi$ with $\norm{D\xi} = \norm{D}$.
+\end{proof}
+
+\begin{lemma}[p.~35]
+  \label{lem:3.2.5}
+  \uses{def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \AC(D)$. Then $\SC(G) + \{-K\} = \SC(G^K)$ (Minkowski sum).
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.5}
+  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}.
+\end{proof}
+
+\begin{corollary}[p.~35]
+  \label{cor:3.2.6}
+  \uses{def:3.2.1}
+  With $G$ as above and $K \in \F^{m \times p}$:
+  $\BC(K, r) \subseteq \SC(G)$ if and only if $\BC(0, r) \subseteq \SC(G^K)$.
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:3.2.5}
+  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35).
+\end{proof}
+
+\begin{lemma}[p.~35]
+  \label{lem:3.2.7}
+  \uses{def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \F^{m \times p}$ and $r > 0$. Then $\BC(K, r) \subseteq \SC(G)$ if and only if
+  $\Hnorm{G^K} \le 1/r$.
+\end{lemma}
+
+\begin{proof}
+  \uses{cor:3.2.6, lem:3.2.4}
+  Thesis p.~36: Corollary~\ref{cor:3.2.6} reduces to $K = 0$, and Lemma~\ref{lem:3.2.4}
+  gives both directions.
+\end{proof}
+
+\begin{lemma}[p.~37]
+  \label{lem:3.2.8}
+  \uses{def:2.1.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
+  and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. Then there is a positive
+  semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(x(t+1)) - V(x(t)) \le \norm{u(t) - Ky(t)}^2 - r^2 \norm{y(t)}^2
+  \]
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$. Moreover there are a
+  projection $\Pi$ with $\ker \Pi \subseteq \ker C$ and $c > 0$ such that
+  $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5}
+  Thesis p.~37: the loop-shifted system is stabilizable and detectable
+  (Lemma~\ref{lem:3.1.4}~(c)) and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), so
+  Lemma~\ref{lem:2.2.5} applies to it; Lemma~\ref{lem:3.1.4}~(a) transfers the estimate to
+  $(A, B, C, D)$.
+\end{proof}
+
+\begin{lemma}[p.~37]
+  \label{lem:3.2.9}
+  \uses{def:2.1.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
+  $r > 0$. Then there is a positive definite $P = P^*$ satisfying the estimate of
+  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.4}
+  The thesis omits the proof (``similarly''). A route: argue as for
+  Lemma~\ref{lem:3.2.8} with Lemma~\ref{lem:2.2.4} in place of Lemma~\ref{lem:2.2.3}.
+  This needs the loop-shifted system to be controllable and observable, which
+  Lemma~\ref{lem:3.1.4}~(c) does not state; the same Hautus argument, run over all
+  $\lambda \in \C$, gives it. Observability makes $P$ positive definite, so $\Pi = I$.
+\end{proof}
+
+\begin{lemma}[p.~38]
+  \label{lem:3.2.10}
+  \uses{def:2.2.7, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
+  $\lambda \in \C \setminus \{0\}$ with $\lambda I \in \AC(D)$. Then
+  $\Hnorm{G} \le 1/\abs{\lambda}$ if and only if $I + 2\lambda G^{\lambda I}$ is positive
+  real.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.10}
+  Thesis p.~38: apply Lemma~\ref{lem:2.2.10} to
+  $F := (I + \lambda G)(I - \lambda G)^{-1} = I + 2\lambda G^{\lambda I}$.
+\end{proof}
+
+\begin{corollary}[p.~38]
+  \label{cor:3.2.11}
+  \uses{def:2.2.7, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
+  $K \in \AC(D)$ be square. Then $\Hnorm{KG} \le 1$ if and only if $I + 2KG^K$ is
+  positive real.
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:2.2.10}
+  The thesis gives no proof (``the same technique''): apply Lemma~\ref{lem:2.2.10} to
+  $(I + KG)(I - KG)^{-1} = I + 2KG^K$.
+\end{proof}
+
+\begin{proposition}[p.~38]
+  \label{prop:3.2.12}
+  \uses{def:3.2.1, def:2.2.7}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$, let $r > 0$ and
+  $K \in \F^{m \times m}$. The following are equivalent:
+  (a) $\BC(K, r) \subseteq \SC(G)$;
+  (b) $\Hnorm{G^K} \le 1/r$;
+  (c) there is $\lambda \in \C$ with $\abs{\lambda} = r$, $\lambda I + K \in \AC(D)$ and
+  $I + 2\lambda G^{\lambda I + K}$ positive real.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:3.2.7, lem:3.2.10, lem:3.1.5}
+  Thesis p.~39: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}; (a)$\Leftrightarrow$(c)
+  by Lemmas~\ref{lem:3.2.10} and~\ref{lem:3.1.5}, choosing $\lambda$ off the finitely many
+  zeros of $\det(I - \lambda D^K)$.
+\end{proof}
+
+\begin{lemma}[p.~39; proof in Appendix~A.1, p.~201]
+  \label{lem:3.2.13}
+  \uses{def:2.1.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \R)$ be controllable and observable with transfer
+  function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times m}$ and
+  $r > 0$. Then there is a positive definite $P = P^*$ satisfying the estimate of
+  Lemma~\ref{lem:3.2.8}.
+\end{lemma}
+
+\begin{proof}
+  \uses{prop:3.2.12, lem:A.1.3, lem:2.2.9}
+  Thesis p.~201: Proposition~\ref{prop:3.2.12} gives $\lambda$ with
+  $I + 2\lambda G^{\lambda I + K}$ positive real; Lemma~\ref{lem:A.1.3} realises it by a
+  controllable and observable system whose trajectories correspond to those of
+  $(A, B, C, D)$; the quadratic form of Lemma~\ref{lem:2.2.9} then gives the estimate. The
+  thesis cites Lemma~\ref{lem:2.2.8} at this step, but the inequality it uses is that of
+  Lemma~\ref{lem:2.2.9}. The realisation is complex because $\lambda$ is (Finding~F6).
+  The thesis notes that nothing later uses this lemma.
+\end{proof}
+
+\begin{definition}[Complex structured stability radius; p.~39]
+  \label{def:3.2.14}
+  \uses{def:2.1.1, def:schur-stable}
+  For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with $\sigma(A) \subseteq \Disc$,
+  $\rC(A; B, C) := \inf\{\norm{M} : M \in \C^{m \times p},\ \sigma(A + BMC) \not\subseteq \Disc\}$.
+\end{definition}
+
+\begin{proposition}[p.~40]
+  \label{prop:3.2.15}
+  \uses{def:3.2.14, def:2.2.2}
+  Let $(A, B, C, 0) \in \Sys(m, n, p; \C)$ have transfer function $G$. Then
+  $\rC(A; B, C) = \Hnorm{G}^{-1}$. (Definition~\ref{def:3.2.14} requires
+  $\sigma(A) \subseteq \Disc$; Finding~F5.)
+\end{proposition}
+
+\begin{proof}
+  Cited: Hinrichsen and Pritchard~[27, Proposition~2.1]. The plan proves it in Stage~5.4.
+\end{proof}
+
+\begin{corollary}[p.~40]
+  \label{cor:3.2.16}
+  \uses{def:3.2.1, def:3.2.14}
+  Let $(A, B, C, 0) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \F^{m \times p}$. The following are equivalent:
+  (a) $\BC(K, r) \subseteq \SC(G)$;
+  (b) $\Hnorm{G^K} \le 1/r$;
+  (c) $\rC(A_K; B_K, C_K) \ge r$.
+  Part (c) needs $\sigma(A_K) \subseteq \Disc$, which the formal statement obtains by
+  assuming $(A, B, C, 0)$ stabilizable and detectable (Finding~F5).
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:3.2.7, prop:3.2.15, lem:3.1.4, lem:3.2.2}
+  The thesis gives no proof: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}, and
+  (b)$\Leftrightarrow$(c) is Proposition~\ref{prop:3.2.15} for the loop-shifted system,
+  whose transfer function is $G^K$ and whose state matrix is stable by
+  Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}.
+\end{proof}
+
+\begin{corollary}[p.~40]
+  \label{cor:3.2.17}
+  \uses{def:3.2.1, def:3.2.14}
+  For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with transfer function $G$,
+  $\rC(A; B, C) = \sup\{r \ge 0 : \BC(0, r) \subseteq \SC(G)\}$. The thesis writes
+  $\BC(K, r)$ with $K$ unbound, and $\rC$ needs $\sigma(A) \subseteq \Disc$ (Finding~F5).
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:3.2.15, lem:3.2.7}
+  The thesis gives no proof: Proposition~\ref{prop:3.2.15} and Lemma~\ref{lem:3.2.7} with
+  $K = 0$.
+\end{proof}
+
+\begin{lemma}[p.~40; also Appendix~A.1, p.~202]
+  \label{lem:3.2.18}
+  \uses{def:3.2.1}
+  $\SC(G)$ is open in $\C^{m \times p}$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.2.7}
+  Thesis pp.~40 and~202: for $M \in \SC(G)$, Lemma~\ref{lem:3.2.7} gives
+  $\BC(M, \Hnorm{G^M}^{-1}) \subseteq \SC(G)$.
+\end{proof}
+
+\begin{lemma}[p.~40; proof in Appendix~A.1, p.~201]
+  \label{lem:3.2.19}
+  \uses{def:3.2.1, def:2.2.7}
+  Let $G \in \F(z)^{m \times m}$ and
+  $\mathbb{M} := \{K \in \C^{m \times m} : K + K^* \text{ is negative definite}\}$. Then
+  $\mathbb{M} \subseteq \SC(G)$ if and only if $G$ is positive real.
+\end{lemma}
+
+\begin{proof}
+  \uses{prop:3.2.12, lem:2.2.10}
+  Thesis pp.~201--202: $\mathbb{M} = \bigcup_{r > 0} \BC(-rI, r)$; $G$ is positive real if
+  and only if $2rG + I$ is for every $r > 0$; then Proposition~\ref{prop:3.2.12} and
+  Lemma~\ref{lem:2.2.10}. The thesis notes that nothing later uses this lemma.
+\end{proof}

@@ -1,0 +1,23 @@
+% Web version of the blueprint, built with `leanblueprint web` (plasTeX).
+%
+% The report class gives chapters, so items are numbered chapter.section.item as in the thesis.
+% All sources sit in this directory: plasTeX finds files in subdirectories only through
+% kpsewhich, which needs a TeX installation.
+
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[dep_graph, thms=definition+lemma+proposition+theorem+corollary+example]{blueprint}
+
+\input{macros}
+
+\github{https://github.com/elvijs/lure-stability-lean}
+
+\title{Absolute stability and input-to-state stability of Lur'e systems:\\ a Lean blueprint of Part I}
+\author{After the PhD thesis of Elvijs Sarkans (University of Bath, 2014)}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

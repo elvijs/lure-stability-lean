@@ -1,0 +1,43 @@
+% Theorem environments and notation shared by the blueprint's chapters.
+%
+% Every theorem-like environment shares one counter, numbered within sections. With the
+% blueprint's chapters and sections laid out as in the thesis, each item then gets its
+% thesis number. blueprint/check_numbering.py checks this after every build.
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+% Fields, sets and spaces
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Disc}{\mathbb{D}}
+\newcommand{\Ext}{\mathbb{E}}
+\newcommand{\Hinf}{H^\infty}
+
+% Linear systems and feedback
+\newcommand{\Sys}{\Sigma}
+\newcommand{\Beh}{\mathfrak{B}}
+\newcommand{\AC}{\mathbb{A}_{\mathbb{C}}}
+\newcommand{\SC}{\mathbb{S}_{\mathbb{C}}}
+\newcommand{\BC}{\mathbb{B}_{\mathbb{C}}}
+\newcommand{\rC}{r_{\mathbb{C}}}
+
+% Comparison functions
+\newcommand{\Kc}{\mathcal{K}}
+\newcommand{\Kinf}{\mathcal{K}_\infty}
+\newcommand{\KL}{\mathcal{KL}}
+\newcommand{\id}{\mathrm{id}}
+
+% Norms and inner products
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\Hnorm}[1]{\lVert #1 \rVert_{H^\infty}}
