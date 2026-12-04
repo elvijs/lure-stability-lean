@@ -8,6 +8,7 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
+  \lean{LureStability.LinearSystem}
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -20,6 +21,8 @@
 \begin{definition}[Behaviour; p.~19]
   \label{def:2.1.2}
   \uses{def:2.1.1}
+  \lean{LureStability.LinearSystem.behaviour}
+  \leanok
   The behaviour $\Beh(A, B, C, D)$ is the set of trajectories
   $(u, x, y) \in (\F^m)^{\N_0} \times (\F^n)^{\N_0} \times (\F^p)^{\N_0}$ with
   $x(t+1) = Ax(t) + Bu(t)$ and $y(t) = Cx(t) + Du(t)$ for all $t \in \N_0$.
