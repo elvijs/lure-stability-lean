@@ -37,6 +37,15 @@ jobs:
             echo "leanchecker ${module}"
             lake env leanchecker "${module}"
           done
+      - name: Check that the Lean names in the blueprint exist
+        run: |
+          {
+            echo "import LureStability"
+            grep -oh '\\lean{[^}]*}' blueprint/src/*.tex | sed -e 's/^\\lean{//' -e 's/}$//' |
+              tr ',' '\n' | sed -e 's/^ *//' -e 's/ *$//' -e '/^$/d' -e 's/^/#check @/'
+          } > BlueprintNames.lean
+          cat BlueprintNames.lean
+          lake env lean BlueprintNames.lean
 
   blueprint:
     name: Blueprint
