@@ -1,8 +1,32 @@
-% Chapter 1: what the thesis defines in running text without a number.
+% Chapter 1: what has no thesis number. These are definitions that the thesis gives in running
+% text, and auxiliary results of the formalisation.
 
-\chapter{Definitions without a thesis number}
+\chapter{Material without a thesis number}
 
-\section{Definitions}
+\section{Definitions and auxiliary results}
+
+\begin{definition}[Schur stability; the thesis writes $\sigma(A) \subseteq \Disc$]
+  \label{def:schur-stable}
+  \lean{LureStability.SchurStable, LureStability.toComplex}
+  \leanok
+  A matrix $A \in \F^{n \times n}$ is Schur stable if its spectral radius, as a matrix over
+  $\C$, is less than $1$.
+\end{definition}
+
+\begin{lemma}[Schur stability by eigenvalues]
+  \label{lem:schur-stable-iff}
+  \uses{def:schur-stable}
+  \lean{LureStability.schurStable_iff}
+  \leanok
+  A matrix $A \in \F^{n \times n}$ is Schur stable if and only if $\sigma(A) \subseteq \Disc$,
+  where $\sigma(A)$ is the set of complex eigenvalues of $A$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The spectrum of a matrix is finite, so if it is nonempty, the spectral radius is the
+  modulus of one of its eigenvalues.
+\end{proof}
 
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
