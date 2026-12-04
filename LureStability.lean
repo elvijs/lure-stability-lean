@@ -1,4 +1,6 @@
-import LureStability.Basic
+module
+
+public import LureStability.Basic
 
 /-!
 # LureStability

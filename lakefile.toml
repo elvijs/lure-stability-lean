@@ -8,6 +8,8 @@ pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+# Mathlib's header linter requires a copyright and licence header, and this repository has no licence.
+weak.linter.style.header = false
 maxSynthPendingDepth = 3
 
 [[require]]
