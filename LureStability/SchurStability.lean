@@ -2,7 +2,7 @@ module
 
 public import LureStability.Conventions
 public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.LinearAlgebra.Eigenspace.Matrix
 
 /-!
 # Schur stability by norm bounds
@@ -49,16 +49,6 @@ theorem norm_le_norm_map_toComplex {m p : ℕ} (M : Matrix (Fin p) (Fin m) 𝕜)
   rw [hMx, ← hx]
   exact norm_toEuclideanLin_apply_le _ x'
 
-/-- Every complex eigenvalue of a matrix has an eigenvector. -/
-theorem exists_mulVec_eq_smul_of_mem_spectrum {n : ℕ} {M : Matrix (Fin n) (Fin n) ℂ} {z : ℂ}
-    (hz : z ∈ spectrum ℂ M) : ∃ v : Fin n → ℂ, v ≠ 0 ∧ M *ᵥ v = z • v := by
-  rw [spectrum.mem_iff, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, not_not] at hz
-  obtain ⟨v, hv0, hv⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hz
-  refine ⟨v, hv0, ?_⟩
-  rw [Matrix.sub_mulVec, Algebra.algebraMap_eq_smul_one, Matrix.smul_mulVec, Matrix.one_mulVec,
-    sub_eq_zero] at hv
-  exact hv.symm
-
 /-- Schur stability means geometric decay of the powers: `‖Aᵗ‖ ≤ c aᵗ` for some `c > 0` and
 `a ∈ (0, 1)`. -/
 theorem schurStable_iff_norm_pow_le {n : ℕ} {A : Matrix (Fin n) (Fin n) 𝕜} :
@@ -79,14 +69,12 @@ theorem schurStable_iff_norm_pow_le {n : ℕ} {A : Matrix (Fin n) (Fin n) 𝕜} 
   · rintro ⟨c, hc, a, ⟨ha0, ha1⟩, hbound⟩
     rw [schurStable_iff]
     intro z hz
-    obtain ⟨v, hv0, hv⟩ := exists_mulVec_eq_smul_of_mem_spectrum hz
-    have hpow : ∀ t, A.map (toComplex 𝕜) ^ t *ᵥ v = z ^ t • v := by
-      intro t
-      induction t with
-      | zero => simp
-      | succ t ih =>
-        rw [pow_succ, ← Matrix.mulVec_mulVec, hv, Matrix.mulVec_smul, ih, smul_smul, pow_succ']
-    obtain ⟨j, hj⟩ := Function.ne_iff.mp hv0
+    rw [← Matrix.spectrum_toLin'] at hz
+    obtain ⟨v, hv⟩ := (Module.End.HasEigenvalue.of_mem_spectrum hz).exists_hasEigenvector
+    have hpow (t : ℕ) : A.map (toComplex 𝕜) ^ t *ᵥ v = z ^ t • v := by
+      rw [← Matrix.toLinAlgEquiv'_apply, map_pow]
+      exact hv.pow_apply t
+    obtain ⟨j, hj⟩ := Function.ne_iff.mp hv.2
     have : Nonempty (Fin n) := ⟨j⟩
     obtain ⟨i, hi⟩ := Finite.exists_max fun k ↦ ‖v k‖
     have hvi : 0 < ‖v i‖ := (norm_pos_iff.mpr hj).trans_le (hi j)
