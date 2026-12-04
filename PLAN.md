@@ -1,6 +1,6 @@
 # Formalisation plan
 
-Source: Elvijs Sarkans, *Absolute stability and input-to-state stability of Lur'e systems*, PhD thesis, University of Bath (submitted June 2014, corrected October 2014). It has 222 pages and 228 numbered definitions, results and examples. This file uses the thesis's numbering throughout.
+Source: Elvijs Sarkans, *Absolute stability and input-to-state stability of Lur'e systems*, PhD thesis, University of Bath (submitted June 2014, corrected October 2014), in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf). It has 222 pages and 228 numbered definitions, results and examples. This file uses the thesis's numbering throughout.
 
 ## Scope
 

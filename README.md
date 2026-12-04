@@ -4,6 +4,8 @@ A Lean 4 formalisation of the PhD thesis *Absolute stability and input-to-state 
 
 The thesis studies Lur'e systems: a linear system in feedback with a static nonlinearity. It proves Aizerman-type absolute stability and input-to-state stability (ISS) criteria in discrete time (Part I), in continuous time (Part II) and for input–output systems (Part III).
 
+The thesis is in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf). It is the corrected version from October 2014, and the formalisation follows its numbering.
+
 ## Status
 
 Planning. [PLAN.md](PLAN.md) has the staged plan, the conventions, the cited results carried as named hypotheses, and the issues found in the thesis so far. Nothing has been formalised yet.
