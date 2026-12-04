@@ -1,6 +1,6 @@
 module
 
-public import LureStability.Basic
+public import LureStability.Conventions
 
 /-!
 # LureStability
