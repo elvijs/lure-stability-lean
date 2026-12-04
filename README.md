@@ -1,3 +1,22 @@
 # lure-stability-lean
 
 A Lean 4 formalisation of the PhD thesis *Absolute stability and input-to-state stability of Lur'e systems* (Elvijs Sarkans, University of Bath, 2014).
+
+The thesis studies Lur'e systems: a linear system in feedback with a static nonlinearity. It proves Aizerman-type absolute stability and input-to-state stability (ISS) criteria in discrete time (Part I), in continuous time (Part II) and for input–output systems (Part III).
+
+The thesis is in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf). It is the corrected version from October 2014, and the formalisation follows its numbering.
+
+## Status
+
+Planning. [PLAN.md](PLAN.md) has the staged plan, the conventions, the cited results carried as named hypotheses, and the issues found in the thesis so far. Nothing has been formalised yet.
+
+## How verification works
+
+Every stage of the plan is one pull request. A stage is done when:
+
+- CI builds the project with `lake build` against a pinned Mathlib;
+- there is no `sorry` outside files marked as work in progress;
+- the axioms report for its headline results lists only `propext`, `Classical.choice` and `Quot.sound`;
+- any new definition or headline statement comes with a statement card (the thesis wording next to the Lean statement), approved by Elvijs in review.
+
+Lean checks the proofs. The statement cards are the human check that each Lean statement says what the thesis says.
