@@ -1,0 +1,21 @@
+name = "LureStability"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LureStability"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+# Mathlib's header linter requires a copyright and licence header, and this repository has no licence.
+weak.linter.style.header = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LureStability"

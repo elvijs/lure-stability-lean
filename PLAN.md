@@ -73,7 +73,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 | Stage | Content | Status |
 |---|---|---|
-| 0.1 | Lean project pinned to a Mathlib release; CI workflow running `lake build`; a stub module. | todo |
+| 0.1 | Lean project pinned to a Mathlib release; CI workflow running `lake build`; a stub module. | done |
 | 0.2 | CI gates: no `sorry` outside the work-in-progress list; axioms audit. Extra artefact: a deliberately bad commit fails CI and is then reverted. | todo |
 | 0.3 | Blueprint skeleton: the 87 Part I items and their dependencies. Extra artefact: a dependency graph that Elvijs checks against the thesis. | todo |
 | 0.4 | Conventions module, with a statement card for the conventions above. | todo |

@@ -8,7 +8,16 @@ The thesis is in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf
 
 ## Status
 
-Planning. [PLAN.md](PLAN.md) has the staged plan, the conventions, the cited results carried as named hypotheses, and the issues found in the thesis so far. Nothing has been formalised yet.
+[PLAN.md](PLAN.md) tracks progress stage by stage. It also has the conventions, the cited results carried as named hypotheses, and the issues found in the thesis so far.
+
+## Building locally
+
+Install Lean with [elan](https://github.com/leanprover/elan), then run:
+
+```sh
+lake exe cache get   # download Mathlib's compiled files
+lake build
+```
 
 ## How verification works
 
