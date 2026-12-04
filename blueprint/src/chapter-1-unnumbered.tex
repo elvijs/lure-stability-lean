@@ -48,6 +48,24 @@
   $\sigma(A) \subseteq \Disc$.
 \end{proof}
 
+\begin{lemma}[Discrete Lyapunov equation]
+  \label{lem:discrete-lyapunov}
+  \uses{def:schur-stable}
+  \lean{LureStability.exists_posDef_lyapunov_of_schurStable,
+    LureStability.exists_lyapunov_of_schurStable}
+  \leanok
+  If $A \in \F^{n \times n}$ is Schur stable, there is a positive definite $Q = Q^*$ with
+  $A^* Q A - Q = -I$. Moreover $Q$ can be chosen with $\norm{x}^2 \le \ip{Qx}{x}$ for all
+  $x \in \F^n$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-norm-pow}
+  \leanok
+  $Q := \sum_{t=0}^\infty (A^t)^* A^t$ converges because $\norm{A^t} \le c a^t$, satisfies
+  $A^* Q A = Q - I$ by shifting the index, and $\ip{Qx}{x} = \sum_t \norm{A^t x}^2 \ge \norm{x}^2$.
+\end{proof}
+
 \begin{lemma}[Trajectories of linear systems]
   \label{lem:trajectory-exists-unique}
   \uses{def:2.1.2}
