@@ -10,8 +10,17 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build and check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1.7.1
+        env:
+          # leanchecker loads each module's full import environment; one thread keeps memory in bounds.
+          LEAN_NUM_THREADS: "1"
+        with:
+          build-args: "--wfail"
+          mk_all-check: true
+          axiom-audit: true
+          leanchecker: true
+          leanchecker-args: "LureStability"
