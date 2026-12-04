@@ -8,7 +8,8 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
-  \lean{LureStability.LinearSystem}
+  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
+    LureStability.LinearSystem.Detectable}
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -180,6 +181,8 @@
 \begin{lemma}[p.~26]
   \label{lem:2.3.1}
   \uses{def:2.1.2}
+  \lean{LureStability.LinearSystem.exists_lyapunov_of_detectable}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable. Then there are a positive definite
   $P = P^*$ and $\delta > 0$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
   \[
@@ -189,8 +192,10 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:discrete-lyapunov}
-  Thesis p.~27: choose $H$ with $\sigma(A + HC) \subseteq \Disc$, solve the discrete
+  \uses{lem:discrete-lyapunov, lem:detectable-output-injection}
+  \leanok
+  Thesis p.~27: choose $H \in \F^{n \times p}$ with $\sigma(A + HC) \subseteq \Disc$ (the thesis
+  writes $\F^{n \times m}$; Finding~F11), solve the discrete
   Lyapunov equation $(A + HC)^*Q(A + HC) - Q = -I$ with $Q > 0$, and estimate the cross
   terms with Cauchy--Schwarz and Young's inequality.
 \end{proof}
