@@ -1,10 +1,10 @@
 # Formalisation plan
 
-Source: Elvijs Sarkans, *Absolute stability and input-to-state stability of Lur'e systems*, PhD thesis, University of Bath (submitted June 2014, corrected October 2014), in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf). It has 222 pages and 228 numbered definitions, results and examples. This file uses the thesis's numbering throughout.
+Source: Elvijs Sarkans, *Absolute stability and input-to-state stability of Lur'e systems*, PhD thesis, University of Bath (submitted June 2014, corrected October 2014), in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf). It has 222 pages. This file uses the thesis's numbering throughout.
 
 ## Scope
 
-Part I (discrete time, Chapters 2–6, 87 numbered items) comes first and is planned in detail below. Parts II and III, and proofs of the results the thesis cites, are later blocks. They get detailed stages once Part I is done.
+Part I (discrete time, Chapters 2–6) comes first and is planned in detail below. It has 84 numbered items, all in Chapters 2–5, and its proofs also use Lemmas A.1.1–A.1.3 of Appendix A.1. The [blueprint](blueprint/) lists them with their dependencies. Parts II and III, and proofs of the results the thesis cites, are later blocks. They get detailed stages once Part I is done.
 
 ## Ground rules
 
@@ -22,6 +22,7 @@ A stage is done when its pull request is merged with all of the following:
 - CI's axiom audit passes: every declaration in the `LureStability` namespace depends only on `propext`, `Classical.choice` and `Quot.sound`. This catches `sorry`, `native_decide` and home-made axioms, including ones reached through imports.
 - CI's kernel re-check passes: `leanchecker` replays every declaration in the `LureStability` modules through Lean's kernel.
 - Every Lean file is imported by `LureStability.lean`, so none escapes these checks. CI checks this too.
+- CI builds the blueprint without warnings and checks that its entries carry the thesis's numbers.
 - For stages that add definitions or headline statements: Elvijs has approved the statement card. A statement card puts the thesis wording next to the Lean statement and lists any deviation.
 - From Stage 0.3: the blueprint marks the stage's items as stated or proved.
 
@@ -60,7 +61,7 @@ Stage 0.4 confirms these.
 | Name | Thesis | Used by | Plan |
 |---|---|---|---|
 | `BoundedRealLemma` | Lemmas 2.2.3 and 2.2.4, citing Wimmer [62, Thm 5.3] and Haddad–Bernstein [22, Lemma 3.1] | Lemmas 2.2.5, 2.2.6, 3.2.8, 3.2.9 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. A proof is a later block. |
-| `PositiveRealLemma` | Lemma 2.2.8, citing [28] | Lemmas 2.2.9 and 3.2.13, which nothing later uses | Optional. |
+| `PositiveRealLemma` | Lemma 2.2.8, citing [28] | Lemmas 2.2.9 and 3.2.13, which nothing later uses | Optional. Stated over ℂ (Finding F6). |
 | `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | A proof is a later block. |
 
 Two further cited results are planned as theorems rather than hypotheses:
@@ -78,7 +79,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 |---|---|---|
 | 0.1 | Lean project pinned to a Mathlib release; CI workflow running `lake build`; a stub module. | done |
 | 0.2 | CI gates: warnings fail the build; axiom audit; kernel re-check with `leanchecker`; every file imported. Extra artefact: deliberately bad commits (one with `sorry`, one with a home-made axiom) fail CI and are then reverted. | done |
-| 0.3 | Blueprint skeleton: the 87 Part I items and their dependencies. Extra artefact: a dependency graph that Elvijs checks against the thesis. | todo |
+| 0.3 | Blueprint skeleton: the 84 Part I items, Lemmas A.1.1–A.1.3, the definitions the thesis does not number, and their dependencies. Extra artefact: a dependency graph that Elvijs checks against the thesis. | done |
 | 0.4 | Conventions module, with a statement card for the conventions above. | todo |
 
 ### Phase 1: Linear systems, time domain only
@@ -116,7 +117,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | todo |
 | 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | todo |
 | 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | todo |
-| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
+| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
 
 ### Phase 4: Frequency-domain bridge
 
@@ -127,7 +128,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | todo |
 | 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | todo |
 | 4.5 | Lemmas 2.2.5, 2.2.6, 3.2.8 and 3.2.9. | todo |
-| 4.6 | Proposition 4.2.1, Theorem 5.3.1 and Proposition 5.3.5 as stated in the thesis, with the correction from Finding F2; Corollaries 4.2.2, 4.2.5, 5.3.2 and 5.3.4; Examples 4.2.6–4.2.8. | todo |
+| 4.6 | Proposition 4.2.1, Theorem 5.3.1 and Proposition 5.3.5 as stated in the thesis, with the correction from Finding F2; Corollaries 4.2.2, 4.2.5, 5.3.2 and 5.3.4; Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | todo |
 | 4.7 | Lemma 4.2.4, via the maximum modulus principle. | todo |
 | 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ via Parseval; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
 
@@ -136,16 +137,16 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | Stage | Content | Status |
 |---|---|---|
 | 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12. | todo |
-| 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion). | todo |
+| 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
 | 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3. | todo |
-| 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17; Lemmas 3.2.18–3.2.19. | todo |
+| 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
 ## Later blocks
 
 - **Cited results.** Prove Lemma 3.2.2, then the bounded real lemma: first with strict inequality, then Wimmer's non-strict version for stabilisable and detectable systems. The non-strict version is research-level.
-- **Part II** (Chapters 7–10, Appendices C–D, Proposition 5.1.15). Carathéodory and maximal solutions (Appendix D); the chain rule for absolutely continuous functions (Lemma 7.2.4); the continuous-time Lyapunov equation and bounded real lemma (proved in Appendix C); Proposition 8.2.1; Theorem 9.2.1; Corollaries 9.3.2–9.3.3.
+- **Part II** (Chapters 7–10, Appendices C–D, Proposition 5.1.15 with Finding F10). Carathéodory and maximal solutions (Appendix D); the chain rule for absolutely continuous functions (Lemma 7.2.4); the continuous-time Lyapunov equation and bounded real lemma (proved in Appendix C); Proposition 8.2.1; Theorem 9.2.1; Corollaries 9.3.2–9.3.3.
 - **Part III** (Chapters 11–13). Polynomial matrices (row reduced, unimodular, coprime); the Z-transform; realisation theory (Theorems 11.3.3, 11.4.5 and 11.4.8); then Propositions 12.1.7 and 12.1.10 and Theorem 12.1.13.
 
 ## Findings in the thesis
@@ -157,6 +158,18 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F3. Bounded real lemma over ℝ.** Lemma 2.2.3 extends Wimmer's complex result to ℝ "by inspection". In dissipation-inequality form the real case follows from the complex one. Apply the complex result to the complexified system and take Re P: for real ξ, ⟨Pξ, ξ⟩ = ⟨(Re P)ξ, ξ⟩. Real L and W then come from factoring the negative semi-definite real matrix of the bounded real equations. Resolution: Stage 4.4 proves this.
 
 **F4. Typo in the proof of Theorem 5.3.1.** In (5.3.8) the left-hand side should read α₁(a s₁ + s₂), not α(a s₁ + s₂).
+
+**F5. Stability radius results.** Definition 3.2.14 defines r_C(A; B, C) only when σ(A) ⊆ D, but Proposition 3.2.15 and Corollaries 3.2.16–3.2.17 do not assume it. For Proposition 3.2.15 and Corollary 3.2.17 the assumption is clearly intended. Corollary 3.2.16 (c) concerns A_K, and (a) or (b) makes A_K stable only for stabilisable and detectable systems: for A = 2, B = 0 and C = 0, (a) and (b) hold for every K and r, but σ(A_K) = {2}. Corollary 3.2.17 also leaves the centre K of the ball B_C(K, r) unbound; with K = 0 it follows from Proposition 3.2.15 and Lemma 3.2.7. Resolution: assume σ(A) ⊆ D in Proposition 3.2.15 and Corollary 3.2.17, assume (A, B, C, 0) stabilisable and detectable in Corollary 3.2.16, and centre the ball in Corollary 3.2.17 at 0.
+
+**F6. Positive real lemma over ℂ.** Lemma 2.2.8 is stated for real systems, as in its source [28]. The proof of Lemma 2.2.9 also uses it for F = ℂ. The proof of Lemma 3.2.13 applies it to (A_N, B_N, 2λC_N, I + 2λD_N), which is complex because λ ∈ ℂ, although Lemma 3.2.13 assumes a real system. Resolution: state `PositiveRealLemma` over ℂ. This assumes more than the cited source. The real case of Lemma 2.2.9 then follows as in Finding F3.
+
+**F7. Continuity in Proposition 4.3.2 (b).** Part (b) does not assume f continuous. Its proof applies Proposition 4.2.9 (b), which does, and the statement fails without it. Take the controllable and observable system (½, 1, 1, 0) ∈ Σ(1, 1, 1; ℝ), whose transfer function is g(z) = 1/(z − ½), and K₁ = ½, K₂ = −½. Then (1 − K₂g)/(1 − K₁g) = z/(z − 1) is positive real, and K = 0, so L D^K = 0. Let f(ξ) := ½(2 − |ξ|)ξ for 1 < |ξ| ≤ 2 and f(ξ) := 0 otherwise. Then |f(ξ)| < ½|ξ| for ξ ≠ 0, which is (4.3.2). From x(0) = 3/2 the state is x(t) = 1 + ε_t with ε₀ = ½ and ε_{t+1} = ε_t(1 − ε_t)/2 > 0, so x(t) → 1 and the system is not globally asymptotically stable. Resolution: add "f is continuous" to (b), as in Propositions 4.2.1 (b) and 4.2.9 (b).
+
+**F8. Example 4.2.8.** The example applies Proposition 4.2.1 (b), which needs f continuous, but f₃ jumps at ±1: f₃(ξ) → ∓½ as ξ → ±1 from inside, while f₃(±1) = 0. Finding F7 shows that (b) can fail without continuity. The example's conclusion still holds by direct computation. Resolution: cut off at ½ instead of 1, that is f₃(ξ) := ξ(½ − |ξ|) for |ξ| < ½ and f₃(ξ) := 0 otherwise. This f₃ is continuous, still satisfies |f₃(ξ)| < ½|ξ| for ξ ≠ 0, and the thesis's argument against exponential stability goes through as before.
+
+**F9. Example 5.3.3.** The function α(s) := ½ − e^{−s} has α(0) = −½, so it is not in K. With α(s) := ½(1 − e^{−s}) the example works as written: α ∈ K \ K∞ and α(s) ≤ ½s, so f satisfies (5.3.2) with this α; no α₁ ∈ K∞ fits; and d ≡ 1 + ε gives x(t + 1) ≥ x(t) + ε. Resolution: use α(s) := ½(1 − e^{−s}).
+
+**F10. Proof of Proposition 5.1.15.** With f(s) := s ∧ f̃(s), s² f(s²) = s⁴ ∧ sα(s), not s³ ∧ sα(s), so η should be s ↦ s⁴ ∧ sα(s). In the closing chain of inequalities the first, ∫f ≥ ∫f̃, is reversed, since f ≤ f̃, and the last needs the lower limit (α⁻¹(1))² instead of α⁻¹(1). The conclusion stands: f = f̃ on [c₁, ∞), and f̃(s) ≥ s^{−1/2} for s ≥ (α⁻¹(1))². The statement is unaffected.
 
 ## Workflow
 
