@@ -164,16 +164,17 @@
 \begin{example}[p.~50]
   \label{ex:4.2.8}
   \uses{def:4.1.2}
-  With $f_3(\xi) := \xi(\frac12 - \abs{\xi})$ for $\abs{\xi} < 1$ and $f_3(\xi) := 0$
-  otherwise, the Lur'e system $(\frac12, 1, 1, 0, f_3)$ is globally asymptotically stable
-  but not globally exponentially stable.
+  With $f_3(\xi) := \xi(\frac12 - \abs{\xi})$ for $\abs{\xi} < \frac12$ and
+  $f_3(\xi) := 0$ otherwise, the Lur'e system $(\frac12, 1, 1, 0, f_3)$ is globally
+  asymptotically stable but not globally exponentially stable. The thesis cuts $f_3$ off at
+  $\abs{\xi} = 1$, where it is discontinuous (Finding~F8).
 \end{example}
 
 \begin{proof}
   \uses{prop:4.2.1, lem:3.2.7}
-  Thesis pp.~50--51: global asymptotic stability by Proposition~\ref{prop:4.2.1}~(b), and
-  a direct argument against exponential stability. Proposition~\ref{prop:4.2.1}~(b) needs
-  $f_3$ continuous, which it is not at $\pm 1$ (Finding~F8).
+  Thesis pp.~50--51: global asymptotic stability by Proposition~\ref{prop:4.2.1}~(b), which
+  needs $f_3$ continuous, and a direct argument against exponential stability. That argument
+  only uses small $\abs{x(t)}$, so the new cut-off does not affect it.
 \end{proof}
 
 \begin{proposition}[p.~51]
@@ -219,9 +220,10 @@
     \item[(a)] If $\ker(K_1 - K_2) = \{0\}$ and
       $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le 0$ for all $\xi$, then
       $(A, B, C, D, f)$ is globally stable.
-    \item[(b)] If $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} < 0$ for all
-      $\xi \ne 0$, then it is globally asymptotically stable. The proof needs $f$
-      continuous, and the statement fails without it (Finding~F7).
+    \item[(b)] If $f$ is continuous and
+      $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} < 0$ for all $\xi \ne 0$,
+      then it is globally asymptotically stable. The thesis omits the continuity of $f$, and
+      the statement fails without it (Finding~F7).
     \item[(c)] If $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le -\delta\norm{\xi}^2$
       for some $\delta > 0$, then it is globally exponentially stable.
   \end{enumerate}
