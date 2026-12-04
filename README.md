@@ -12,7 +12,7 @@ The thesis is in [thesis/sarkans-2014-thesis.pdf](thesis/sarkans-2014-thesis.pdf
 
 ## Blueprint
 
-[blueprint/](blueprint/) maps Part I of the thesis item by item, with the dependencies between items, using [leanblueprint](https://github.com/PatrickMassot/leanblueprint). Each entry carries the thesis's number. CI builds the web version on every pull request and uploads it as the `blueprint` artifact. To build and view it locally (this needs Graphviz):
+[blueprint/](blueprint/) maps Part I of the thesis item by item, with the dependencies between items, using [leanblueprint](https://github.com/PatrickMassot/leanblueprint). Each entry carries the thesis's number. CI builds the web version on every pull request and uploads it as the `blueprint` artifact, together with a static rendering of the dependency graph, `dependency-graph.png`. `blueprint/snapshots/` keeps the renderings that pull requests show. To build and view it locally (this needs Graphviz):
 
 ```sh
 pip install leanblueprint

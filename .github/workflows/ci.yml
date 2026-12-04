@@ -68,6 +68,8 @@ jobs:
           if grep -E "WARNING|ERROR" blueprint-build.log; then exit 1; fi
       - name: Check that entries are numbered as in the thesis
         run: python3 blueprint/check_numbering.py blueprint/web
+      - name: Render the dependency graph
+        run: python3 blueprint/render_dependency_graph.py blueprint/web blueprint/web/dependency-graph.png
       - uses: actions/upload-artifact@v7
         with:
           name: blueprint
