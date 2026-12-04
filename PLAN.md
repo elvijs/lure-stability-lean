@@ -10,7 +10,7 @@ Part I (discrete time, Chapters 2–6, 87 numbered items) comes first and is pla
 
 1. **The repository is the source of truth.** The plan, the Lean statements and proofs, and every issue found in the thesis live here.
 2. **Small stages, one pull request each.** A stage should be reviewable in one sitting, roughly 300 lines of Lean at most.
-3. **Statements before proofs.** New definitions and headline results land first with `sorry` proofs and a statement card. Proofs follow in later stages. The statement plays the role of the failing test.
+3. **Statements before proofs, without `sorry`.** A headline result first lands as a named `Prop`-valued definition, together with a statement card. A later stage proves a theorem whose type is exactly that definition, so Lean guarantees that what is proved is the approved statement. The statement plays the role of the failing test, and `sorry` never appears in the repository.
 4. **Cited results are named hypotheses, never axioms.** A result the thesis cites rather than proves becomes a `Prop`-valued definition, passed as an explicit argument. Every dependent theorem then shows it, and `#print axioms` stays clean.
 5. **Deviations are recorded.** Where a Lean statement differs from the thesis, its statement card says so and [Findings in the thesis](#findings-in-the-thesis) explains why.
 
@@ -18,9 +18,10 @@ Part I (discrete time, Chapters 2–6, 87 numbered items) comes first and is pla
 
 A stage is done when its pull request is merged with all of the following:
 
-- CI is green: `lake build` succeeds against the pinned Mathlib.
-- There is no `sorry` outside files listed as work in progress. CI enforces this from Stage 0.2.
-- The axioms report for each headline result lists only `propext`, `Classical.choice` and `Quot.sound`. CI enforces this from Stage 0.2.
+- CI is green. It builds the project against the pinned Mathlib with warnings treated as errors, so a `sorry` fails the build.
+- CI's axiom audit passes: every declaration in the `LureStability` namespace depends only on `propext`, `Classical.choice` and `Quot.sound`. This catches `sorry`, `native_decide` and home-made axioms, including ones reached through imports.
+- CI's kernel re-check passes: `leanchecker` replays every declaration in the `LureStability` modules through Lean's kernel.
+- Every Lean file is imported by `LureStability.lean`, so none escapes these checks. CI checks this too.
 - For stages that add definitions or headline statements: Elvijs has approved the statement card. A statement card puts the thesis wording next to the Lean statement and lists any deviation.
 - From Stage 0.3: the blueprint marks the stage's items as stated or proved.
 
@@ -48,6 +49,7 @@ Stage 0.4 confirms these.
 - The field F ∈ {ℝ, ℂ} is a type `𝕜` with `[RCLike 𝕜]`.
 - Vectors live in `EuclideanSpace 𝕜 (Fin n)`. Matrices are `Matrix (Fin p) (Fin m) 𝕜` with the L² operator norm (Mathlib's scoped `Matrix.Norms.L2Operator` instances).
 - Signals are sequences `ℕ → E`.
+- Every declaration lives in the `LureStability` namespace, which is what the axiom audit covers.
 - A matrix is Schur stable when its spectral radius over ℂ is less than 1. Stage 1.2 proves this equivalent to ‖Aᵗ‖ ≤ c·aᵗ for some c > 0 and a < 1.
 - Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1).
 - For stabilisable and detectable systems, S_C(G) = {K ∈ A_C(D) : A_K is Schur stable}. This agrees with Definition 3.2.1 by Lemma 3.2.2.
@@ -74,7 +76,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | Stage | Content | Status |
 |---|---|---|
 | 0.1 | Lean project pinned to a Mathlib release; CI workflow running `lake build`; a stub module. | done |
-| 0.2 | CI gates: no `sorry` outside the work-in-progress list; axioms audit. Extra artefact: a deliberately bad commit fails CI and is then reverted. | todo |
+| 0.2 | CI gates: warnings fail the build; axiom audit; kernel re-check with `leanchecker`; every file imported. Extra artefact: deliberately bad commits (one with `sorry`, one with a home-made axiom) fail CI and are then reverted. | done |
 | 0.3 | Blueprint skeleton: the 87 Part I items and their dependencies. Extra artefact: a dependency graph that Elvijs checks against the thesis. | todo |
 | 0.4 | Conventions module, with a statement card for the conventions above. | todo |
 
@@ -106,7 +108,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 | Stage | Content | Status |
 |---|---|---|
-| 3.1 | Definition 4.1.2; statements of Proposition 4.2.1 and Theorem 5.3.1 with the certificate in place of the ball condition, proofs `sorry`. | todo |
+| 3.1 | Definition 4.1.2; statements of Proposition 4.2.1 and Theorem 5.3.1 as `Prop`-valued definitions, with the certificate in place of the ball condition. | todo |
 | 3.2 | Proposition 4.2.1 (a). | todo |
 | 3.3 | Proposition 4.2.1 (b). | todo |
 | 3.4 | Proposition 4.2.1 (c). | todo |

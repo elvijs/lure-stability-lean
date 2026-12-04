@@ -23,9 +23,9 @@ lake build
 
 Every stage of the plan is one pull request. A stage is done when:
 
-- CI builds the project with `lake build` against a pinned Mathlib;
-- there is no `sorry` outside files marked as work in progress;
-- the axioms report for its headline results lists only `propext`, `Classical.choice` and `Quot.sound`;
+- CI builds the project against a pinned Mathlib, with warnings (including any `sorry`) treated as errors;
+- CI's axiom audit confirms that every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`;
+- CI re-checks every declaration with Lean's kernel checker, `leanchecker`;
 - any new definition or headline statement comes with a statement card (the thesis wording next to the Lean statement), approved by Elvijs in review.
 
 Lean checks the proofs. The statement cards are the human check that each Lean statement says what the thesis says.
