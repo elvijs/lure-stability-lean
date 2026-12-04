@@ -28,6 +28,26 @@
   modulus of one of its eigenvalues.
 \end{proof}
 
+\begin{lemma}[Schur stability by norm bounds]
+  \label{lem:schur-stable-norm-pow}
+  \uses{def:schur-stable}
+  \lean{LureStability.schurStable_iff_norm_pow_le}
+  \leanok
+  A matrix $A \in \F^{n \times n}$ is Schur stable if and only if there are $c > 0$ and
+  $a \in (0, 1)$ with $\norm{A^t} \le c a^t$ for all $t \in \N_0$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-iff}
+  \leanok
+  If $A$ is Schur stable, Gelfand's formula applied to $A$ as a complex matrix gives the
+  bound, because $\norm{A^t}$ is at most the norm of $A^t$ as a complex matrix. Conversely,
+  if $Av = \lambda v$ with $v \in \C^n \setminus \{0\}$ and $\abs{v_i}$ maximal, then
+  $\abs{\lambda}^t \abs{v_i} \le n \max_{j,k} \abs{(A^t)_{jk}} \abs{v_i} \le n c a^t \abs{v_i}$,
+  so $\abs{\lambda} < 1$. The thesis uses this when it deduces Lemma~\ref{lem:3.2.3} from
+  $\sigma(A) \subseteq \Disc$.
+\end{proof}
+
 \begin{lemma}[Trajectories of linear systems]
   \label{lem:trajectory-exists-unique}
   \uses{def:2.1.2}
