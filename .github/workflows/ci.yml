@@ -37,3 +37,32 @@ jobs:
             echo "leanchecker ${module}"
             lake env leanchecker "${module}"
           done
+
+  blueprint:
+    name: Blueprint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install Graphviz and leanblueprint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz libgraphviz-dev
+          pip install leanblueprint==0.0.20
+      - name: Build the web blueprint
+        # plasTeX logs unresolved references and unknown macros but still exits with 0.
+        run: |
+          set -o pipefail
+          leanblueprint web 2>&1 | tee blueprint-build.log
+          if grep -E "WARNING|ERROR" blueprint-build.log; then exit 1; fi
+      - name: Check that entries are numbered as in the thesis
+        run: python3 blueprint/check_numbering.py blueprint/web
+      - name: Render the dependency graph
+        run: python3 blueprint/render_dependency_graph.py blueprint/web blueprint/web/dependency-graph.png
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blueprint
+          path: blueprint/web
+          if-no-files-found: error

@@ -1,0 +1,444 @@
+% Chapter 5 of the thesis: comparison functions, input-to-state stability (ISS), and ISS
+% under ball-condition, positive-real and small-gain assumptions.
+
+\chapter{Input-to-state stability of Lur'e systems}
+
+\section{Function classes $\Kc$, $\Kinf$ and $\KL$}
+
+\begin{lemma}[p.~59]
+  \label{lem:5.1.1}
+  \uses{def:comparison-functions}
+  $\Kc$ is closed under addition, multiplication, composition, and minima and maxima of
+  finitely many functions.
+\end{lemma}
+
+\begin{proof}
+  The thesis omits the proof as straightforward.
+\end{proof}
+
+\begin{lemma}[p.~59]
+  \label{lem:5.1.2}
+  \uses{def:comparison-functions}
+  $\Kinf$ is closed under addition, multiplication, composition, minima and maxima of
+  finitely many functions, and inversion.
+\end{lemma}
+
+\begin{proof}
+  The thesis omits the proof as straightforward.
+\end{proof}
+
+\begin{lemma}[p.~59]
+  \label{lem:5.1.3}
+  \uses{def:comparison-functions}
+  For $\alpha \in \Kc$ and $a, b \ge 0$: $\alpha(a \wedge b) = \alpha(a) \wedge \alpha(b)$
+  and $\alpha(a \vee b) = \alpha(a) \vee \alpha(b)$.
+\end{lemma}
+
+\begin{proof}
+  The thesis omits the proof as straightforward.
+\end{proof}
+
+\begin{lemma}[p.~59]
+  \label{lem:5.1.4}
+  \uses{def:kinf-equivalence}
+  $\Kinf$-equivalence is an equivalence relation.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:5.1.2}
+  Thesis p.~59: symmetry from the inverses in Lemma~\ref{lem:5.1.2}.
+\end{proof}
+
+\begin{lemma}[p.~59]
+  \label{lem:5.1.5}
+  \uses{def:kinf-equivalence}
+  For $\alpha_1, \alpha_2 \in \Kinf$, $\alpha_1 + \alpha_2$ and $\alpha_1 \vee \alpha_2$ are
+  $\Kinf$-equivalent.
+\end{lemma}
+
+\begin{proof}
+  $a \vee b \le a + b \le 2(a \vee b)$ for $a, b \ge 0$ (thesis p.~59).
+\end{proof}
+
+\begin{lemma}[p.~60]
+  \label{lem:5.1.6}
+  \uses{def:comparison-functions}
+  For $\alpha \in \Kinf$ there is $\alpha_1 \in \Kinf$ with $\alpha_1 \le \alpha$ and
+  $\id - \alpha_1 \in \Kinf$.
+\end{lemma}
+
+\begin{proof}
+  Thesis pp.~60--61, an alternative to the proof of Jiang and Wang~[31, Lemma~B.1].
+\end{proof}
+
+\begin{lemma}[p.~61]
+  \label{lem:5.1.7}
+  \uses{def:comparison-functions}
+  Let $\alpha, \gamma \in \Kinf$ with $\id - \alpha \in \Kinf$. Then there are
+  $\tilde\alpha, \tilde\gamma \in \Kinf$ with $\tilde\alpha < \id$ on $(0, \infty)$ and
+  $(\id - \alpha)(x) + \gamma(y) \le \tilde\alpha(x) \vee \tilde\gamma(y)$ for all
+  $x, y \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:5.1.2}
+  Thesis p.~62: $\tilde\alpha := \id - \frac12\alpha$ and
+  $\tilde\gamma := (\id - \alpha) \circ \alpha^{-1} \circ (2\gamma) + \gamma$, which are in
+  $\Kinf$ by Lemma~\ref{lem:5.1.2}.
+\end{proof}
+
+\begin{lemma}[p.~62]
+  \label{lem:5.1.8}
+  \uses{def:comparison-functions}
+  For $\alpha \in \Kinf$ and $\varepsilon > 0$ there is $k > 0$ (for instance
+  $k = 1 + 1/\varepsilon$) with $\alpha(x + y) \le \alpha((1 + \varepsilon)x) + \alpha(ky)$
+  for all $x, y \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~62: $x + y \le (1 + \varepsilon)x \vee ky$.
+\end{proof}
+
+\begin{lemma}[p.~62]
+  \label{lem:5.1.9}
+  \uses{def:comparison-functions}
+  For $\alpha \in \Kinf$ there is $\gamma \in \Kinf$ with
+  $xy \le x\alpha(x) + \gamma(y)$ for all $x, y \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~62: $\gamma(y) := y\alpha^{-1}(y)$.
+\end{proof}
+
+\begin{definition}[Growth condition; p.~63]
+  \label{def:5.1.10}
+  \uses{def:comparison-functions}
+  $\alpha \in \Kinf$ satisfies the growth condition (GC) if
+  $\lim_{x \to \infty} \bigl(\alpha((1 + \varepsilon)x) - \alpha(x)\bigr) = \infty$ for
+  every $\varepsilon > 0$. These functions form $\Kinf^{GC}$.
+\end{definition}
+
+\begin{lemma}[p.~63]
+  \label{lem:5.1.11}
+  \uses{def:5.1.10}
+  $\alpha \in \Kinf^{GC}$ if and only if for every $\varepsilon > 0$ there is
+  $\eta \in \Kinf$ with $\alpha(x - y) \le \alpha((1 + \varepsilon)x) - \eta(y)$ for all
+  $x \ge y \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  Thesis pp.~63--65. Appendix~B gives a second proof of ``only if''.
+\end{proof}
+
+\begin{lemma}[p.~65]
+  \label{lem:5.1.12}
+  \uses{def:comparison-functions}
+  Let $\alpha \in \Kinf$ and $\tilde\alpha(s) := \sqrt{s}\,\alpha(\sqrt{s})$. Then for
+  every $\varepsilon > 0$ there is $\eta \in \Kinf$ with
+  $\tilde\alpha(s_1 - s_2) \le \tilde\alpha((1 + \varepsilon)s_1) - \eta(s_2)$ for all
+  $s_1 \ge s_2 \ge 0$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:5.1.11, def:5.1.10}
+  Thesis p.~65: $\tilde\alpha \in \Kinf^{GC}$, then Lemma~\ref{lem:5.1.11}.
+\end{proof}
+
+\begin{lemma}[p.~65]
+  \label{lem:5.1.13}
+  \uses{def:comparison-functions}
+  If $\alpha \in \Kc$ and $\beta \in \KL$, then $\alpha \circ \beta \in \KL$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:5.1.1}
+  Thesis p.~65, using Lemma~\ref{lem:5.1.1} and continuity of $\alpha$.
+\end{proof}
+
+\begin{lemma}[p.~66]
+  \label{lem:5.1.14}
+  \uses{def:comparison-functions}
+  Let $\alpha \in \Kinf$, let $L \in \F^{m \times p}$ be left-invertible and
+  $L^\sharp := (L^*L)^{-1}L^*$. Then there is $\alpha_1 \in \Kinf$ with $\alpha_1 < \id$ on
+  $(0, \infty)$ and
+  $\norm{LL^\sharp\xi}^2 - \norm{L^\sharp\xi}\,\alpha(\norm{L^\sharp\xi}) \le (\norm{\xi} - \alpha_1(\norm{\xi}))^2$
+  for all $\xi \in \F^m$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:4.3.1}
+  Thesis pp.~66--67: split $\xi$ along $\operatorname{im} L$ and its orthogonal complement,
+  using Lemma~\ref{lem:4.3.1}.
+\end{proof}
+
+\begin{proposition}[p.~67]
+  \label{prop:5.1.15}
+  \uses{def:comparison-functions}
+  Let $\alpha \in \Kinf$ with $\alpha(s) \le c_1 s$ for some $c_1 > 0$ and all $s \ge 0$.
+  Then there are $f \in C([0, \infty), [0, c_1])$ and $\eta \in \Kinf$ with
+  $\eta(s) \le s^2 f(s^2) \le s\alpha(s)$ for all $s \ge 0$ and
+  $\int_0^\infty f(s)\,ds = \infty$.
+\end{proposition}
+
+\begin{proof}
+  Thesis p.~67: $f(s) := s \wedge \alpha(\sqrt{s})/\sqrt{s}$. The written proof has slips
+  that the statement survives (Finding~F10). Part~II uses this result.
+\end{proof}
+
+\section{Input-to-state stability}
+
+\begin{definition}[Behaviour with disturbances; p.~67]
+  \label{def:5.2.1}
+  \uses{def:4.1.1}
+  For a Lur'e system $(A, B, C, D, f)$,
+  $\Beh_d(A, B, C, D, f) := \{(d, x, y) : (f \circ y + d, x, y) \in \Beh(A, B, C, D)\}$.
+\end{definition}
+
+\begin{definition}[Input-to-state stability; p.~68]
+  \label{def:5.2.2}
+  \uses{def:5.2.1, def:comparison-functions}
+  $(A, B, C, D, f)$ is input-to-state stable (ISS) if there are $\beta \in \KL$ and
+  $\gamma \in \Kc$ with
+  $\norm{x(t)} \le \beta(\norm{x(0)}, t) + \gamma(\norm{d}_\infty)$ for all $t$ and all
+  $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded.
+\end{definition}
+
+\begin{definition}[ISS-Lyapunov function; p.~68]
+  \label{def:5.2.3}
+  \uses{def:5.2.1, def:kinf-equivalence}
+  $V \colon \F^n \to [0, \infty)$ is an ISS-Lyapunov function for $(A, B, C, D, f)$ if
+  $V \sim \norm{\cdot}$ and there are $\alpha, \sigma \in \Kinf$ with
+  $V(x(t+1)) - V(x(t)) \le -\alpha(\norm{x(t)}) + \sigma(\norm{d(t)})$ for all $t$ and all
+  $(d, x, y) \in \Beh_d(A, B, C, D, f)$.
+\end{definition}
+
+\begin{proposition}[p.~68]
+  \label{prop:5.2.4}
+  \uses{def:5.2.2, def:5.2.3}
+  A Lur'e system with an ISS-Lyapunov function is ISS.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:5.1.1, lem:5.1.2, lem:5.1.3, lem:5.1.5, lem:5.1.6, lem:5.1.7, lem:5.1.13}
+  Thesis pp.~68--69: by Lemma~\ref{lem:5.1.6} assume $\id - \alpha \in \Kinf$; by
+  Lemma~\ref{lem:5.1.7}, $V(x(t+1)) \le \rho(V(x(t))) \vee \gamma(\norm{d}_\infty)$ with
+  $\rho < \id$; iterate, and $\beta(s, t) := \rho^{t+1}(s)$ is in $\KL$ by
+  Lemma~\ref{lem:5.1.1}. Lemma~\ref{lem:5.1.5} relates sums and maxima. The passage
+  between $V$ and $\norm{x}$ also uses Lemmas~\ref{lem:5.1.2}, \ref{lem:5.1.3}
+  and~\ref{lem:5.1.13}, which the thesis leaves implicit.
+\end{proof}
+
+\section{Ball condition assumptions}
+
+\begin{theorem}[p.~70]
+  \label{thm:5.3.1}
+  \uses{def:5.2.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$. Let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$,
+  and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$
+  with $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi$, then
+  $(A, B, C, D, f)$ is ISS.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:3.2.8, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  Thesis pp.~70--73: take $V$ from Lemma~\ref{lem:3.2.8} and $U$ from
+  Lemma~\ref{lem:2.3.1}; Lemmas~\ref{lem:5.1.8}, \ref{lem:5.1.9} and~\ref{lem:5.1.12} give
+  the estimates showing that $V + \alpha_1(cU)$ is an ISS-Lyapunov function; conclude by
+  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4).
+\end{proof}
+
+\begin{corollary}[p.~73]
+  \label{cor:5.3.2}
+  \uses{def:5.2.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. If there is
+  $\alpha \in \Kinf$ with $\Hnorm{G}\norm{f(\xi)} \le \norm{\xi} - \alpha(\norm{\xi})$ for
+  all $\xi$, then $(A, B, C, D, f)$ is ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{thm:5.3.1, lem:3.2.7}
+  Thesis p.~73: Theorem~\ref{thm:5.3.1} with $K = 0$ and $r = \Hnorm{G}^{-1}$, using
+  Lemma~\ref{lem:3.2.7}.
+\end{proof}
+
+\begin{example}[p.~73]
+  \label{ex:5.3.3}
+  \uses{def:5.2.2, def:comparison-functions}
+  For $\alpha \in \Kc \setminus \Kinf$ and $f(\xi) := \frac12\xi - \operatorname{sgn}(\xi)\alpha(\abs{\xi})$,
+  the system $(\frac12, 1, 1, 0)$ meets every assumption of Theorem~\ref{thm:5.3.1} with
+  $K = 0$ and $r = \frac12$ except $\alpha \in \Kinf$, and $(\frac12, 1, 1, 0, f)$ is not
+  ISS. The thesis's $\alpha(s) := \frac12 - e^{-s}$ is not in $\Kc$; the example works with
+  $\alpha(s) := \frac12(1 - e^{-s})$ (Finding~F9).
+\end{example}
+
+\begin{proof}
+  \uses{lem:3.2.7}
+  Thesis p.~73: $\Hnorm{g} = 2$ gives $\BC(0, \frac12) \subseteq \SC(g)$ by
+  Lemma~\ref{lem:3.2.7}; the disturbance $d \equiv 1 + \varepsilon$ makes $x$ grow without
+  bound.
+\end{proof}
+
+\begin{corollary}[p.~74]
+  \label{cor:5.3.4}
+  \uses{def:5.2.2, def:2.2.7, def:loop-shift}
+  Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be stabilizable and detectable with transfer
+  function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
+  real, and with $k := \frac12(k_1 + k_2)$ let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
+  $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
+  all $\xi \in \R$, then the Lur'e system is ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:3.2.12, thm:5.3.1}
+  Thesis pp.~74--75: with $r := \frac12(k_2 - k_1)$ the sector condition becomes
+  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$, and
+  Proposition~\ref{prop:3.2.12} turns positive realness into $\BC(k, r) \subseteq \SC(g)$;
+  then Theorem~\ref{thm:5.3.1}.
+\end{proof}
+
+\begin{proposition}[p.~75]
+  \label{prop:5.3.5}
+  \uses{def:5.2.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable (Finding~F2) with
+  transfer function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $r > 0$ and
+  $K \in \F^{m \times p}$. If there is $\alpha \in \Kinf$ with
+  $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi$, then
+  $(A, B, C, D, f)$ is ISS.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:3.2.9, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  Thesis p.~75: the proof of Theorem~\ref{thm:5.3.1} with Lemma~\ref{lem:3.2.9} in place
+  of Lemma~\ref{lem:3.2.8}. Lemma~\ref{lem:3.2.9} needs a controllable and observable
+  system (Finding~F2).
+\end{proof}
+
+\section{Positive real assumptions}
+
+\begin{proposition}[p.~76]
+  \label{prop:5.4.1}
+  \uses{def:5.2.2, def:2.2.7, def:3.1.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
+  $(I - K_2G)(I - K_1G)^{-1}$ positive real. If there is $\alpha \in \Kinf$ with
+  $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le -\norm{\xi}\alpha(\norm{\xi})$
+  for all $\xi$, then $(A, B, C, D, f)$ is ISS.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:5.1.14, prop:5.3.5}
+  Thesis pp.~76--78: the transformation of the proof of Proposition~\ref{prop:4.3.2}
+  (Lemmas~\ref{lem:2.2.10} and~\ref{lem:3.1.4}, Proposition~\ref{prop:3.2.12}), then
+  Lemma~\ref{lem:5.1.14} and Proposition~\ref{prop:5.3.5} for the transformed system.
+\end{proof}
+
+\begin{corollary}[p.~78]
+  \label{cor:5.4.2}
+  \uses{def:5.2.2, def:2.2.7}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$, and let $K_2 \in \F^{m \times p}$ (the thesis writes $K$) with $I - K_2G$
+  positive real. If there is $\alpha \in \Kinf$ with
+  $\operatorname{Re}\ip{f(\xi)}{f(\xi) - K_2\xi} \le -\norm{\xi}\alpha(\norm{\xi})$ for all
+  $\xi$, then $(A, B, C, D, f)$ is ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:5.4.1}
+  Proposition~\ref{prop:5.4.1} with $K_1 = 0$.
+\end{proof}
+
+\begin{corollary}[p.~78]
+  \label{cor:5.4.3}
+  \uses{def:5.2.2, def:2.2.7}
+  Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be controllable and observable with transfer
+  function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
+  real. If there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
+  all $\xi \in \R$, then the Lur'e system is ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:5.4.1}
+  Thesis pp.~78--79: rewrite the sector condition as in Corollary~\ref{cor:5.3.4} and apply
+  Proposition~\ref{prop:5.4.1}.
+\end{proof}
+
+\section{Exponential ISS}
+
+\begin{definition}[Exponential ISS; p.~79]
+  \label{def:5.5.1}
+  \uses{def:5.2.1}
+  $(A, B, C, D, f)$ is exponentially ISS if there are $c_1, c_2 > 0$ and $a \in (0, 1)$ with
+  $\norm{x(t)} \le c_1 a^t\norm{x(0)} + c_2\norm{d}_\infty$ for all $t$ and all
+  $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded. The thesis also defines the
+  truncations $\pi_T$ and the space $\ell^2$ here.
+\end{definition}
+
+\begin{lemma}[p.~79]
+  \label{lem:5.5.2}
+  \uses{def:2.1.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G \in \Hinf$. Then there is $c > 0$ with
+  $\norm{\pi_t y}_2 \le c\norm{x(0)} + \Hnorm{G}\norm{\pi_t u}_2$ for all $t$ and all
+  $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.2.2}
+  Thesis p.~80: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and the
+  $\ell^2$-induced norm of the input--output map equals $\Hnorm{G}$, citing Hinrichsen and
+  Pritchard~[25, Theorem~2.3.28]. The plan proves the inequality it needs in Stage~4.8.
+\end{proof}
+
+\begin{proposition}[p.~80]
+  \label{prop:5.5.3}
+  \uses{def:5.5.1, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$.
+  If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$ and all $\xi$,
+  then $(A, B, C, D, f)$ is exponentially ISS.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:3.2.7, lem:3.1.4, lem:3.2.2, lem:5.5.2}
+  Thesis pp.~80--82, by exponential weighting: Lemma~\ref{lem:3.2.7} gives
+  $\Hnorm{G^K} \le 1/r$; choose $s > 1$ with $\Hnorm{G^K(\cdot/s)} < 1/(r - \delta)$; apply
+  Lemma~\ref{lem:5.5.2} to $(sA_K, sB_K, C_K, D_K)$ and Lemma~\ref{lem:3.1.4} to the
+  weighted trajectories. The thesis asserts that the weighted system is stabilizable and
+  detectable; that needs $s$ also below $1/\rho(A_K)$, which is possible because $A_K$ is
+  stable (Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}).
+\end{proof}
+
+\begin{corollary}[p.~82]
+  \label{cor:5.5.4}
+  \uses{def:5.5.1, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$. If $\Hnorm{G} \cdot \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi} < 1$, then
+  $(A, B, C, D, f)$ is exponentially ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:5.5.3, lem:3.2.7}
+  Thesis p.~82: Proposition~\ref{prop:5.5.3} with $K = 0$, using Lemma~\ref{lem:3.2.7}.
+\end{proof}
+
+\begin{corollary}[p.~82]
+  \label{cor:5.5.5}
+  \uses{def:5.5.1, def:2.2.7, def:3.1.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
+  $(I - K_2G)(I - K_1G)^{-1}$ positive real. If
+  $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le -\delta\norm{\xi}^2$ for some
+  $\delta > 0$ and all $\xi$, then $(A, B, C, D, f)$ is exponentially ISS.
+\end{corollary}
+
+\begin{proof}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:4.3.1, prop:5.5.3}
+  The thesis omits the proof as similar to that of Proposition~\ref{prop:5.4.1}, and shows
+  the key estimate (5.5.6) as in Lemma~\ref{lem:5.1.14}. A route: the transformation of
+  Proposition~\ref{prop:5.4.1}, with Proposition~\ref{prop:5.5.3} in place of
+  Proposition~\ref{prop:5.3.5}.
+\end{proof}

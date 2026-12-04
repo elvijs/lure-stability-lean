@@ -1,0 +1,42 @@
+% Content of the blueprint: an introduction, then one file per chapter of Part I of the thesis.
+
+\chapter*{About this blueprint}
+
+This blueprint maps Part I of Elvijs Sarkans' thesis \emph{Absolute stability and
+input-to-state stability of Lur'e systems} (University of Bath, 2014) for the Lean
+formalisation in this repository. The thesis is in \texttt{thesis/sarkans-2014-thesis.pdf},
+and \texttt{PLAN.md} describes the stages of the formalisation.
+
+\paragraph{Numbering.} There is one entry for each numbered item of Chapters~2--5 and of
+Appendix~A.1, with the thesis's number and page. Chapter~1 holds the definitions that the
+thesis gives in running text without a number. The thesis numbers nothing in its
+Chapter~1, so these numbers cannot be confused with the thesis's.
+
+\paragraph{Statements.} Entries summarise the thesis's statements so that the blueprint can
+be read on its own. The thesis is authoritative: before a Lean statement is accepted, its
+statement card compares it with the thesis wording. Where a statement or proof in the
+thesis needs correcting, the entry points to the finding in \texttt{PLAN.md}.
+
+\paragraph{Dependencies.} In the dependency graph, a dashed arrow means that an item is
+needed to \emph{state} another, and a solid arrow that it is used in the \emph{proof}. The
+proof dependencies are those of the thesis's proofs. Where the thesis omits a proof or uses
+a result without naming it, the entry says which items the proof needs. The graph omits
+arrows implied by others; each entry lists all of its dependencies.
+
+\paragraph{Cited results.} Results that the thesis cites rather than proves become named
+hypotheses in Lean, as \texttt{PLAN.md} explains. Their entries name the source.
+
+\paragraph{Notation.} The field $\F$ is $\R$ or $\C$. As in the thesis,
+$\Ext := \{z \in \C : \abs{z} > 1\}$, $\Disc := \{z \in \C : \abs{z} < 1\}$, the inner
+product $\ip{x}{y} := \sum_j x_j \overline{y_j}$ is linear in its first argument, $\norm{M}$
+is the operator norm induced by the Euclidean norms, and
+$\BC(K, r) := \{M \in \C^{m \times p} : \norm{M - K} < r\}$. Signals are sequences indexed
+by $\N_0$.
+
+\input{chapter-1-unnumbered}
+\input{chapter-2-preliminaries}
+\input{chapter-3-output-feedback}
+\input{chapter-4-absolute-stability}
+\input{chapter-5-input-to-state-stability}
+\appendix
+\input{appendix-a-positive-real}
