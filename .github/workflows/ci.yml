@@ -10,8 +10,30 @@ permissions:
 
 jobs:
   build:
-    name: Build
+    name: Build and check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check that LureStability.lean imports every module
+        run: |
+          status=0
+          for file in $(find LureStability -name '*.lean' | sort); do
+            module=$(echo "${file%.lean}" | tr / .)
+            if ! grep -qE "^(public )?import ${module//./\\.}\$" LureStability.lean; then
+              echo "::error file=${file}::${module} is not imported by LureStability.lean"
+              status=1
+            fi
+          done
+          exit $status
       - uses: leanprover/lean-action@v1.7.1
+        with:
+          build-args: "--wfail"
+          axiom-audit: true
+      - name: Re-check every module's declarations with Lean's kernel
+        # One leanchecker run per module: a single run over several modules crashes (exit 139).
+        run: |
+          for file in $(find LureStability -name '*.lean' | sort); do
+            module=$(echo "${file%.lean}" | tr / .)
+            echo "leanchecker ${module}"
+            lake env leanchecker "${module}"
+          done
