@@ -17,4 +17,7 @@ namespace LureStability
 /-- Mathlib's real numbers and `norm_num` are available. -/
 theorem real_two_add_two : (2 : ℝ) + 2 = 4 := by norm_num
 
+/-- Deliberately unproved: CI must reject it. -/
+theorem gate_check_sorry : (1 : ℝ) = 2 := sorry
+
 end LureStability
