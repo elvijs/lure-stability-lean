@@ -22,7 +22,7 @@ A stage is done when its pull request is merged with all of the following:
 - CI's axiom audit passes: every declaration in the `LureStability` namespace depends only on `propext`, `Classical.choice` and `Quot.sound`. This catches `sorry`, `native_decide` and home-made axioms, including ones reached through imports.
 - CI's kernel re-check passes: `leanchecker` replays every declaration in the `LureStability` modules through Lean's kernel.
 - Every Lean file is imported by `LureStability.lean`, so none escapes these checks. CI checks this too.
-- CI builds the blueprint without warnings and checks that its entries carry the thesis's numbers.
+- CI builds the blueprint without warnings, checks that its entries carry the thesis's numbers, and checks that every Lean name it cites exists.
 - For stages that add definitions or headline statements: Elvijs has approved the statement card. A statement card puts the thesis wording next to the Lean statement and lists any deviation.
 - From Stage 0.3: the blueprint marks the stage's items as stated or proved.
 
@@ -45,14 +45,16 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 
 ## Conventions
 
-Stage 0.4 confirms these.
+`LureStability/Conventions.lean` implements those that need code.
 
 - The field F ∈ {ℝ, ℂ} is a type `𝕜` with `[RCLike 𝕜]`.
-- Vectors live in `EuclideanSpace 𝕜 (Fin n)`. Matrices are `Matrix (Fin p) (Fin m) 𝕜` with the L² operator norm (Mathlib's scoped `Matrix.Norms.L2Operator` instances).
+- Vectors live in `EuclideanSpace 𝕜 (Fin n)`. Matrices are `Matrix (Fin p) (Fin m) 𝕜`, act on vectors through `Matrix.toEuclideanLin`, and carry the L² operator norm (Mathlib's scoped `Matrix.Norms.L2Operator` instances).
+- The thesis's inner product ⟨x, y⟩ = Σ xⱼ ȳⱼ is linear in x, but Mathlib's ⟪x, y⟫ is linear in y, so ⟨x, y⟩ becomes ⟪y, x⟫.
+- A matrix is Schur stable when its spectral radius over ℂ is less than 1 (`SchurStable`, through the embedding `toComplex 𝕜 : 𝕜 →+* ℂ`). `schurStable_iff` shows that this is σ(A) ⊆ D. Stage 1.2 proves it equivalent to ‖Aᵗ‖ ≤ c·aᵗ for some c > 0 and a < 1.
 - Signals are sequences `ℕ → E`.
 - Every declaration lives in the `LureStability` namespace, which is what the axiom audit covers.
 - No module's name extends another's (`Foo/Basic.lean`, not `Foo.lean` next to `Foo/`), because the kernel re-check must run on one module at a time.
-- A matrix is Schur stable when its spectral radius over ℂ is less than 1. Stage 1.2 proves this equivalent to ‖Aᵗ‖ ≤ c·aᵗ for some c > 0 and a < 1.
+- Anything without a thesis number goes in Chapter 1 of the blueprint, so that every thesis item keeps its number there.
 - Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1).
 - For stabilisable and detectable systems, S_C(G) = {K ∈ A_C(D) : A_K is Schur stable}. This agrees with Definition 3.2.1 by Lemma 3.2.2.
 
@@ -80,7 +82,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 0.1 | Lean project pinned to a Mathlib release; CI workflow running `lake build`; a stub module. | done |
 | 0.2 | CI gates: warnings fail the build; axiom audit; kernel re-check with `leanchecker`; every file imported. Extra artefact: deliberately bad commits (one with `sorry`, one with a home-made axiom) fail CI and are then reverted. | done |
 | 0.3 | Blueprint skeleton: the 84 Part I items, Lemmas A.1.1–A.1.3, the definitions the thesis does not number, and their dependencies. Extra artefact: a dependency graph that Elvijs checks against the thesis. | done |
-| 0.4 | Conventions module, with a statement card for the conventions above. | todo |
+| 0.4 | Conventions module, with a statement card for the conventions above. | done |
 
 ### Phase 1: Linear systems, time domain only
 
