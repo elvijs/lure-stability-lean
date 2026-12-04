@@ -1,6 +1,7 @@
 module
 
 public import LureStability.Conventions
+public import LureStability.LinearSystem
 
 /-!
 # LureStability
