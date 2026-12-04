@@ -1,0 +1,35 @@
+% Chapter 1: what the thesis defines in running text without a number.
+
+\chapter{Definitions without a thesis number}
+
+\section{Definitions}
+
+\begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
+  \label{def:loop-shift}
+  \uses{def:3.1.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
+  $K \in \AC(D)$. The loop-shifted system $(A_K, B_K, C_K, D_K)$ is
+  \begin{align*}
+    A_K &:= A + BK(I_p - DK)^{-1}C, & B_K &:= B + BK(I_p - DK)^{-1}D,\\
+    C_K &:= (I_p - DK)^{-1}C, & D_K &:= (I_p - DK)^{-1}D,
+  \end{align*}
+  and $G^K := (I_p - GK)^{-1}G$ and $D^K := (I_p - DK)^{-1}D$. Lemma~\ref{lem:3.1.3}
+  shows $G^K = G(I_m - KG)^{-1}$.
+\end{definition}
+
+\begin{definition}[Comparison functions; thesis \S5.1]
+  \label{def:comparison-functions}
+  $\Kc$ is the set of continuous, strictly increasing $\alpha \colon [0, \infty) \to [0, \infty)$
+  with $\alpha(0) = 0$, and $\Kinf$ is the set of unbounded functions in $\Kc$. The
+  discrete-time class $\KL$ consists of the $\beta \colon [0, \infty) \times \N_0 \to [0, \infty)$
+  such that $\beta(\cdot, t) \in \Kc$ for each $t$, and $\beta(s, \cdot)$ is non-increasing
+  with limit $0$ for each $s$.
+\end{definition}
+
+\begin{definition}[$\Kinf$-equivalence; thesis \S5.1]
+  \label{def:kinf-equivalence}
+  \uses{def:comparison-functions}
+  Functions $U, V \colon \F^n \to [0, \infty)$ are $\Kinf$-equivalent, written $U \sim V$,
+  if there are $\alpha_1, \alpha_2 \in \Kinf$ with
+  $\alpha_1(U(\xi)) \le V(\xi) \le \alpha_2(U(\xi))$ for all $\xi \in \F^n$.
+\end{definition}

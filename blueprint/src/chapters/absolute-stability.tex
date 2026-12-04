@@ -1,0 +1,237 @@
+% Chapter 4 of the thesis: Lur'e systems, the Aizerman version of the circle criterion and
+% the "standard" circle criterion.
+
+\chapter{Absolute stability of Lur'e systems}
+
+\section{Lur'e systems}
+
+\begin{definition}[Lur'e system; p.~42]
+  \label{def:4.1.1}
+  \uses{def:2.1.2}
+  For $(A, B, C, D) \in \Sys(m, n, p; \F)$ and $f \colon \F^p \to \F^m$, $(A, B, C, D, f)$
+  is a Lur'e system with behaviour
+  $\Beh(A, B, C, D, f) := \{(x, y) : (f \circ y, x, y) \in \Beh(A, B, C, D)\}$.
+\end{definition}
+
+\begin{definition}[Global stability; p.~43]
+  \label{def:4.1.2}
+  \uses{def:4.1.1}
+  The Lur'e system $(A, B, C, D, f)$ is \emph{globally stable} if there is $c > 0$ with
+  $\norm{x(t)} \le c\norm{x(0)}$ and $\norm{y(t)} \le c\norm{x(0)}$ for all $t$ and all
+  $(x, y) \in \Beh(A, B, C, D, f)$; \emph{globally asymptotically stable} if moreover
+  $x(t) \to 0$ and $y(t) \to 0$ for all trajectories; and \emph{globally exponentially
+  stable} if it is globally stable and there are $c > 0$ and $a \in (0, 1)$ with
+  $\norm{x(t)} \le c a^t \norm{x(0)}$ and $\norm{y(t)} \le c a^t \norm{x(0)}$ for all $t$
+  and all trajectories.
+\end{definition}
+
+\section{Aizerman version of the circle criterion}
+
+\begin{proposition}[Aizerman version of the circle criterion; p.~43]
+  \label{prop:4.2.1}
+  \uses{def:4.1.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$. Let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
+  and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$.
+  \begin{enumerate}
+    \item[(a)] If $\norm{D^K} < 1/r$ and $\norm{f(\xi) - K\xi} \le r\norm{\xi}$ for all
+      $\xi$, then $(A, B, C, D, f)$ is globally stable.
+    \item[(b)] If $f$ is continuous, $\norm{D^K} < 1/r$ and
+      $\norm{f(\xi) - K\xi} < r\norm{\xi}$ for all $\xi \ne 0$, then $(A, B, C, D, f)$ is
+      globally asymptotically stable.
+    \item[(c)] If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$
+      and all $\xi$, then $(A, B, C, D, f)$ is globally exponentially stable.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:3.2.8, lem:2.3.1, lem:3.1.4, lem:3.2.3, lem:3.2.7, lem:2.4.2}
+  Thesis pp.~44--47: combine the quadratic forms of Lemmas~\ref{lem:3.2.8}
+  and~\ref{lem:2.3.1}; Lemmas~\ref{lem:3.1.4}, \ref{lem:3.2.3} and~\ref{lem:3.2.7} give the
+  estimates, and Lemma~\ref{lem:2.4.2} handles the limit in (b).
+\end{proof}
+
+\begin{corollary}[p.~47]
+  \label{cor:4.2.2}
+  \uses{def:4.1.2, def:2.2.2}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Write
+  $s := \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi}$.
+  \begin{enumerate}
+    \item[(a)] If $\Hnorm{G}\norm{f(\xi)} \le \norm{\xi}$ for all $\xi$ and
+      $\norm{D} s < 1$, then $(A, B, C, D, f)$ is globally stable.
+    \item[(b)] If $f$ is continuous, $\Hnorm{G}\norm{f(\xi)} < \norm{\xi}$ for all
+      $\xi \ne 0$ and $\norm{D} s < 1$, then it is globally asymptotically stable.
+    \item[(c)] If $\Hnorm{G} s < 1$, then it is globally exponentially stable.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:4.2.1, lem:3.2.7}
+  Thesis p.~47: Proposition~\ref{prop:4.2.1} with $K = 0$, using Lemma~\ref{lem:3.2.7} for
+  the ball condition. The radius $r$ is left implicit and has to be chosen per part;
+  $r = \Hnorm{G}^{-1}$ fails in (a) when $\norm{D} = \Hnorm{G}$.
+\end{proof}
+
+\begin{example}[p.~48]
+  \label{ex:4.2.3}
+  \uses{def:4.1.2, def:3.2.1}
+  The controllable and observable system
+  $\left(\begin{bmatrix} 0 & -1 \\ -\frac12 & 0 \end{bmatrix},
+  \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},
+  \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix},
+  \begin{bmatrix} 0 & 0 \\ 0 & 2 \end{bmatrix}\right) \in \Sys(2, 2, 2; \R)$ has
+  $\norm{D} = \Hnorm{G} = \norm{G(z_0)} = 2$ for all $\abs{z_0} = 1$, so
+  $\BC(0, \frac12) \subseteq \SC(G)$. The nonlinearity
+  $f(\xi) := \operatorname{diag}(0, \frac12)\xi$ satisfies
+  $\norm{f(\xi)} \le \frac12\norm{\xi}$, but $y_2$ is arbitrary along trajectories, so the
+  conclusions of Proposition~\ref{prop:4.2.1}~(a) and~(b) fail. Thus (a) and (b) cannot
+  drop both $\norm{D^K} < 1/r$ and the assumption on the unit circle.
+\end{example}
+
+\begin{proof}
+  \uses{lem:3.2.7}
+  Thesis p.~48: compute $G$; Lemma~\ref{lem:3.2.7} gives the ball condition.
+\end{proof}
+
+\begin{lemma}[p.~48]
+  \label{lem:4.2.4}
+  \uses{def:3.2.1, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, and let
+  $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and $r > 0$. Then
+  $\norm{D^K} < 1/r$ if and only if $z \mapsto \norm{G^K(z)}$ on $\Ext$ is not the constant
+  $1/r$.
+\end{lemma}
+
+\begin{proof}
+  \uses{prop:3.2.12}
+  Thesis p.~49: $\Hnorm{G^K} \le 1/r$ by Proposition~\ref{prop:3.2.12}; if
+  $\norm{D^K} = 1/r$, the maximum modulus principle applied to
+  $z \mapsto \ip{G^K(1/z)\xi}{\mu}$ on $\Disc$ forces $\norm{G^K} \equiv 1/r$.
+\end{proof}
+
+\begin{corollary}[p.~49]
+  \label{cor:4.2.5}
+  \uses{def:4.1.2, def:3.2.1}
+  Let $(A, b, c, d) \in \Sys(1, n, 1; \F)$ be stabilizable and detectable with
+  non-constant transfer function $g$. Let $k \in \F$ and $r > 0$ with
+  $\BC(k, r) \subseteq \SC(g)$, and let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
+  $\abs{z_0} = 1$.
+  \begin{enumerate}
+    \item[(a)] If $\abs{f(\xi) - k\xi} \le r\abs{\xi}$ for all $\xi$, then the Lur'e system
+      is globally stable.
+    \item[(b)] If $f$ is continuous and $\abs{f(\xi) - k\xi} < r\abs{\xi}$ for all
+      $\xi \ne 0$, then it is globally asymptotically stable.
+    \item[(c)] If $\abs{f(\xi) - k\xi} \le (r - \delta)\abs{\xi}$ for some $\delta > 0$,
+      then it is globally exponentially stable.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  \uses{prop:4.2.1, lem:4.2.4, lem:3.2.7}
+  The thesis gives no proof: Proposition~\ref{prop:4.2.1}, where Lemma~\ref{lem:4.2.4}
+  supplies $\abs{d^k} < 1/r$ because $\abs{g^k}$ is not constant, and
+  Lemma~\ref{lem:3.2.7} the bound $\Hnorm{g^k} \le 1/r$.
+\end{proof}
+
+\begin{example}[p.~50]
+  \label{ex:4.2.6}
+  \uses{def:4.1.2}
+  Examples~\ref{ex:4.2.6}--\ref{ex:4.2.8} use the system $(\frac12, 1, 1, 0)$, with
+  $g(z) = (z - \frac12)^{-1}$, $\Hnorm{g} = 2$ and $\BC(0, \frac12) \subseteq \SC(g)$. For
+  $\varepsilon > 0$ and $f_1(\xi) := (\frac12 + \varepsilon)\xi$, the Lur'e system is not
+  globally stable: the sector bound of Proposition~\ref{prop:4.2.1}~(a) is sharp.
+\end{example}
+
+\begin{proof}
+  Thesis p.~50: $\abs{x(t+1)} = (1 + \varepsilon)\abs{x(t)}$.
+\end{proof}
+
+\begin{example}[p.~50]
+  \label{ex:4.2.7}
+  \uses{def:4.1.2}
+  With $f_2(\xi) := \frac12\xi$ the Lur'e system $(\frac12, 1, 1, 0, f_2)$ is globally
+  stable but not globally asymptotically stable.
+\end{example}
+
+\begin{proof}
+  \uses{prop:4.2.1, lem:3.2.7}
+  Thesis p.~50: global stability by Proposition~\ref{prop:4.2.1}~(a), and $x(t) = x(0)$.
+\end{proof}
+
+\begin{example}[p.~50]
+  \label{ex:4.2.8}
+  \uses{def:4.1.2}
+  With $f_3(\xi) := \xi(\frac12 - \abs{\xi})$ for $\abs{\xi} < 1$ and $f_3(\xi) := 0$
+  otherwise, the Lur'e system $(\frac12, 1, 1, 0, f_3)$ is globally asymptotically stable
+  but not globally exponentially stable.
+\end{example}
+
+\begin{proof}
+  \uses{prop:4.2.1, lem:3.2.7}
+  Thesis pp.~50--51: global asymptotic stability by Proposition~\ref{prop:4.2.1}~(b), and
+  a direct argument against exponential stability. Proposition~\ref{prop:4.2.1}~(b) needs
+  $f_3$ continuous, which it is not at $\pm 1$ (Finding~F8).
+\end{proof}
+
+\begin{proposition}[p.~51]
+  \label{prop:4.2.9}
+  \uses{def:4.1.2, def:3.2.1}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
+  $r > 0$. Then (a), (b) and (c) of Proposition~\ref{prop:4.2.1} hold, without the
+  assumption on the unit circle.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:3.2.9, lem:2.3.1, lem:3.1.4, lem:3.2.3, lem:3.2.7, lem:2.4.2}
+  Thesis p.~51: the proof of Proposition~\ref{prop:4.2.1} with Lemma~\ref{lem:3.2.9} in
+  place of Lemma~\ref{lem:3.2.8}.
+\end{proof}
+
+\section{``Standard'' version of the circle criterion}
+
+\begin{lemma}[p.~52]
+  \label{lem:4.3.1}
+  Let $L \in \F^{m \times p}$ be left-invertible and $L^\sharp := (L^*L)^{-1}L^*$. Then
+  (a) $LL^\sharp$ is the orthogonal projection onto $\operatorname{im} L$;
+  (b) $\norm{LL^\sharp} = 1$;
+  (c) for every $\delta > 0$ there is $\delta_1 > 0$ with
+  $\norm{\xi}^2 - \delta\norm{L^\sharp\xi}^2 \le (1 - \delta_1)^2\norm{\xi}^2$ for all
+  $\xi \in \operatorname{im} L$.
+\end{lemma}
+
+\begin{proof}
+  Thesis pp.~52--53: $LL^\sharp$ is the Moore--Penrose projection, and $L^\sharp$ is
+  bounded below on $(\ker L^\sharp)^\perp = \operatorname{im} L$.
+\end{proof}
+
+\begin{proposition}[``Standard'' version of the circle criterion; p.~52]
+  \label{prop:4.3.2}
+  \uses{def:4.1.2, def:2.2.7, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
+  $(I - K_2G)(I - K_1G)^{-1}$ positive real, and with $K := \frac12(K_1 + K_2)$ and
+  $L := \frac12(K_1 - K_2)$ let $\norm{LD^K} < 1$.
+  \begin{enumerate}
+    \item[(a)] If $\ker(K_1 - K_2) = \{0\}$ and
+      $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le 0$ for all $\xi$, then
+      $(A, B, C, D, f)$ is globally stable.
+    \item[(b)] If $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} < 0$ for all
+      $\xi \ne 0$, then it is globally asymptotically stable. The proof needs $f$
+      continuous, and the statement fails without it (Finding~F7).
+    \item[(c)] If $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le -\delta\norm{\xi}^2$
+      for some $\delta > 0$, then it is globally exponentially stable.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, prop:4.2.9, lem:4.3.1}
+  Thesis pp.~53--55: write the sector condition with $K$ and $L$; Lemma~\ref{lem:2.2.10}
+  and Proposition~\ref{prop:3.2.12} give $\BC(-LL^\sharp, 1) \subseteq \SC(LG^{K_1})$;
+  loop-shift by $K_1$ (Lemma~\ref{lem:3.1.4}) and apply Proposition~\ref{prop:4.2.9} to
+  $(A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1}, g)$ with Lemma~\ref{lem:4.3.1}. The thesis checks
+  that this system is stabilizable and detectable, but Proposition~\ref{prop:4.2.9} needs
+  it controllable and observable; that holds by the same Hautus argument, since $L$ is
+  injective.
+\end{proof}

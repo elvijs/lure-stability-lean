@@ -1,0 +1,53 @@
+% Appendix A.1 of the thesis: discrete-time results involving the positive real lemma.
+% The thesis also restates and proves Lemmas 2.2.9, 3.2.13, 3.2.18 and 3.2.19 there; their
+% entries are in Chapters 2 and 3.
+
+\chapter{Results involving the positive real lemma}
+
+\section{In discrete time}
+
+\begin{lemma}[p.~197]
+  \label{lem:A.1.1}
+  For $M \in \C^{m \times m}$: $\ip{M\eta}{\eta} = 0$ for all $\eta \in \C^m$ if and only if
+  $M = 0$.
+\end{lemma}
+
+\begin{proof}
+  Thesis p.~197: evaluate at $r\nu_j + e^{i\theta}\nu_k$ for standard basis vectors.
+\end{proof}
+
+\begin{lemma}[p.~197]
+  \label{lem:A.1.2}
+  \uses{def:2.2.7}
+  If $G \in \F(z)^{m \times m}$ is positive real, then its entries are analytic in $\Ext$
+  and $G$ has no poles or zeros in $\Ext$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:A.1.1}
+  Thesis pp.~197--198: expand $G$ in a Laurent series at $z_0 \in \Ext$; a leading term of
+  nonzero order contradicts positive realness on a small circle around $z_0$, by
+  Lemma~\ref{lem:A.1.1}.
+\end{proof}
+
+\begin{lemma}[p.~200]
+  \label{lem:A.1.3}
+  \uses{def:2.1.2, def:loop-shift}
+  Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$, let
+  $\lambda \in \C \setminus \{0\}$ with $K, \lambda I + K \in \AC(D)$, and let
+  $N := \lambda I + K$.
+  \begin{enumerate}
+    \item[(a)] The transfer function of $(A_N, B_N, 2\lambda C_N, I + 2\lambda D_N)$ is
+      $I + 2\lambda G^N$.
+    \item[(b)] If $(u, x, y) \in \Beh(A, B, C, D)$, then
+      $(u - \lambda y - Ky, x, u + \lambda y - Ky) \in \Beh(A_N, B_N, 2\lambda C_N, I + 2\lambda D_N)$.
+    \item[(c)] If $(A, B, C, D)$ is controllable and observable, then so is
+      $(A_N, B_N, 2\lambda C_N, I + 2\lambda D_N)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4}
+  Thesis p.~200: (a) and (b) from Lemma~\ref{lem:3.1.4}; (c) by the Hautus test, using
+  $\lambda \ne 0$.
+\end{proof}
