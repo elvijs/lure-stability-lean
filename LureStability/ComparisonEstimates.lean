@@ -45,7 +45,8 @@ theorem exists_sub_add_le_max (hα : IsClassKInf α) (hγ : IsClassKInf γ)
   · -- `x − α(x) < x`, since `α(x) > 0`.
     have hαx : 0 < α x := by simpa [hα.map_zero] using hα.strictMono hx
     calc x / 2 + (x - α x) / 2 < x / 2 + x / 2 :=
-          add_lt_add_left ((div_lt_div_iff_of_pos_right two_pos).mpr (tsub_lt_self hx hαx)) _
+          add_lt_add_of_le_of_lt le_rfl
+            ((div_lt_div_iff_of_pos_right two_pos).mpr (tsub_lt_self hx hαx))
       _ = x := add_halves x
   rcases le_or_gt (γ y) (α x / 2) with h | h
   · -- `γ(y) ≤ α(x)/2`: then `(id − α)(x) + γ(y) ≤ x − α(x)/2 = α̃(x)`.
@@ -64,7 +65,7 @@ theorem exists_sub_add_le_max (hα : IsClassKInf α) (hγ : IsClassKInf γ)
       calc x = β (α x) := (hβα x).symm
         _ < β (2 * γ y) := hβ.strictMono hlt
     have h3 : x - α x < β (2 * γ y) - α (β (2 * γ y)) := hid.strictMono hx
-    exact (add_lt_add_right h3 _).le
+    exact add_le_add h3.le le_rfl
 
 /-- Lemma 5.1.8: for `α ∈ K∞` and `ε > 0`, `α(x + y) ≤ α((1 + ε)x) + α(ky)` with the thesis's
 `k = 1 + 1/ε`. -/
@@ -74,11 +75,11 @@ theorem map_add_le (hα : IsClassKInf α) {ε : ℝ≥0} (hε : 0 < ε) (x y : �
   have key : x + y ≤ max ((1 + ε) * x) ((1 + ε⁻¹) * y) := by
     rcases le_total y (ε * x) with h | h
     · refine le_max_of_le_left ?_
-      calc x + y ≤ x + ε * x := add_le_add_left h x
+      calc x + y ≤ x + ε * x := add_le_add le_rfl h
         _ = (1 + ε) * x := by ring
     · refine le_max_of_le_right ?_
       have hx : x ≤ ε⁻¹ * y := (le_inv_mul_iff₀ hε).mpr h
-      calc x + y ≤ ε⁻¹ * y + y := add_le_add_right hx y
+      calc x + y ≤ ε⁻¹ * y + y := add_le_add hx le_rfl
         _ = (1 + ε⁻¹) * y := by ring
   calc α (x + y) ≤ α (max ((1 + ε) * x) ((1 + ε⁻¹) * y)) := hα.strictMono.monotone key
     _ = max (α ((1 + ε) * x)) (α ((1 + ε⁻¹) * y)) := hα.toIsClassK.map_max _ _
@@ -91,10 +92,10 @@ theorem exists_mul_le (hα : IsClassKInf α) :
   obtain ⟨β, hβ, hβα, -⟩ := hα.exists_inverse
   refine ⟨fun y ↦ y * β y, isClassKInf_id.mul hβ, fun x y ↦ ?_⟩
   rcases le_total y (α x) with h | h
-  · exact (mul_le_mul_left' h x).trans le_self_add
+  · exact (mul_le_mul_of_nonneg_left h zero_le).trans le_self_add
   · -- `y ≥ α(x)` gives `x ≤ α⁻¹(y)`.
     have hx : x ≤ β y := (hβα x).symm.le.trans (hβ.strictMono.monotone h)
-    calc x * y ≤ β y * y := mul_le_mul_right' hx y
+    calc x * y ≤ β y * y := mul_le_mul_of_nonneg_right hx zero_le
       _ = y * β y := mul_comm _ _
       _ ≤ x * α x + y * β y := le_add_self
 
