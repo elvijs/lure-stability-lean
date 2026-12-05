@@ -57,7 +57,7 @@ protected theorem add (hα : IsClassK α) (hβ : IsClassK β) : IsClassK fun s �
 /-- Lemma 5.1.1, products. -/
 protected theorem mul (hα : IsClassK α) (hβ : IsClassK β) : IsClassK fun s ↦ α s * β s where
   continuous := hα.continuous.mul hβ.continuous
-  strictMono := fun _ _ h ↦ mul_lt_mul'' (hα.strictMono h) (hβ.strictMono h) (zero_le _) (zero_le _)
+  strictMono := fun _ _ h ↦ mul_lt_mul'' (hα.strictMono h) (hβ.strictMono h) zero_le zero_le
   map_zero := by simp [hα.map_zero]
 
 /-- Lemma 5.1.1, compositions. -/
@@ -107,7 +107,7 @@ namespace IsClassKInf
 protected theorem add (hα : IsClassKInf α) (hβ : IsClassKInf β) :
     IsClassKInf fun s ↦ α s + β s :=
   { hα.toIsClassK.add hβ.toIsClassK with
-    tendsto_atTop := tendsto_atTop_mono (fun _ ↦ le_add_of_nonneg_right (zero_le _))
+    tendsto_atTop := tendsto_atTop_mono (fun _ ↦ le_add_of_nonneg_right zero_le)
       hα.tendsto_atTop }
 
 /-- Lemma 5.1.2, products. -/
@@ -152,8 +152,8 @@ theorem exists_inverse (hα : IsClassKInf α) :
   -- `α` is onto, by the intermediate value theorem on `[0, s]` with `α(s)` large.
   have hsurj : Function.Surjective α := fun y ↦ by
     obtain ⟨s, hs⟩ := (hα.tendsto_atTop.eventually (eventually_ge_atTop y)).exists
-    obtain ⟨x, -, hx⟩ := intermediate_value_Icc (zero_le s) hα.continuous.continuousOn
-      ⟨by rw [hα.map_zero]; exact zero_le y, hs⟩
+    obtain ⟨x, -, hx⟩ := intermediate_value_Icc (show (0 : ℝ≥0) ≤ s from zero_le) hα.continuous.continuousOn
+      ⟨by rw [hα.map_zero]; exact zero_le, hs⟩
     exact ⟨x, hx⟩
   -- The inverse of the order isomorphism `α`.
   refine ⟨(StrictMono.orderIsoOfSurjective α hα.strictMono hsurj).symm,
@@ -196,10 +196,10 @@ theorem kInfEquiv_add_max (α₁ α₂ : ℝ≥0 → ℝ≥0) :
     ⟨⟨continuous_id.div_const 2, fun _ _ h ↦ (div_lt_div_iff_of_pos_right two_pos).mpr h,
       zero_div 2⟩, tendsto_id.atTop_div_const two_pos⟩
   refine ⟨fun s ↦ s / 2, id, hhalf, isClassKInf_id, fun s ↦ ⟨?_, ?_⟩⟩
-  · show (α₁ s + α₂ s) / 2 ≤ max (α₁ s) (α₂ s)
+  · change (α₁ s + α₂ s) / 2 ≤ max (α₁ s) (α₂ s)
     rw [div_le_iff₀ two_pos, mul_two]
     exact add_le_add (le_max_left _ _) (le_max_right _ _)
-  · show max (α₁ s) (α₂ s) ≤ α₁ s + α₂ s
-    exact max_le (le_add_of_nonneg_right (zero_le _)) (le_add_of_nonneg_left (zero_le _))
+  · change max (α₁ s) (α₂ s) ≤ α₁ s + α₂ s
+    exact max_le (le_add_of_nonneg_right zero_le) (le_add_of_nonneg_left zero_le)
 
 end LureStability
