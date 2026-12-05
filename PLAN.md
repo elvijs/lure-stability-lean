@@ -55,7 +55,7 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 - Every declaration lives in the `LureStability` namespace, which is what the axiom audit covers.
 - No module's name extends another's (`Foo/Basic.lean`, not `Foo.lean` next to `Foo/`), because the kernel re-check must run on one module at a time.
 - Anything without a thesis number goes in Chapter 1 of the blueprint, so that every thesis item keeps its number there.
-- Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1).
+- Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1). Admissible feedback and the loop shift are defined over the system's field, so for a real system the complex case applies them to the complexified system.
 - For stabilisable and detectable systems, S_C(G) = {K ∈ A_C(D) : A_K is Schur stable}. This agrees with Definition 3.2.1 by Lemma 3.2.2.
 
 ## Named hypotheses
@@ -94,7 +94,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | done |
 | 1.5 | Stabilisability and detectability; Lemma 2.3.1. | done |
 | 1.6 | Lemma 2.2.1. | done |
-| 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | todo |
+| 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); the first part of Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | done |
 | 1.8 | Definition 2.4.1 and Lemma 2.4.2. | todo |
 
 ### Phase 2: Comparison functions and ISS
@@ -125,7 +125,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 | Stage | Content | Status |
 |---|---|---|
-| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b). | todo |
+| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b); the second part of Lemma 3.1.5. | todo |
 | 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | todo |
 | 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | todo |
 | 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | todo |
