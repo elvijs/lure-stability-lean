@@ -175,8 +175,8 @@ theorem stabilizable_loopShift_iff (S : LinearSystem 𝕜 m n p) {K : Matrix (Fi
       have hL : S.B * K * ((1 - S.D * K)⁻¹ * (1 - S.D * K)) * S.D = S.B * K * S.D := by
         rw [nonsing_inv_mul _ hdet, Matrix.mul_one]
       simp only [loopShift_B, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one,
-        Matrix.one_mul, Matrix.mul_assoc] at hL ⊢
-      rw [hL]
+        Matrix.mul_assoc] at hL ⊢
+      rw [← hL]
       abel
     refine ⟨(1 - K * S.D) * (F - K * (1 - S.D * K)⁻¹ * S.C), ?_⟩
     have heq : (S.loopShift K).A +
