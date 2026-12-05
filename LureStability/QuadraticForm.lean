@@ -25,7 +25,7 @@ kernel (`exists_norm_starProjection_ker_le`).
 @[expose] public section
 
 open Matrix RCLike
-open scoped Matrix.Norms.L2Operator InnerProductSpace
+open scoped Matrix.Norms.L2Operator InnerProductSpace ComplexOrder
 
 namespace LureStability
 
