@@ -147,6 +147,8 @@
 
 \begin{definition}[Comparison functions; thesis \S5.1]
   \label{def:comparison-functions}
+  \lean{LureStability.IsClassK, LureStability.IsClassKInf, LureStability.IsClassKL}
+  \leanok
   $\Kc$ is the set of continuous, strictly increasing $\alpha \colon [0, \infty) \to [0, \infty)$
   with $\alpha(0) = 0$, and $\Kinf$ is the set of unbounded functions in $\Kc$. The
   discrete-time class $\KL$ consists of the $\beta \colon [0, \infty) \times \N_0 \to [0, \infty)$
@@ -157,6 +159,8 @@
 \begin{definition}[$\Kinf$-equivalence; thesis \S5.1]
   \label{def:kinf-equivalence}
   \uses{def:comparison-functions}
+  \lean{LureStability.KInfEquiv}
+  \leanok
   Functions $U, V \colon \F^n \to [0, \infty)$ are $\Kinf$-equivalent, written $U \sim V$,
   if there are $\alpha_1, \alpha_2 \in \Kinf$ with
   $\alpha_1(U(\xi)) \le V(\xi) \le \alpha_2(U(\xi))$ for all $\xi \in \F^n$.
