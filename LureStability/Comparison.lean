@@ -102,6 +102,14 @@ end IsClassK
 theorem isClassKInf_id : IsClassKInf id :=
   ⟨⟨continuous_id, strictMono_id, rfl⟩, tendsto_id⟩
 
+theorem isClassKInf_div_two : IsClassKInf fun s ↦ s / 2 :=
+  ⟨⟨continuous_id.div_const 2, fun _ _ h ↦ (div_lt_div_iff_of_pos_right two_pos).mpr h,
+    zero_div 2⟩, tendsto_id.atTop_div_const two_pos⟩
+
+theorem isClassKInf_two_mul : IsClassKInf fun s ↦ 2 * s :=
+  ⟨⟨continuous_const.mul continuous_id, fun _ _ h ↦ mul_lt_mul_of_pos_left h two_pos,
+    mul_zero 2⟩, tendsto_id.const_mul_atTop two_pos⟩
+
 namespace IsClassKInf
 
 /-- Lemma 5.1.2, sums. -/
@@ -212,10 +220,7 @@ theorem kInfEquiv_equivalence {X : Type*} : Equivalence (KInfEquiv (X := X)) whe
 class `K∞`; the proof only needs their values to lie in `[0, ∞)`. -/
 theorem kInfEquiv_add_max (α₁ α₂ : ℝ≥0 → ℝ≥0) :
     KInfEquiv (fun s ↦ α₁ s + α₂ s) fun s ↦ max (α₁ s) (α₂ s) := by
-  have hhalf : IsClassKInf fun s : ℝ≥0 ↦ s / 2 :=
-    ⟨⟨continuous_id.div_const 2, fun _ _ h ↦ (div_lt_div_iff_of_pos_right two_pos).mpr h,
-      zero_div 2⟩, tendsto_id.atTop_div_const two_pos⟩
-  refine ⟨fun s ↦ s / 2, id, hhalf, isClassKInf_id, fun s ↦ ⟨?_, ?_⟩⟩
+  refine ⟨fun s ↦ s / 2, id, isClassKInf_div_two, isClassKInf_id, fun s ↦ ⟨?_, ?_⟩⟩
   · change (α₁ s + α₂ s) / 2 ≤ max (α₁ s) (α₂ s)
     rw [div_le_iff₀ two_pos, mul_two]
     exact add_le_add (le_max_left _ _) (le_max_right _ _)
