@@ -1,5 +1,6 @@
 module
 
+public import LureStability.Comparison
 public import LureStability.Conventions
 public import LureStability.LinearSystem
 public import LureStability.LoopShift
