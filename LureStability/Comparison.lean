@@ -152,7 +152,8 @@ theorem exists_inverse (hα : IsClassKInf α) :
   -- `α` is onto, by the intermediate value theorem on `[0, s]` with `α(s)` large.
   have hsurj : Function.Surjective α := fun y ↦ by
     obtain ⟨s, hs⟩ := (hα.tendsto_atTop.eventually (eventually_ge_atTop y)).exists
-    obtain ⟨x, -, hx⟩ := intermediate_value_Icc (show (0 : ℝ≥0) ≤ s from zero_le) hα.continuous.continuousOn
+    obtain ⟨x, -, hx⟩ := intermediate_value_Icc (show (0 : ℝ≥0) ≤ s from zero_le)
+      hα.continuous.continuousOn
       ⟨by rw [hα.map_zero]; exact zero_le, hs⟩
     exact ⟨x, hx⟩
   -- The inverse of the order isomorphism `α`.
