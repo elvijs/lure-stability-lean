@@ -210,6 +210,8 @@
 
 \begin{definition}[$\omega$-limit set; p.~27]
   \label{def:2.4.1}
+  \lean{LureStability.omegaLimitSet, Metric.infDist}
+  \leanok
   For $v \in (\F^m)^{\N_0}$, $\Omega_v$ is the set of $\xi \in \F^m$ such that
   $v(t_j) \to \xi$ along some sequence $t_j \to \infty$. For nonempty $S \subseteq \F^m$,
   $\operatorname{dist}(\xi, S) := \inf_{\mu \in S} \norm{\xi - \mu}$.
@@ -218,10 +220,14 @@
 \begin{lemma}[p.~28]
   \label{lem:2.4.2}
   \uses{def:2.4.1}
+  \lean{LureStability.nonempty_omegaLimitSet_and_tendsto_infDist}
+  \leanok
   If $v \in (\F^m)^{\N_0}$ is bounded, then $\Omega_v$ is nonempty and
   $\operatorname{dist}(v(t), \Omega_v) \to 0$ as $t \to \infty$.
 \end{lemma}
 
 \begin{proof}
-  Thesis p.~28: the Bolzano--Weierstrass theorem, twice.
+  \leanok
+  Thesis p.~28: the Bolzano--Weierstrass theorem, twice. Lean states it for bounded
+  sequences in any proper metric space.
 \end{proof}
