@@ -105,9 +105,10 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.2.2, lem:schur-stable-norm-pow, lem:variation-of-constants}
-  Thesis p.~34: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and
-  $x(t) = A^t x(0) + \sum_{s < t} A^{t-1-s} B u(s)$ (Lemma~\ref{lem:variation-of-constants}).
+  \uses{lem:3.2.2, lem:state-bound}
+  Thesis p.~34: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and then
+  Lemma~\ref{lem:state-bound}, which the thesis derives from
+  $x(t) = A^t x(0) + \sum_{s < t} A^{t-1-s} B u(s)$.
 \end{proof}
 
 \begin{lemma}[p.~34]

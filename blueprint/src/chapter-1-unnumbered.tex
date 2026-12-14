@@ -77,6 +77,25 @@
   Induction on $t$.
 \end{proof}
 
+\begin{lemma}[State bound for a Schur stable state matrix]
+  \label{lem:state-bound}
+  \uses{def:2.1.2, def:schur-stable}
+  \lean{LureStability.LinearSystem.norm_state_le_of_schurStable}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ with $A$ Schur stable. Then there are $c > 0$ and
+  $a \in (0, 1)$ such that
+  $\norm{x(t)} \le c a^t \norm{x(0)} + c \max_{0 \le s \le t} \norm{u(s)}$
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-norm-pow, lem:variation-of-constants}
+  \leanok
+  Bound the terms of the variation-of-constants formula with
+  $\norm{A^t} \le c_0 a^t$ and sum the geometric series:
+  $c := c_0 (1 + \norm{B} / (1 - a))$ works.
+\end{proof}
+
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
   \uses{def:3.1.1}
