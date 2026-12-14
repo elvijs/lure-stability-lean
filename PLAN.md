@@ -92,7 +92,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 1.2 | Schur stability ⇔ ‖Aᵗ‖ ≤ c·aᵗ, via Gelfand's formula. | done |
 | 1.3 | Lemma 3.2.3, assuming Schur stability of A directly. | done |
 | 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | done |
-| 1.5 | Stabilisability and detectability; Lemma 2.3.1. | todo |
+| 1.5 | Stabilisability and detectability; Lemma 2.3.1. | done |
 | 1.6 | Lemma 2.2.1. | todo |
 | 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | todo |
 | 1.8 | Definition 2.4.1 and Lemma 2.4.2. | todo |
@@ -172,6 +172,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F9. Example 5.3.3.** The function α(s) := ½ − e^{−s} has α(0) = −½, so it is not in K. With α(s) := ½(1 − e^{−s}) the example works as written: α ∈ K \ K∞ and α(s) ≤ ½s, so f satisfies (5.3.2) with this α; no α₁ ∈ K∞ fits; and d ≡ 1 + ε gives x(t + 1) ≥ x(t) + ε. Resolution: use α(s) := ½(1 − e^{−s}).
 
 **F10. Proof of Proposition 5.1.15.** With f(s) := s ∧ f̃(s), s² f(s²) = s⁴ ∧ sα(s), not s³ ∧ sα(s), so η should be s ↦ s⁴ ∧ sα(s). In the closing chain of inequalities the first, ∫f ≥ ∫f̃, is reversed, since f ≤ f̃, and the last needs the lower limit (α⁻¹(1))² instead of α⁻¹(1). The conclusion stands: f = f̃ on [c₁, ∞), and f̃(s) ≥ s^{−1/2} for s ≥ (α⁻¹(1))². The statement is unaffected.
+
+**F11. Typo in the proof of Lemma 2.3.1.** The proof takes H ∈ F^{n×m}; for A + HC to be defined, H ∈ F^{n×p}.
 
 ## Workflow
 
