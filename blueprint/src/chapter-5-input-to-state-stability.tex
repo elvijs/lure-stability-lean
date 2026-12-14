@@ -8,55 +8,75 @@
 \begin{lemma}[p.~59]
   \label{lem:5.1.1}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassK.add, LureStability.IsClassK.mul, LureStability.IsClassK.comp,
+    LureStability.IsClassK.min, LureStability.IsClassK.max, LureStability.IsClassK.finset_inf',
+    LureStability.IsClassK.finset_sup'}
+  \leanok
   $\Kc$ is closed under addition, multiplication, composition, and minima and maxima of
   finitely many functions.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   The thesis omits the proof as straightforward.
 \end{proof}
 
 \begin{lemma}[p.~59]
   \label{lem:5.1.2}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.add, LureStability.IsClassKInf.mul,
+    LureStability.IsClassKInf.comp, LureStability.IsClassKInf.min, LureStability.IsClassKInf.max,
+    LureStability.IsClassKInf.finset_inf', LureStability.IsClassKInf.finset_sup',
+    LureStability.IsClassKInf.exists_inverse}
+  \leanok
   $\Kinf$ is closed under addition, multiplication, composition, minima and maxima of
   finitely many functions, and inversion.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   The thesis omits the proof as straightforward.
 \end{proof}
 
 \begin{lemma}[p.~59]
   \label{lem:5.1.3}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassK.map_min, LureStability.IsClassK.map_max}
+  \leanok
   For $\alpha \in \Kc$ and $a, b \ge 0$: $\alpha(a \wedge b) = \alpha(a) \wedge \alpha(b)$
   and $\alpha(a \vee b) = \alpha(a) \vee \alpha(b)$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   The thesis omits the proof as straightforward.
 \end{proof}
 
 \begin{lemma}[p.~59]
   \label{lem:5.1.4}
   \uses{def:kinf-equivalence}
+  \lean{LureStability.kInfEquiv_equivalence}
+  \leanok
   $\Kinf$-equivalence is an equivalence relation.
 \end{lemma}
 
 \begin{proof}
   \uses{lem:5.1.2}
+  \leanok
   Thesis p.~59: symmetry from the inverses in Lemma~\ref{lem:5.1.2}.
 \end{proof}
 
 \begin{lemma}[p.~59]
   \label{lem:5.1.5}
   \uses{def:kinf-equivalence}
+  \lean{LureStability.kInfEquiv_add_max}
+  \leanok
   For $\alpha_1, \alpha_2 \in \Kinf$, $\alpha_1 + \alpha_2$ and $\alpha_1 \vee \alpha_2$ are
   $\Kinf$-equivalent.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   $a \vee b \le a + b \le 2(a \vee b)$ for $a, b \ge 0$ (thesis p.~59).
 \end{proof}
 
