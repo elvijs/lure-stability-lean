@@ -18,6 +18,7 @@ Section 5.1. The classes `K`, `K∞` and (discrete-time) `KL` of comparison func
 * Lemma 5.1.3: `IsClassK.map_min` and `IsClassK.map_max`.
 * Lemma 5.1.4: `kInfEquiv_equivalence`.
 * Lemma 5.1.5: `kInfEquiv_add_max`.
+* Lemma 5.1.6: `IsClassKInf.exists_le_and_sub`.
 -/
 
 @[expose] public section
@@ -163,6 +164,24 @@ theorem exists_inverse (hα : IsClassKInf α) :
     StrictMono.orderIsoOfSurjective_self_symm_apply α hα.strictMono hsurj⟩
   simpa [hα.map_zero] using
     StrictMono.orderIsoOfSurjective_symm_apply_self α hα.strictMono hsurj 0
+
+/-- Lemma 5.1.6: for `α ∈ K∞` there is `α₁ ∈ K∞` with `α₁ ≤ α` and `id − α₁ ∈ K∞`.
+
+The thesis builds `α₁(x) := min_{s ∈ [0, x]} (α(s) + (x − s)/2)`. Here `α₁` is the inverse of
+`γ(y) := α⁻¹(y) + 2y`, which avoids the minimisation: `γ ≥ α⁻¹` gives `α₁ ≤ α`, and
+`x = γ(α₁(x))` gives `x − α₁(x) = α⁻¹(α₁(x)) + α₁(x)`, a function of class `K∞` by Lemma 5.1.2. -/
+theorem exists_le_and_sub (hα : IsClassKInf α) :
+    ∃ α₁ : ℝ≥0 → ℝ≥0, IsClassKInf α₁ ∧ (∀ s, α₁ s ≤ α s) ∧ IsClassKInf fun s ↦ s - α₁ s := by
+  obtain ⟨β, hβ, -, hαβ⟩ := hα.exists_inverse
+  have hγ : IsClassKInf fun y ↦ β y + y + y := (hβ.add isClassKInf_id).add isClassKInf_id
+  obtain ⟨α₁, hα₁, -, hγα₁⟩ := hγ.exists_inverse
+  have hx : ∀ x, β (α₁ x) + α₁ x + α₁ x = x := hγα₁
+  have hid : ∀ x, x - α₁ x = β (α₁ x) + α₁ x := fun x ↦ tsub_eq_of_eq_add (hx x).symm
+  refine ⟨α₁, hα₁, fun x ↦ ?_, ?_⟩
+  · calc α₁ x = α (β (α₁ x)) := (hαβ _).symm
+      _ ≤ α x := hα.strictMono.monotone ((le_self_add.trans le_self_add).trans_eq (hx x))
+  · rw [show (fun s ↦ s - α₁ s) = fun s ↦ β (α₁ s) + α₁ s from funext hid]
+    exact (hβ.comp hα₁).add hα₁
 
 end IsClassKInf
 

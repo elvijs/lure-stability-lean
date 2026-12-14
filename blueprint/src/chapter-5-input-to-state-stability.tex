@@ -83,12 +83,21 @@
 \begin{lemma}[p.~60]
   \label{lem:5.1.6}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.exists_le_and_sub}
+  \leanok
   For $\alpha \in \Kinf$ there is $\alpha_1 \in \Kinf$ with $\alpha_1 \le \alpha$ and
   $\id - \alpha_1 \in \Kinf$.
 \end{lemma}
 
 \begin{proof}
-  Thesis pp.~60--61, an alternative to the proof of Jiang and Wang~[31, Lemma~B.1].
+  \uses{lem:5.1.2}
+  \leanok
+  Thesis pp.~60--61, an alternative to the proof of Jiang and Wang~[31, Lemma~B.1], takes
+  $\alpha_1(x) := \min_{s \in [0, x]} (\alpha(s) + \frac12(x - s))$. The formal proof takes
+  $\alpha_1 := \gamma^{-1}$ for $\gamma := \alpha^{-1} + 2\,\id$ instead. Then $\gamma \ge \alpha^{-1}$
+  gives $\alpha_1 \le \alpha$, and $x = \gamma(\alpha_1(x))$ gives
+  $(\id - \alpha_1)(x) = \alpha^{-1}(\alpha_1(x)) + \alpha_1(x)$, which is in $\Kinf$ by
+  Lemma~\ref{lem:5.1.2}.
 \end{proof}
 
 \begin{lemma}[p.~61]
