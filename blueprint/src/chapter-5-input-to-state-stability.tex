@@ -103,6 +103,8 @@
 \begin{lemma}[p.~61]
   \label{lem:5.1.7}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.exists_sub_add_le_max}
+  \leanok
   Let $\alpha, \gamma \in \Kinf$ with $\id - \alpha \in \Kinf$. Then there are
   $\tilde\alpha, \tilde\gamma \in \Kinf$ with $\tilde\alpha < \id$ on $(0, \infty)$ and
   $(\id - \alpha)(x) + \gamma(y) \le \tilde\alpha(x) \vee \tilde\gamma(y)$ for all
@@ -111,6 +113,7 @@
 
 \begin{proof}
   \uses{lem:5.1.2}
+  \leanok
   Thesis p.~62: $\tilde\alpha := \id - \frac12\alpha$ and
   $\tilde\gamma := (\id - \alpha) \circ \alpha^{-1} \circ (2\gamma) + \gamma$, which are in
   $\Kinf$ by Lemma~\ref{lem:5.1.2}.
@@ -119,23 +122,31 @@
 \begin{lemma}[p.~62]
   \label{lem:5.1.8}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.map_add_le}
+  \leanok
   For $\alpha \in \Kinf$ and $\varepsilon > 0$ there is $k > 0$ (for instance
   $k = 1 + 1/\varepsilon$) with $\alpha(x + y) \le \alpha((1 + \varepsilon)x) + \alpha(ky)$
   for all $x, y \ge 0$.
 \end{lemma}
 
 \begin{proof}
+  \uses{lem:5.1.3}
+  \leanok
   Thesis p.~62: $x + y \le (1 + \varepsilon)x \vee ky$.
 \end{proof}
 
 \begin{lemma}[p.~62]
   \label{lem:5.1.9}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.exists_mul_le}
+  \leanok
   For $\alpha \in \Kinf$ there is $\gamma \in \Kinf$ with
   $xy \le x\alpha(x) + \gamma(y)$ for all $x, y \ge 0$.
 \end{lemma}
 
 \begin{proof}
+  \uses{lem:5.1.2}
+  \leanok
   Thesis p.~62: $\gamma(y) := y\alpha^{-1}(y)$.
 \end{proof}
 

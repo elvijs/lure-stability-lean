@@ -103,7 +103,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 |---|---|---|
 | 2.1 | Classes K, K∞ and KL; Lemmas 5.1.1–5.1.5. | done |
 | 2.2 | Lemma 5.1.6. | done |
-| 2.3 | Lemmas 5.1.7–5.1.9. | todo |
+| 2.3 | Lemmas 5.1.7–5.1.9. | done |
 | 2.4 | Definition 5.1.10; Lemmas 5.1.11–5.1.12. | todo |
 | 2.5 | Lemma 4.3.1; Lemmas 5.1.13–5.1.14. | todo |
 | 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | todo |
