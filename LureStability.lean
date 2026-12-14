@@ -2,6 +2,7 @@ module
 
 public import LureStability.Conventions
 public import LureStability.LinearSystem
+public import LureStability.Lyapunov
 public import LureStability.SchurStability
 public import LureStability.StateBound
 

@@ -91,7 +91,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 1.1 | Definitions 2.1.1–2.1.2, 4.1.1 and 5.2.1: systems, behaviours and Lur'e behaviours; the solution formula x(t) = Aᵗ x(0) + Σ_{s<t} A^{t−1−s} B u(s). | done |
 | 1.2 | Schur stability ⇔ ‖Aᵗ‖ ≤ c·aᵗ, via Gelfand's formula. | done |
 | 1.3 | Lemma 3.2.3, assuming Schur stability of A directly. | done |
-| 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | todo |
+| 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | done |
 | 1.5 | Stabilisability and detectability; Lemma 2.3.1. | todo |
 | 1.6 | Lemma 2.2.1. | todo |
 | 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | todo |
