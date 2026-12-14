@@ -33,14 +33,20 @@
 
 \begin{lemma}[p.~20]
   \label{lem:2.2.1}
+  \lean{LureStability.re_inner_eq_zero_iff_of_posSemidef,
+    LureStability.exists_projection_of_posSemidef}
+  \leanok
   Let $P = P^* \in \F^{n \times n}$ be positive semi-definite and $V(\xi) := \ip{P\xi}{\xi}$.
   Then $V^{-1}(0) = \ker P$, and there are a projection $\Pi$ with $\ker \Pi = \ker P$ and
   $c > 0$ such that $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi \in \F^n$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis p.~21: diagonalise $P$ by the spectral theorem and take $\Pi$ the orthogonal
-  projection onto $(\ker P)^\perp$.
+  projection onto $(\ker P)^\perp$. The formal proof takes the same $\Pi$ but does not
+  diagonalise: it uses $\norm{P\xi}^2 \le (\norm{P} + 1) V(\xi)$ and that $P$ is bounded
+  below on $(\ker P)^\perp$.
 \end{proof}
 
 \begin{definition}[Hardy space; p.~21]

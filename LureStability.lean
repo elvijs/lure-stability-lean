@@ -4,6 +4,7 @@ public import LureStability.Conventions
 public import LureStability.LinearSystem
 public import LureStability.Lyapunov
 public import LureStability.OutputInjection
+public import LureStability.QuadraticForm
 public import LureStability.SchurStability
 public import LureStability.Stabilizability
 public import LureStability.StateBound
