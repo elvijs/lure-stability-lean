@@ -63,12 +63,20 @@
 \begin{lemma}[Bounded real lemma, stabilizable and detectable systems; p.~22]
   \label{lem:2.2.3}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma, LureStability.LinearSystem.IsDissipative,
+    LureStability.BoundedRealLemma.exists_posSemidef_isDissipative}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, $\Hnorm{G} \le 1$ and $\norm{G(z_0)} < 1$ for some $\abs{z_0} = 1$. Then
   there are matrices $L$, $W$ and a positive semi-definite $P = P^* \in \F^{n \times n}$ with
   \[
     A^*PA - P + C^*C = -L^*L, \quad A^*PB + C^*D = -L^*W, \quad B^*PB + D^*D = I - W^*W.
   \]
+  Lean states the complex case as a named hypothesis in dissipation-inequality form: there is
+  a positive semi-definite $P$ with
+  $\ip{P(A\xi + Bu)}{A\xi + Bu} - \ip{P\xi}{\xi} \le \norm{u}^2 - \norm{C\xi + Du}^2$ for all
+  $\xi$ and $u$. The equations above give this with slack $\norm{L\xi + Wu}^2$. The case
+  $\F = \R$ is derived from the complex one (Finding~F3).
 \end{lemma}
 
 \begin{proof}
@@ -76,7 +84,8 @@
   Cited: Wimmer~[62, Theorem~5.3], which is complex; the thesis extends it to $\F = \R$ by
   inspection (Finding~F3). Before citing it, the thesis notes $\sigma(A) \subseteq \Disc$,
   which is Lemma~\ref{lem:3.2.2}. In Lean this is the named hypothesis
-  \texttt{BoundedRealLemma}.
+  \texttt{BoundedRealLemma}. For $\F = \R$, Lean applies it to the complexified system and
+  takes the real part of $P$: for real $\xi$, $\ip{P\xi}{\xi} = \ip{(\operatorname{Re} P)\xi}{\xi}$.
 \end{proof}
 
 \begin{lemma}[Bounded real lemma, minimal systems; p.~22]
