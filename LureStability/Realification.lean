@@ -67,9 +67,17 @@ def realify (M : Matrix (Fin p) (Fin m) ℂ) : Matrix (Fin (p + p)) (Fin (m + m)
 /-- The realification of `M*` is the transpose of the realification of `M`. -/
 theorem realify_conjTranspose (M : Matrix (Fin p) (Fin m) ℂ) : realify Mᴴ = (realify M)ᴴ := by
   ext i j
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;>
-    refine Fin.addCases (fun b ↦ ?_) (fun b ↦ ?_) j <;>
-    simp
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · refine Fin.addCases (fun b ↦ ?_) (fun b ↦ ?_) j
+    · simp only [realify_apply_castAdd_castAdd, conjTranspose_apply, star_trivial,
+        Complex.star_def, Complex.conj_re]
+    · simp only [realify_apply_castAdd_natAdd, realify_apply_natAdd_castAdd, conjTranspose_apply,
+        star_trivial, Complex.star_def, Complex.conj_im, neg_neg]
+  · refine Fin.addCases (fun b ↦ ?_) (fun b ↦ ?_) j
+    · simp only [realify_apply_natAdd_castAdd, realify_apply_castAdd_natAdd, conjTranspose_apply,
+        star_trivial, Complex.star_def, Complex.conj_im]
+    · simp only [realify_apply_natAdd_natAdd, conjTranspose_apply, star_trivial,
+        Complex.star_def, Complex.conj_re]
 
 /-- `x ↦ (x, −ix) ∈ ℂ^{2k}`. -/
 def embPlus (x : Fin k → ℂ) : Fin (k + k) → ℂ :=
