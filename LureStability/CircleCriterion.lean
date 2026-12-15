@@ -2,6 +2,7 @@ module
 
 public import LureStability.Certificate
 public import LureStability.OmegaLimit
+public import LureStability.OutputInjection
 public import LureStability.QuadraticForm
 public import LureStability.StateBound
 
@@ -10,6 +11,7 @@ public import LureStability.StateBound
 
 * Proposition 4.2.1 (a) (pp. 43–44): `proposition421a`.
 * Proposition 4.2.1 (b) (pp. 44–45): `proposition421b`.
+* Proposition 4.2.1 (c) (pp. 45–46): `proposition421c`.
 
 The proof of (a) follows the thesis:
 
@@ -22,6 +24,12 @@ So does the proof of (b). Continuity and `p ≥ 1` give `f(0) = 0`, so (a) appli
 `ξ` of the ω-limit set of `y` (Lemma 2.4.2) has `‖f(ξ) − Kξ‖ ≥ r‖ξ‖`, because `V(x(t))`
 converges; so `ξ = 0`, and `y(t) → 0`. Then `x(t) → 0`, because a Schur stable system with
 input tending to `0` has state tending to `0` (`LinearSystem.tendsto_state_of_schurStable`).
+
+The proof of (c) combines `V` with the quadratic form `U` of Lemma 2.3.1, as the thesis does:
+`W := bU + V` satisfies `W(x(t + 1)) ≤ W(x(t)) − bδ₁‖x(t)‖² − (δ²/2)‖y(t)‖²`. The thesis then
+uses a lower bound `W(ξ) ≥ c₆‖ξ‖²`. The proof here does not need it: the same inequality bounds
+`‖x(t)‖²` and `‖y(t)‖²` by `W(x(t))`, which decays geometrically. That also gives the bound on
+`‖y(t)‖` that global exponential stability asks for, which the thesis's proof omits.
 -/
 
 @[expose] public section
@@ -250,5 +258,146 @@ theorem proposition421b : Proposition421b 𝕜 := by
     exact h
   exact ⟨(S.loopShift K).tendsto_state_of_schurStable hcert.schurStable
     ((S.mem_behaviour_loopShift_iff hcert.admissible _ x y).1 hbeh) hu, hy⟩
+
+
+/-- `z ≤ √C (√q)ᵗ w` from `z² ≤ C qᵗ w²`. -/
+theorem le_sqrt_mul_sqrt_pow_mul {z C q w : ℝ} (hz : 0 ≤ z) (hC : 0 ≤ C) (hq : 0 ≤ q)
+    (hw : 0 ≤ w) (t : ℕ) (h : z ^ 2 ≤ C * q ^ t * w ^ 2) :
+    z ≤ Real.sqrt C * Real.sqrt q ^ t * w := by
+  refine (pow_le_pow_iff_left₀ hz (by positivity) two_ne_zero).1 (h.trans_eq ?_)
+  rw [mul_pow, mul_pow, Real.sq_sqrt hC, ← pow_mul, mul_comm t 2, pow_mul, Real.sq_sqrt hq]
+
+/-- Proposition 4.2.1 (c) from the certificate (pp. 45–46): for a detectable system, if some
+`δ > 0` gives `‖f(ξ) − Kξ‖ ≤ (r − δ)‖ξ‖` for all `ξ`, then `(A, B, C, D, f)` is globally
+exponentially stable. -/
+theorem proposition421c : Proposition421c 𝕜 := by
+  intro m n p S K r f hr hdet hcert ⟨δ, hδ, hf⟩
+  -- Replace `δ` by `d := min δ r`, so that `0 < d ≤ r`.
+  obtain ⟨d, hd⟩ : ∃ d, d = min δ r := ⟨_, rfl⟩
+  have hd0 : 0 < d := hd ▸ lt_min hδ hr
+  have hdr : d ≤ r := hd ▸ min_le_right _ _
+  have hdδ : d ≤ δ := hd ▸ min_le_left _ _
+  have hf' (ξ : EuclideanSpace 𝕜 (Fin p)) : ‖f ξ - toEuclideanLin K ξ‖ ≤ (r - d) * ‖ξ‖ :=
+    (hf ξ).trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _))
+  obtain ⟨P, hP, -, hV⟩ := hcert.exists_storage
+  obtain ⟨Q, hQ, δ₁, hδ₁, hU⟩ := S.exists_lyapunov_of_detectable hdet
+  -- `W := bU + V`, with `b := d²/(2(1 + k²))` and `k := ‖K‖ + r`, decays at rate `q`.
+  obtain ⟨k, hk⟩ : ∃ k : ℝ, k = ‖K‖ + r := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b : ℝ, b = d ^ 2 / (2 * (1 + k ^ 2)) := ⟨_, rfl⟩
+  obtain ⟨c₇, hc₇⟩ : ∃ c₇ : ℝ, c₇ = b * ‖Q‖ + ‖P‖ + b * δ₁ := ⟨_, rfl⟩
+  obtain ⟨q, hq⟩ : ∃ q : ℝ, q = max (1 - b * δ₁ / c₇) (1 / 2) := ⟨_, rfl⟩
+  have hb0 : 0 < b := by
+    rw [hb]
+    positivity
+  have hbk : b * (1 + k ^ 2) = d ^ 2 / 2 := by
+    rw [hb]
+    field_simp
+  have hc₇0 : 0 < c₇ := by
+    rw [hc₇]
+    positivity
+  have hq1 : q < 1 := by
+    rw [hq]
+    refine max_lt ?_ (by norm_num)
+    have : 0 < b * δ₁ / c₇ := by positivity
+    linarith
+  have hq0 : 0 < q := hq ▸ lt_of_lt_of_le (by norm_num) (le_max_right _ _)
+  have hqge : 1 - b * δ₁ / c₇ ≤ q := hq ▸ le_max_left _ _
+  have hV0 (ξ : EuclideanSpace 𝕜 (Fin n)) : 0 ≤ re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 :=
+    (isPositive_toEuclideanLin_iff.mpr hP).re_inner_nonneg_right ξ
+  have hU0 (ξ : EuclideanSpace 𝕜 (Fin n)) : 0 ≤ re ⟪ξ, toEuclideanLin Q ξ⟫_𝕜 :=
+    (isPositive_toEuclideanLin_iff.mpr hQ.posSemidef).re_inner_nonneg_right ξ
+  -- Along a trajectory, `bδ₁‖x(t)‖² ≤ c₇ qᵗ ‖x(0)‖²` and `(d²/2)‖y(t)‖² ≤ c₇ qᵗ ‖x(0)‖²`.
+  have key (x : ℕ → EuclideanSpace 𝕜 (Fin n)) (y : ℕ → EuclideanSpace 𝕜 (Fin p))
+      (hxy : (x, y) ∈ S.lureBehaviour f) (t : ℕ) :
+      b * δ₁ * ‖x t‖ ^ 2 ≤ c₇ * q ^ t * ‖x 0‖ ^ 2 ∧
+        d ^ 2 / 2 * ‖y t‖ ^ 2 ≤ c₇ * q ^ t * ‖x 0‖ ^ 2 := by
+    have hbeh : (f ∘ y, x, y) ∈ S.behaviour := hxy
+    obtain ⟨W, hW⟩ : ∃ W : ℕ → ℝ, W = fun t ↦
+        b * re ⟪x t, toEuclideanLin Q (x t)⟫_𝕜 + re ⟪x t, toEuclideanLin P (x t)⟫_𝕜 :=
+      ⟨_, rfl⟩
+    have hW0 (t : ℕ) : 0 ≤ W t := by
+      rw [hW]
+      exact add_nonneg (mul_nonneg hb0.le (hU0 _)) (hV0 _)
+    have hWle (t : ℕ) : W t ≤ c₇ * ‖x t‖ ^ 2 := by
+      have h1 := re_inner_le_norm_mul_sq Q (x t)
+      have h2 := re_inner_le_norm_mul_sq P (x t)
+      rw [hW, hc₇]
+      nlinarith [mul_le_mul_of_nonneg_left h1 hb0.le,
+        mul_nonneg (mul_nonneg hb0.le hδ₁.le) (sq_nonneg ‖x t‖)]
+    have hstep (t : ℕ) :
+        W (t + 1) ≤ W t - b * δ₁ * ‖x t‖ ^ 2 - d ^ 2 / 2 * ‖y t‖ ^ 2 := by
+      have hVt := hV _ x y hbeh t
+      have hUt := hU _ x y hbeh t
+      simp only [Function.comp_apply] at hVt hUt
+      have hfKy : ‖f (y t) - toEuclideanLin K (y t)‖ ^ 2 ≤ (r - d) ^ 2 * ‖y t‖ ^ 2 := by
+        rw [← mul_pow]
+        exact pow_le_pow_left₀ (norm_nonneg _) (hf' (y t)) 2
+      have hfy : ‖f (y t)‖ ≤ k * ‖y t‖ :=
+        calc ‖f (y t)‖ = ‖(f (y t) - toEuclideanLin K (y t)) + toEuclideanLin K (y t)‖ := by
+              rw [sub_add_cancel]
+          _ ≤ ‖f (y t) - toEuclideanLin K (y t)‖ + ‖toEuclideanLin K (y t)‖ := norm_add_le _ _
+          _ ≤ (r - d) * ‖y t‖ + ‖K‖ * ‖y t‖ :=
+              add_le_add (hf' (y t)) (norm_toEuclideanLin_apply_le K _)
+          _ ≤ k * ‖y t‖ := by
+              rw [hk]
+              nlinarith [norm_nonneg (y t)]
+      have hfy2 : ‖f (y t)‖ ^ 2 ≤ k ^ 2 * ‖y t‖ ^ 2 := by
+        rw [← mul_pow]
+        exact pow_le_pow_left₀ (norm_nonneg _) hfy 2
+      have hrd : ((r - d) ^ 2 - r ^ 2) * ‖y t‖ ^ 2 ≤ -d ^ 2 * ‖y t‖ ^ 2 :=
+        mul_le_mul_of_nonneg_right (by nlinarith) (sq_nonneg _)
+      rw [hW]
+      linarith [mul_le_mul_of_nonneg_left hUt hb0.le, mul_le_mul_of_nonneg_left hfy2 hb0.le,
+        congrArg (· * ‖y t‖ ^ 2) hbk]
+    have hWq (t : ℕ) : W (t + 1) ≤ q * W t := by
+      have h3 : b * δ₁ / c₇ * W t ≤ b * δ₁ * ‖x t‖ ^ 2 :=
+        calc b * δ₁ / c₇ * W t ≤ b * δ₁ / c₇ * (c₇ * ‖x t‖ ^ 2) :=
+              mul_le_mul_of_nonneg_left (hWle t) (by positivity)
+          _ = b * δ₁ * ‖x t‖ ^ 2 := by field_simp
+      nlinarith [hstep t, mul_le_mul_of_nonneg_right hqge (hW0 t), sq_nonneg ‖y t‖]
+    have hWexp (t : ℕ) : W t ≤ q ^ t * W 0 := by
+      induction t with
+      | zero => simp
+      | succ t ih =>
+        calc W (t + 1) ≤ q * W t := hWq t
+          _ ≤ q * (q ^ t * W 0) := mul_le_mul_of_nonneg_left ih hq0.le
+          _ = q ^ (t + 1) * W 0 := by ring
+    have hWx := (hWexp t).trans (mul_le_mul_of_nonneg_left (hWle 0) (pow_nonneg hq0.le t))
+    have hs := hstep t
+    have hW1 := hW0 (t + 1)
+    constructor <;> nlinarith [sq_nonneg ‖y t‖, sq_nonneg ‖x t‖,
+      mul_nonneg (mul_nonneg hb0.le hδ₁.le) (sq_nonneg ‖x t‖)]
+  -- Take square roots: `‖x(t)‖ ≤ cₓ aᵗ ‖x(0)‖` and `‖y(t)‖ ≤ c_y aᵗ ‖x(0)‖` with `a := √q`.
+  have hx (x : ℕ → EuclideanSpace 𝕜 (Fin n)) (y : ℕ → EuclideanSpace 𝕜 (Fin p))
+      (hxy : (x, y) ∈ S.lureBehaviour f) (t : ℕ) :
+      ‖x t‖ ≤ Real.sqrt (c₇ / (b * δ₁)) * Real.sqrt q ^ t * ‖x 0‖ := by
+    refine le_sqrt_mul_sqrt_pow_mul (norm_nonneg _) (by positivity) hq0.le (norm_nonneg _) t ?_
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
+    linarith [(key x y hxy t).1]
+  have hy (x : ℕ → EuclideanSpace 𝕜 (Fin n)) (y : ℕ → EuclideanSpace 𝕜 (Fin p))
+      (hxy : (x, y) ∈ S.lureBehaviour f) (t : ℕ) :
+      ‖y t‖ ≤ Real.sqrt (2 * c₇ / d ^ 2) * Real.sqrt q ^ t * ‖x 0‖ := by
+    refine le_sqrt_mul_sqrt_pow_mul (norm_nonneg _) (by positivity) hq0.le (norm_nonneg _) t ?_
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, le_div_iff₀ (by positivity)]
+    linarith [(key x y hxy t).2]
+  have ha1 : Real.sqrt q < 1 := (Real.sqrt_lt' one_pos).2 (by rw [one_pow]; exact hq1)
+  have hc : 0 < Real.sqrt (c₇ / (b * δ₁)) + Real.sqrt (2 * c₇ / d ^ 2) + 1 := by positivity
+  have hle (t : ℕ) (z : ℝ) (hz : 0 ≤ z) (C : ℝ) (hC : C = Real.sqrt (c₇ / (b * δ₁)) ∨
+      C = Real.sqrt (2 * c₇ / d ^ 2)) :
+      C * Real.sqrt q ^ t * z ≤ (Real.sqrt (c₇ / (b * δ₁)) + Real.sqrt (2 * c₇ / d ^ 2) + 1) *
+        Real.sqrt q ^ t * z := by
+    refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by positivity)) hz
+    rcases hC with rfl | rfl <;> linarith [Real.sqrt_nonneg (c₇ / (b * δ₁)),
+      Real.sqrt_nonneg (2 * c₇ / d ^ 2)]
+  refine ⟨⟨_, hc, fun x y hxy t ↦ ⟨?_, ?_⟩⟩, _, hc, Real.sqrt q,
+    ⟨Real.sqrt_pos.2 hq0, ha1⟩, fun x y hxy t ↦ ⟨?_, ?_⟩⟩
+  · refine (hx x y hxy t).trans ((hle t _ (norm_nonneg _) _ (Or.inl rfl)).trans ?_)
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    exact mul_le_of_le_one_right hc.le (pow_le_one₀ (Real.sqrt_nonneg q) ha1.le)
+  · refine (hy x y hxy t).trans ((hle t _ (norm_nonneg _) _ (Or.inr rfl)).trans ?_)
+    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
+    exact mul_le_of_le_one_right hc.le (pow_le_one₀ (Real.sqrt_nonneg q) ha1.le)
+  · exact (hx x y hxy t).trans (hle t _ (norm_nonneg _) _ (Or.inl rfl))
+  · exact (hy x y hxy t).trans (hle t _ (norm_nonneg _) _ (Or.inr rfl))
 
 end LureStability
