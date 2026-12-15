@@ -20,6 +20,8 @@ The proof of Theorem 5.3.1 (pp. 70–73) in three steps.
   `U` and the estimate (5.3.6) from Lemma 2.3.1. `IsClassKInfGC.exists_step` gives `c`, `η` and
   the estimate for `W`, with `α₁ ∈ K∞^GC` and numbers in place of `U(x(t))`, `U(x(t + 1))`,
   `‖x(t)‖²`, `‖y(t)‖²` and `‖d(t)‖²`.
+* Step 3, `theorem531`: `V + W` is an ISS-Lyapunov function, with
+  `α₁(s) := (r/2)√s α(√s)`, so the system is ISS by Proposition 5.2.4.
 -/
 
 @[expose] public section
@@ -254,5 +256,101 @@ theorem IsClassKInfGC.exists_step {α₁ : ℝ≥0 → ℝ≥0} (hα₁ : IsClas
           _ = max (α₁ Y) (α₁ D) := hα₁.toIsClassK.map_max _ _
           _ ≤ α₁ Y + α₁ D := max_le le_self_add le_add_self
     _ = α₁ (c * u₀) + α₁ Y + α₁ D := (add_assoc _ _ _).symm
+
+
+/-- Theorem 5.3.1 from the certificate (pp. 70–73): for a detectable system, if some `α ∈ K∞`
+gives `‖f(ξ) − Kξ‖ ≤ r‖ξ‖ − α(‖ξ‖)` for all `ξ`, then `(A, B, C, D, f)` is ISS. -/
+theorem theorem531 : Theorem531 𝕜 := by
+  intro m n p S K r f hr hdet hcert ⟨α, hα, hf⟩
+  obtain ⟨P, hP, -, hV⟩ := hcert.exists_storage
+  -- Step 1: (5.3.4).
+  obtain ⟨γ, hγ, hVest⟩ := S.exists_storage_estimate hr hα hf hV
+  -- Step 2: `U` with (5.3.6), and `W := α₁ ∘ cU`.
+  have hf' (ξ : EuclideanSpace 𝕜 (Fin p)) : ‖f ξ - toEuclideanLin K ξ‖ ≤ r * ‖ξ‖ :=
+    (hf ξ).trans (by linarith [(α ‖ξ‖₊).coe_nonneg])
+  obtain ⟨U, δ₁, c₂, c₄, hδ₁, hδc, hc₄, hUb, hUest⟩ := S.exists_injection_estimate hdet hf'
+  obtain ⟨rn, hrn⟩ : ∃ rn : ℝ≥0, (rn : ℝ) = r := ⟨⟨r, hr.le⟩, rfl⟩
+  have hrn0 : 0 < rn := by
+    rw [← NNReal.coe_pos, hrn]
+    exact hr
+  obtain ⟨α₁, hα₁def⟩ : ∃ α₁ : ℝ≥0 → ℝ≥0,
+      α₁ = fun s ↦ rn / 2 * (NNReal.sqrt s * α (NNReal.sqrt s)) := ⟨_, rfl⟩
+  have hα₁ : IsClassKInfGC α₁ := hα₁def ▸ hα.isClassKInfGC_sqrt_mul.const_mul (half_pos hrn0)
+  have hα₁sq (s : ℝ≥0) : (α₁ (s * s) : ℝ) = r / 2 * s * α s := by
+    simp only [hα₁def, NNReal.sqrt_mul_self]
+    push_cast
+    rw [hrn]
+    ring
+  obtain ⟨δn, hδn⟩ : ∃ δn : ℝ≥0, (δn : ℝ) = δ₁ := ⟨⟨δ₁, hδ₁.le⟩, rfl⟩
+  obtain ⟨c₂n, hc₂n⟩ : ∃ c₂n : ℝ≥0, (c₂n : ℝ) = c₂ := ⟨⟨c₂, hδ₁.le.trans hδc⟩, rfl⟩
+  obtain ⟨c₄n, hc₄n⟩ : ∃ c₄n : ℝ≥0, (c₄n : ℝ) = c₄ := ⟨⟨c₄, hc₄.le⟩, rfl⟩
+  have hδn0 : 0 < δn := by
+    rw [← NNReal.coe_pos, hδn]
+    exact hδ₁
+  have hc₄n0 : 0 < c₄n := by
+    rw [← NNReal.coe_pos, hc₄n]
+    exact hc₄
+  have hc₂n0 : 0 < c₂n := by
+    rw [← NNReal.coe_pos, hc₂n]
+    exact hδ₁.trans_le hδc
+  obtain ⟨c, hc0, η, hη, hstep⟩ :=
+    hα₁.exists_step (δ₁ := δn) (c₂ := c₂n) hδn0 (by rw [← NNReal.coe_le_coe, hδn, hc₂n]; exact hδc)
+  have hU0 (ξ : EuclideanSpace 𝕜 (Fin n)) : 0 ≤ U ξ := by nlinarith [hUb ξ, sq_nonneg ‖ξ‖]
+  obtain ⟨Un, hUn⟩ : ∃ Un : EuclideanSpace 𝕜 (Fin n) → ℝ≥0, ∀ ξ, (Un ξ : ℝ) = U ξ :=
+    ⟨fun ξ ↦ ⟨U ξ, hU0 ξ⟩, fun _ ↦ rfl⟩
+  obtain ⟨Vn, hVn⟩ : ∃ Vn : EuclideanSpace 𝕜 (Fin n) → ℝ≥0,
+      ∀ ξ, (Vn ξ : ℝ) = re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 :=
+    ⟨fun ξ ↦ ⟨_, (isPositive_toEuclideanLin_iff.mpr hP).re_inner_nonneg_right ξ⟩, fun _ ↦ rfl⟩
+  have hsq := isClassKInf_id.mul isClassKInf_id
+  -- Step 3: `V + W` is an ISS-Lyapunov function (Proposition 5.2.4).
+  refine LinearSystem.IsISSLyapunov.isISS (V := fun ξ ↦ Vn ξ + α₁ (c * Un ξ)) ⟨?_, ?_⟩
+  · -- `α₁(cc₄‖ξ‖²) ≤ V(ξ) + W(ξ) ≤ (‖P‖ + 1)‖ξ‖² + α₁(cc₂‖ξ‖²)`.
+    refine ⟨fun s ↦ α₁ (c * c₄n * (s * s)),
+      fun s ↦ (‖P‖₊ + 1) * (s * s) + α₁ (c * c₂n * (s * s)),
+      hα₁.toIsClassKInf.comp ((isClassKInf_const_mul (mul_pos hc0 hc₄n0)).comp hsq),
+      ((isClassKInf_const_mul (by positivity)).comp hsq).add
+        (hα₁.toIsClassKInf.comp ((isClassKInf_const_mul (mul_pos hc0 hc₂n0)).comp hsq)),
+      fun ξ ↦ ⟨?_, ?_⟩⟩
+    · refine (hα₁.strictMono.monotone ?_).trans le_add_self
+      rw [mul_assoc]
+      refine mul_le_mul_of_nonneg_left ?_ zero_le
+      rw [← NNReal.coe_le_coe]
+      push_cast
+      rw [hc₄n, hUn]
+      nlinarith [(hUb ξ).1]
+    · refine add_le_add ?_ (hα₁.strictMono.monotone ?_)
+      · rw [← NNReal.coe_le_coe]
+        push_cast
+        rw [hVn]
+        nlinarith [re_inner_le_norm_mul_sq P ξ, sq_nonneg ‖ξ‖]
+      · rw [mul_assoc]
+        refine mul_le_mul_of_nonneg_left ?_ zero_le
+        rw [← NNReal.coe_le_coe]
+        push_cast
+        rw [hc₂n, hUn]
+        nlinarith [(hUb ξ).2]
+  · refine ⟨fun s ↦ η (c * δn * (s * s) / 2), fun s ↦ γ s + α₁ (s * s),
+      hη.comp (isClassKInf_div_two.comp ((isClassKInf_const_mul (mul_pos hc0 hδn0)).comp hsq)),
+      hγ.add (hα₁.toIsClassKInf.comp hsq), fun d x y hxy t ↦ ?_⟩
+    have hu₀ : Un (x t) ≤ c₂n * (‖x t‖₊ * ‖x t‖₊) := by
+      rw [← NNReal.coe_le_coe]
+      push_cast
+      rw [hc₂n, hUn]
+      nlinarith [(hUb (x t)).2]
+    have hu₁ : (Un (x (t + 1)) : ℝ) ≤ Un (x t) - δn * (‖x t‖₊ * ‖x t‖₊ : ℝ≥0) +
+        (‖y t‖₊ * ‖y t‖₊ : ℝ≥0) + (‖d t‖₊ * ‖d t‖₊ : ℝ≥0) := by
+      push_cast
+      rw [hδn, hUn, hUn]
+      nlinarith [hUest d x y hxy t]
+    have h1 : (α₁ (c * Un (x (t + 1))) : ℝ) + η (c * δn * (‖x t‖₊ * ‖x t‖₊) / 2) ≤
+        α₁ (c * Un (x t)) + α₁ (‖y t‖₊ * ‖y t‖₊) + α₁ (‖d t‖₊ * ‖d t‖₊) := by
+      exact_mod_cast hstep _ _ _ _ _ hu₀ hu₁
+    have h2 := hVest d x y hxy t
+    rw [hα₁sq] at h1
+    rw [← NNReal.coe_le_coe]
+    push_cast
+    rw [hVn, hVn]
+    simp only [coe_nnNorm] at h1
+    linarith
 
 end LureStability
