@@ -105,6 +105,8 @@
 \begin{lemma}[p.~23]
   \label{lem:2.2.5}
   \uses{def:2.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_storage}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G \in \Hinf$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Then
   there is a positive semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
@@ -117,10 +119,12 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.3, lem:2.2.1}
+  \uses{lem:2.2.5-general, lem:2.2.1}
+  \leanok
   Thesis pp.~23--24: apply Lemma~\ref{lem:2.2.3} to $(A, \rho B, C, \rho D)$ with
   $\rho := \Hnorm{G}^{-1}$, expand $V(x(t+1)) - V(x(t))$ with the bounded real equations,
-  and take $\Pi$ from Lemma~\ref{lem:2.2.1}.
+  and take $\Pi$ from Lemma~\ref{lem:2.2.1}. Lean applies Lemma~\ref{lem:2.2.5-general} with
+  $\rho := \Hnorm{G}^{-1}$.
 \end{proof}
 
 \begin{lemma}[p.~24]
