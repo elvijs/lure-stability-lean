@@ -9,7 +9,8 @@
   \label{def:2.1.1}
   \uses{def:schur-stable}
   \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
-    LureStability.LinearSystem.Detectable}
+    LureStability.LinearSystem.Detectable, LureStability.LinearSystem.complexify,
+    LureStability.LinearSystem.transferFunction}
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -51,8 +52,12 @@
 
 \begin{definition}[Hardy space; p.~21]
   \label{def:2.2.2}
+  \lean{LureStability.hInfNorm, LureStability.hInfNorm_le_ofReal_iff}
+  \leanok
   $\Hinf = \Hinf(\Ext, \C^{p \times m})$ is the space of bounded analytic
   $F \colon \Ext \to \C^{p \times m}$, normed by $\Hnorm{F} := \sup_{z \in \Ext} \norm{F(z)}$.
+  Lean defines only the norm, for any $F \colon \C \to \C^{p \times m}$, as a supremum in
+  $[0, \infty]$, so an unbounded $F$ has norm $\infty$.
 \end{definition}
 
 \begin{lemma}[Bounded real lemma, stabilizable and detectable systems; p.~22]
