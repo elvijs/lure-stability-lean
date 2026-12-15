@@ -309,3 +309,29 @@
   $\det\bigl(I - (G(z) - D)M(I - DM)^{-1}\bigr)$, and
   $\bigl(I - (G(z) - D)M(I - DM)^{-1}\bigr)(I - DM) = I - G(z)M$.
 \end{proof}
+
+\begin{lemma}[Lemma~2.2.5 with a given gain; Finding~F14]
+  \label{lem:2.2.5-general}
+  \uses{def:2.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_storage_of_le,
+    LureStability.LinearSystem.scaleOutput, LureStability.LinearSystem.complexify_loopShift}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, and let $\rho > 0$ with $\Hnorm{G} \le 1/\rho$ and $\norm{G(z_0)} < 1/\rho$ for
+  some $\abs{z_0} = 1$. Then there is a positive semi-definite $P = P^*$ with
+  $\ker P \subseteq \ker C$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(A\xi + Bu) - V(\xi) \le \norm{u}^2 - \rho^2 \norm{C\xi + Du}^2
+  \]
+  for all $\xi$ and $u$. Lemma~\ref{lem:2.2.5} is the case $\rho = \Hnorm{G}^{-1}$, and
+  Lemma~\ref{lem:3.2.8} uses $\rho = r$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.3}
+  \leanok
+  The transfer function of $(A, B, \rho C, \rho D)$ is $\rho G$, so Lemma~\ref{lem:2.2.3}
+  applies to it, and its dissipation inequality is the one above. The thesis scales the input
+  instead, which needs a change of variables. If $P\xi = 0$, the inequality with $u = 0$ gives
+  $0 \le V(A\xi) \le -\rho^2 \norm{C\xi}^2$, so $C\xi = 0$.
+\end{proof}

@@ -229,7 +229,9 @@
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.8}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.certificate}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. Then there is a positive
@@ -240,14 +242,20 @@
   for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$. Moreover there are a
   projection $\Pi$ with $\ker \Pi \subseteq \ker C$ and $c > 0$ such that
   $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi$.
+  Lean concludes that $(A, B, C, D)$, $K$ and $r$ have a certificate
+  (Definition~\ref{def:certificate}). Its condition $\ker P \subseteq \ker C$ is equivalent to
+  the projection condition by Lemma~\ref{lem:2.2.1}.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5}
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5-general}
+  \leanok
   Thesis p.~37: the loop-shifted system is stabilizable and detectable
   (Lemma~\ref{lem:3.1.4}~(c)) and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), so
   Lemma~\ref{lem:2.2.5} applies to it; Lemma~\ref{lem:3.1.4}~(a) transfers the estimate to
-  $(A, B, C, D)$.
+  $(A, B, C, D)$. Lemma~\ref{lem:2.2.5} needs $\norm{G^K(z_0)} < \Hnorm{G^K}$, which fails when
+  $G^K$ is constant and $\Hnorm{G^K} < 1/r$ (Finding~F14). Lean applies
+  Lemma~\ref{lem:2.2.5-general} with $\rho := r$ instead.
 \end{proof}
 
 \begin{lemma}[p.~37]
