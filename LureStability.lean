@@ -1,5 +1,6 @@
 module
 
+public import LureStability.Certificate
 public import LureStability.Comparison
 public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
