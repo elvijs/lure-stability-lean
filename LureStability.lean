@@ -4,6 +4,7 @@ public import LureStability.AizermanExamples
 public import LureStability.BallCondition
 public import LureStability.BallConditionISS
 public import LureStability.BoundedReal
+public import LureStability.BoundedRealMinimal
 public import LureStability.BoundedRealQuadraticForm
 public import LureStability.Certificate
 public import LureStability.CircleCriterion
