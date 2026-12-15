@@ -19,6 +19,7 @@ public import LureStability.QuadraticForm
 public import LureStability.SchurStability
 public import LureStability.Stabilizability
 public import LureStability.StateBound
+public import LureStability.TransferFunction
 
 /-!
 # LureStability
