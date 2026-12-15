@@ -126,7 +126,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | Stage | Content | Status |
 |---|---|---|
 | 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b); the second part of Lemma 3.1.5. | done |
-| 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | todo |
+| 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | done |
 | 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | todo |
 | 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | todo |
 | 4.5 | Lemmas 2.2.5, 2.2.6, 3.2.8 and 3.2.9. | todo |
