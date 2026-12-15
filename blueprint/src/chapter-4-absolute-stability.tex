@@ -111,6 +111,9 @@
 \begin{lemma}[p.~48]
   \label{lem:4.2.4}
   \uses{def:3.2.1, def:loop-shift}
+  \lean{LureStability.norm_loopShift_D_lt_iff, LureStability.LinearSystem.norm_D_lt_iff,
+    LureStability.LinearSystem.transferFunctionInv}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, and let
   $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and $r > 0$. Then
   $\norm{D^K} < 1/r$ if and only if $z \mapsto \norm{G^K(z)}$ on $\Ext$ is not the constant
@@ -118,10 +121,15 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{prop:3.2.12}
+  \uses{lem:3.2.7, lem:norm-map-to-complex}
+  \leanok
   Thesis p.~49: $\Hnorm{G^K} \le 1/r$ by Proposition~\ref{prop:3.2.12}; if
   $\norm{D^K} = 1/r$, the maximum modulus principle applied to
-  $z \mapsto \ip{G^K(1/z)\xi}{\mu}$ on $\Disc$ forces $\norm{G^K} \equiv 1/r$.
+  $z \mapsto \ip{G^K(1/z)\xi}{\mu}$ on $\Disc$ forces $\norm{G^K} \equiv 1/r$. Lean takes
+  $\Hnorm{G^K} \le 1/r$ from Lemma~\ref{lem:3.2.7}, and applies the maximum modulus principle
+  to the matrix-valued $w \mapsto wC_K(I - wA_K)^{-1}B_K + D_K$, which is $G^K(1/w)$ for
+  $w \ne 0$ and $D^K$ at $w = 0$. Lemma~\ref{lem:norm-map-to-complex} compares $\norm{D^K}$
+  over $\F$ with its norm over $\C$.
 \end{proof}
 
 \begin{corollary}[p.~49]
