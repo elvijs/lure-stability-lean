@@ -113,7 +113,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | Stage | Content | Status |
 |---|---|---|
 | 3.1 | Definition 4.1.2; statements of Proposition 4.2.1 and Theorem 5.3.1 as `Prop`-valued definitions, with the certificate in place of the ball condition. | done |
-| 3.2 | Proposition 4.2.1 (a). | todo |
+| 3.2 | Proposition 4.2.1 (a). | done |
 | 3.3 | Proposition 4.2.1 (b). | todo |
 | 3.4 | Proposition 4.2.1 (c). | todo |
 | 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | todo |
