@@ -11,6 +11,7 @@ public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
 public import LureStability.Examples
 public import LureStability.FeedbackDeterminant
+public import LureStability.FeedthroughNorm
 public import LureStability.GrowthCondition
 public import LureStability.ISS
 public import LureStability.LeftInverse

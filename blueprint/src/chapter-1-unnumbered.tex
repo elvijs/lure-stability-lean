@@ -335,3 +335,20 @@
   instead, which needs a change of variables. If $P\xi = 0$, the inequality with $u = 0$ gives
   $0 \le V(A\xi) \le -\rho^2 \norm{C\xi}^2$, so $C\xi = 0$.
 \end{proof}
+
+\begin{lemma}[Complexification preserves matrix norms]
+  \label{lem:norm-map-to-complex}
+  \uses{def:schur-stable}
+  \lean{LureStability.norm_map_toComplex}
+  \leanok
+  For $M \in \F^{p \times m}$, the operator norm of $M$ as a matrix over $\C$ equals its
+  operator norm over $\F$. The thesis uses this silently whenever it compares norms of real
+  matrices with values of transfer functions.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Over $\F = \C$ there is nothing to prove. Over $\F = \R$, write $v \in \C^m$ as $x + iy$
+  with $x, y \in \R^m$. Then $\norm{Mv}^2 = \norm{Mx}^2 + \norm{My}^2
+  \le \norm{M}^2 (\norm{x}^2 + \norm{y}^2) = \norm{M}^2 \norm{v}^2$.
+\end{proof}
