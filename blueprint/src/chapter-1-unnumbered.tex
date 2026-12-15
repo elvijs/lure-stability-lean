@@ -131,6 +131,56 @@
   Schur stable exactly when $A + K^*C$ is.
 \end{proof}
 
+\begin{lemma}[Controllability and observability in kernel form]
+  \label{lem:controllable-kernel}
+  \uses{def:2.1.1}
+  \lean{LureStability.LinearSystem.controllable_iff, LureStability.LinearSystem.observable_iff}
+  \leanok
+  A system $(A, B, C, D) \in \Sys(m, n, p; \F)$ is controllable if and only if $w = 0$ is the
+  only $w \in \F^n$ with $w^\top A^k B = 0$ for all $k \in \N_0$. It is observable if and only if
+  $\xi = 0$ is the only $\xi \in \F^n$ with $CA^k\xi = 0$ for all $k \in \N_0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  By rank--nullity, $\operatorname{rank} [B \; AB \; \cdots \; A^{n-1}B] = n$ exactly when $w = 0$
+  is the only $w$ with $w^\top A^k B = 0$ for all $k < n$. By the Cayley--Hamilton theorem, every
+  power $A^k$ is a linear combination of $I, A, \dots, A^{n-1}$, so this extends to all $k$. For
+  observability, apply this to $(A^*, C^*)$ and take conjugate transposes.
+\end{proof}
+
+\begin{lemma}[Controllability and observability are preserved]
+  \label{lem:controllable-preserved}
+  \uses{def:2.1.1, def:loop-shift}
+  \lean{LureStability.LinearSystem.Controllable.loopShift,
+    LureStability.LinearSystem.Observable.loopShift,
+    LureStability.LinearSystem.Controllable.scaleOutput,
+    LureStability.LinearSystem.Observable.scaleOutput,
+    LureStability.LinearSystem.Controllable.complexify,
+    LureStability.LinearSystem.Observable.complexify}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable, or observable. Then so is each of the
+  following: the loop-shifted system $(A_K, B_K, C_K, D_K)$ for $K \in \AC(D)$, the system
+  $(A, B, \rho C, \rho D)$ for $\rho \ne 0$, and $(A, B, C, D)$ regarded as a complex system.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:controllable-kernel}
+  \leanok
+  Controllability passes from $(A, B)$ to $(A + BF, BG)$ for every $F$ and every invertible $G$.
+  If $w^\top A^k B = 0$ for all $k$, then $w^\top (A + BF)^k = w^\top A^k$ for all $k$, by
+  induction on $k$. As $A = (A + BF) + BG(-G^{-1}F)$, the same argument applied to $(A + BF, BG)$
+  shows that every $w$ with $w^\top (A + BF)^k BG = 0$ for all $k$ has $w^\top A^k B = 0$ for
+  all $k$.
+
+  With $X := (I - DK)^{-1}$, the loop-shifted system has $A_K = A + B(KXC)$ and
+  $B_K = B(I + KXD)$, and $(I - KD)(I + KXD) = I$. Its dual has $A_K^* = A^* + C^*(X^*K^*B^*)$
+  and $C_K^* = C^*X^*$. Scaling the output leaves $A$ and $B$ unchanged and replaces $C^*$ by
+  $C^*(\bar\rho I)$. For complexification, let $M := [B \; AB \; \cdots \; A^{n-1}B]$. Then
+  $\operatorname{rank}(MM^*) = \operatorname{rank} M = n$, so $\det(MM^*) \ne 0$, and the
+  complexified $MM^*$ has the same determinant.
+\end{proof}
+
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
   \uses{def:3.1.1}

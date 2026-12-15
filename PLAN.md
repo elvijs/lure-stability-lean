@@ -62,13 +62,14 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 
 | Name | Thesis | Used by | Plan |
 |---|---|---|---|
-| `BoundedRealLemma` | Lemmas 2.2.3 and 2.2.4, citing Wimmer [62, Thm 5.3] and Haddad–Bernstein [22, Lemma 3.1] | Lemmas 2.2.5, 2.2.6, 3.2.8, 3.2.9 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. A proof is a later block. |
+| `BoundedRealLemma` | Lemma 2.2.3, citing Wimmer [62, Thm 5.3] | Lemmas 2.2.5 and 3.2.8 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. A proof is a later block. |
+| `BoundedRealLemmaMinimal` | Lemma 2.2.4, citing Haddad–Bernstein [22, Lemma 3.1] | Lemmas 2.2.6 and 3.2.9, Propositions 4.2.9 and 5.3.5, and what follows from them | Stated over ℝ in dissipation-inequality form, as [22] proves it; the complex case is derived in Stage 4.12. A proof is a later block. |
 | `PositiveRealLemma` | Lemma 2.2.8, citing [28] | Lemmas 2.2.9 and 3.2.13, which nothing later uses | Optional. Stated over ℂ (Finding F6). |
 | `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | A proof is a later block. |
 
 Two further cited results are planned as theorems rather than hypotheses:
 
-- Lemma 5.5.2 cites Hinrichsen–Pritchard [25, Thm 2.3.28] for "ℓ² gain = ‖G‖_H∞". Only "≤" is needed, and Stage 4.8 proves it with Parseval's theorem.
+- Lemma 5.5.2 cites Hinrichsen–Pritchard [25, Thm 2.3.28] for "ℓ² gain = ‖G‖_H∞". Only "≤" is needed. Stage 4.8 derives it from `BoundedRealLemma` with a strict margin: for every γ > ‖G‖_H∞ the lemma applies to G/γ, and summing its dissipation inequality from x(0) = 0 bounds the ℓ² gain by γ.
 - Proposition 3.2.15 cites [27, Prop 2.1] for the complex stability radius. Stage 5.4 proves it with the determinant identity from Stage 4.2.
 
 ## Part I stages
@@ -132,10 +133,12 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.5 | Lemmas 2.2.5 and 3.2.8, with the correction from Finding F14. | done |
 | 4.6 | Proposition 4.2.1 and Theorem 5.3.1 as stated in the thesis. | done |
 | 4.7 | Lemma 4.2.4, via the maximum modulus principle. | done |
-| 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ via Parseval; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
-| 4.9 | Controllability and observability (Definition 2.1.1); Lemma 2.2.4 as the named hypothesis `BoundedRealLemmaMinimal` over ℂ, with its real case; Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
+| 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ from `BoundedRealLemma` with a strict margin; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
+| 4.9 | Controllability and observability (Definition 2.1.1), and their invariance under loop shifting, output scaling and complexification. | done |
 | 4.10 | Corollaries 4.2.2, 4.2.5 and 5.3.2, with the corrections from Findings F16 and F17. | done |
 | 4.11 | Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | done |
+| 4.12 | Lemma 2.2.4 as the named hypothesis `BoundedRealLemmaMinimal` over ℝ; the complex case derived from it through the realification of a complex system. | todo |
+| 4.13 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
 
 ### Phase 5: Positive-real side
 
@@ -150,7 +153,7 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 
 ## Later blocks
 
-- **Cited results.** Prove Lemma 3.2.2, then the bounded real lemma: first with strict inequality, then Wimmer's non-strict version for stabilisable and detectable systems. The non-strict version is research-level.
+- **Cited results.** Prove Lemma 3.2.2, then the bounded real lemma: first with strict inequality, then the version for controllable and observable systems (Lemma 2.2.4), then Wimmer's non-strict version for stabilisable and detectable systems (Lemma 2.2.3). Wimmer's version is research-level.
 - **Part II** (Chapters 7–10, Appendices C–D, Proposition 5.1.15 with Finding F10). Carathéodory and maximal solutions (Appendix D); the chain rule for absolutely continuous functions (Lemma 7.2.4); the continuous-time Lyapunov equation and bounded real lemma (proved in Appendix C); Proposition 8.2.1; Theorem 9.2.1; Corollaries 9.3.2–9.3.3.
 - **Part III** (Chapters 11–13). Polynomial matrices (row reduced, unimodular, coprime); the Z-transform; realisation theory (Theorems 11.3.3, 11.4.5 and 11.4.8); then Propositions 12.1.7 and 12.1.10 and Theorem 12.1.13.
 
@@ -184,7 +187,7 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 
 **F14. Proof of Lemma 3.2.8.** The proof applies Lemma 2.2.5 to the loop-shifted system, which needs ‖G^K(z₀)‖ < ‖G^K‖_H∞. The hypotheses give only ‖G^K(z₀)‖ < 1/r and ‖G^K‖_H∞ ≤ 1/r. When ‖G^K‖_H∞ < 1/r and G^K is constant, Lemma 2.2.5 does not apply. An example is (A, B, C, D) = (0, 0, 0, d) with d ≠ 0, K = 0 and 0 < r < 1/|d|. The statement still holds. The proof of Lemma 2.2.5 needs only ‖G‖_H∞ ≤ 1/ρ and ‖G(z₀)‖ < 1/ρ for some |z₀| = 1, not ρ = ‖G‖_H∞⁻¹, and ρ := r gives Lemma 3.2.8. Resolution: Stage 4.5 proves Lemma 2.2.5 in this form.
 
-**F15. Hypotheses of Lemma 2.2.6.** The lemma assumes a controllable and detectable system. Its proof is "an almost identical line of reasoning" to that of Lemma 2.2.5, with Lemma 2.2.4 in place of Lemma 2.2.3, and Lemma 2.2.4 needs a controllable and observable system. The statement still holds: the quotient by the unobservable subspace is controllable and observable and has the same transfer function, and P pulls back from it. Its only use, in the proof of Lemma 3.2.9, has an observable system. Resolution: Stage 4.9 states Lemma 2.2.6 for controllable and observable systems.
+**F15. Hypotheses of Lemma 2.2.6.** The lemma assumes a controllable and detectable system. Its proof is "an almost identical line of reasoning" to that of Lemma 2.2.5, with Lemma 2.2.4 in place of Lemma 2.2.3, and Lemma 2.2.4 needs a controllable and observable system. The statement still holds: the quotient by the unobservable subspace is controllable and observable and has the same transfer function, and P pulls back from it. Its only use, in the proof of Lemma 3.2.9, has an observable system. Resolution: Stage 4.13 states Lemma 2.2.6 for controllable and observable systems.
 
 **F16. Corollary 4.2.2 (a) and (b).** The corollary is Proposition 4.2.1 with K = 0, and parts (a) and (b) assume ‖D‖ sup ‖f(ξ)‖/‖ξ‖ < 1 where Proposition 4.2.1 needs ‖D‖ < 1/r. The radius r is left implicit. With r := ‖G‖_H∞⁻¹, the hypothesis ‖G‖_H∞‖f(ξ)‖ ≤ ‖ξ‖ is the sector condition, but ‖D‖ < ‖G‖_H∞ can fail: ‖D‖ ≤ ‖G‖_H∞ always, with equality possible. The statements still hold. When ‖D‖ = ‖G‖_H∞, the assumption forces sup ‖f(ξ)‖/‖ξ‖ < ‖G‖_H∞⁻¹, and part (c) gives global exponential stability. Resolution: Stage 4.10 proves (a) and (b) by this case split.
 

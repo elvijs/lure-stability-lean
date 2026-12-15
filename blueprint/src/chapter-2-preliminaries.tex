@@ -8,9 +8,11 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
-  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
+  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Controllable,
+    LureStability.LinearSystem.Observable, LureStability.LinearSystem.Stabilizable,
     LureStability.LinearSystem.Detectable, LureStability.LinearSystem.complexify,
     LureStability.LinearSystem.transferFunction}
+  \leanok
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
