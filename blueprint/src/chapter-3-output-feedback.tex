@@ -145,6 +145,9 @@
 
 \begin{lemma}[p.~34]
   \label{lem:3.2.4}
+  \lean{LureStability.one_div_norm_le_of_det_eq_zero,
+    LureStability.exists_norm_eq_one_div_and_det_eq_zero}
+  \leanok
   Let $D \in \F^{p \times m} \setminus \{0\}$.
   \begin{enumerate}
     \item[(a)] If $M \in \F^{m \times p}$ and $\det(I_p - DM) = 0$, then
@@ -155,8 +158,13 @@
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~34--35: (a) from $DM\xi = \xi$ for some $\xi \ne 0$; (b) with
   $M := \norm{D}^{-2} \xi\xi^* D^*$ for a unit vector $\xi$ with $\norm{D\xi} = \norm{D}$.
+  Part (a) holds for $D = 0$ too. The formal proof of (b) takes $M := \norm{D}^{-2} D^*$
+  for the same $\xi$: then $\norm{M} = 1/\norm{D}$, and $D^*D\xi = \norm{D}^2\xi$ gives
+  $(I - DM)D\xi = 0$. That $D^*D\xi = \norm{D}^2\xi$ follows from
+  $\norm{D^*D\xi - \norm{D}^2\xi}^2 = \norm{D^*D\xi}^2 - \norm{D}^4 \le 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]

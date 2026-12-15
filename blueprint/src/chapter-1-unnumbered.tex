@@ -286,3 +286,26 @@
   $d \equiv L + 1$ and $x(0) = 0$ the state satisfies $x(t + 1) \ge x(t) + 1$, so
   $x(t) \ge t$.
 \end{proof}
+
+\begin{lemma}[Feedback determinant identity; thesis \S3.2]
+  \label{lem:feedback-determinant}
+  \uses{def:loop-shift}
+  \lean{LureStability.LinearSystem.det_smul_sub_loopShift_mul_det}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \C)$ have transfer function $G$, let $M \in \AC(D)$, and
+  let $z \in \C$ with $zI - A$ invertible. Then
+  \[
+    \det(zI - A_M) \det(I - DM) = \det(zI - A) \det(I - G(z)M).
+  \]
+  The thesis's proof of Lemma~\ref{lem:3.2.7} reasons with rational functions instead. Lean
+  uses this identity to locate the eigenvalues of $A_M$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.2}
+  \leanok
+  $zI - A_M = (zI - A)\bigl(I - (zI - A)^{-1}BM(I - DM)^{-1}C\bigr)$. Two applications of
+  Lemma~\ref{lem:3.1.2} turn $\det\bigl(I - (zI - A)^{-1}BM(I - DM)^{-1}C\bigr)$ into
+  $\det\bigl(I - (G(z) - D)M(I - DM)^{-1}\bigr)$, and
+  $\bigl(I - (G(z) - D)M(I - DM)^{-1}\bigr)(I - DM) = I - G(z)M$.
+\end{proof}
