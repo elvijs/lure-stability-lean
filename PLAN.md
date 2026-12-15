@@ -119,7 +119,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | done |
 | 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | done |
 | 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | done |
-| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
+| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | done |
 
 ### Phase 4: Frequency-domain bridge
 
@@ -176,6 +176,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F11. Typo in the proof of Lemma 2.3.1.** The proof takes H ∈ F^{n×m}; for A + HC to be defined, H ∈ F^{n×p}.
 
 **F12. Proof of Proposition 4.2.1 (c).** Global exponential stability bounds ‖y(t)‖ as well as ‖x(t)‖, but the proof bounds only ‖x(t)‖. The missing bound follows from the proof's own estimate V(x(t + 1)) − V(x(t)) ≤ −δ²‖y(t)‖². That estimate needs δ ≤ r, which the thesis uses silently; replacing δ by min(δ, r) keeps (4.2.3). Two displays also drop squares: (4.2.4) should end in −r²‖y(t)‖², and the first display of the proof of (c) should read (r − δ)²‖y(t)‖² − r²‖y(t)‖². Resolution: Stage 3.4 proves (c) as stated, with the bound on ‖y(t)‖ included.
+
+**F13. Example 4.2.3 and Proposition 4.2.1 (b).** The example's f(ξ) := diag(0, ½)ξ has ‖f(ξ)‖ = ½‖ξ‖ at ξ = (0, 1), so it does not satisfy the strict inequality (4.2.2) of Proposition 4.2.1 (b). The example therefore shows only that (a) needs ‖D^K‖ < 1/r, although the thesis claims it for (b) as well. The claim holds: the continuous f(ξ) := (0, ½ min(1, |ξ₁|) ξ₂) satisfies (4.2.2), and from x(0) = (1, 0) the output equation leaves y(0)₂ free, so the system is not globally stable. Resolution: Stage 3.8 uses this f for (b).
 
 ## Workflow
 

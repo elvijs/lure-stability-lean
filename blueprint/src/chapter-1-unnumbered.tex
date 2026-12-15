@@ -229,3 +229,59 @@
   ISS-Lyapunov function, with $\alpha_1(s) := \tfrac{r}{2}\sqrt{s}\,\alpha(\sqrt{s})$, so
   Proposition~\ref{prop:5.2.4} applies.
 \end{proof}
+
+\begin{example}[Example~4.2.3 from the certificate]
+  \label{ex:4.2.3-certificate}
+  \uses{prop:4.2.1-certificate, ex:4.2.3}
+  \lean{LureStability.example423, LureStability.f423, LureStability.f423b,
+    LureStability.example423_certificate, LureStability.norm_loopShift_D_example423,
+    LureStability.isGloballyStable_example423_iff,
+    LureStability.isGloballyAsymptoticallyStable_example423_iff,
+    LureStability.not_forall_isGloballyStable,
+    LureStability.not_forall_isGloballyAsymptoticallyStable}
+  \leanok
+  For $0 \le d \le 2$, the system of Example~\ref{ex:4.2.3} with
+  $D = \operatorname{diag}(0, d)$ satisfies the certificate with $K = 0$ and $r = \frac12$, and
+  $\norm{D^K} = d$. With $f(\xi) := \operatorname{diag}(0, \frac12)\xi$, the Lur'e system is
+  globally stable if, and only if, $\norm{D^K} < 1/r$. This $f$ does not satisfy the strict
+  inequality of Proposition~\ref{prop:4.2.1-certificate}~(b) (Finding~F13). The continuous
+  $f(\xi) := (0, \frac12 \min\{1, \abs{\xi_1}\}\,\xi_2)$ does, and with it the Lur'e system is
+  globally asymptotically stable if, and only if, $\norm{D^K} < 1/r$. So
+  Proposition~\ref{prop:4.2.1-certificate}~(a) and~(b) fail without $\norm{D^K} < 1/r$.
+\end{example}
+
+\begin{proof}
+  \uses{prop:4.2.1-certificate}
+  \leanok
+  $P = \operatorname{diag}(\frac12, 1)$ gives the certificate, and $A^2 = \frac12 I$ makes $A$
+  Schur stable. For $d < 2$, Proposition~\ref{prop:4.2.1-certificate} applies. For $d = 2$,
+  the output equation leaves $y_2$ free: with the first $f$, $x \equiv 0$ and $y \equiv (0, 1)$
+  is a trajectory; with the second, $x(0) = (1, 0)$ allows any $y_2(0)$.
+\end{proof}
+
+\begin{example}[Example~5.3.3 from the certificate]
+  \label{ex:5.3.3-certificate}
+  \uses{thm:5.3.1-certificate, ex:5.3.3}
+  \lean{LureStability.example533, LureStability.f533, LureStability.alpha533,
+    LureStability.example533_certificate, LureStability.exists_isClassKInf_f533_iff,
+    LureStability.isISS_example533_iff, LureStability.not_isISS_example533,
+    LureStability.not_forall_isISS}
+  \leanok
+  The system $(\frac12, 1, 1, 0)$ satisfies the certificate with $K = 0$ and $r = \frac12$. For
+  $\alpha \in \Kc$ with $\alpha(s) \le \frac{s}{2}$, let
+  $f(\xi) := \frac12\xi - \operatorname{sgn}(\xi)\alpha(\abs{\xi})$, so that
+  $\abs{f(\xi)} = \frac12\abs{\xi} - \alpha(\abs{\xi})$. The Lur'e system is ISS if, and only
+  if, $\alpha \in \Kinf$, which holds if, and only if, the hypothesis of
+  Theorem~\ref{thm:5.3.1-certificate} holds. With $\alpha(s) := \frac12(1 - e^{-s})$
+  (Finding~F9) it is not ISS. So Theorem~\ref{thm:5.3.1-certificate} fails with $\alpha \in \Kc$
+  in place of $\alpha \in \Kinf$.
+\end{example}
+
+\begin{proof}
+  \uses{thm:5.3.1-certificate}
+  \leanok
+  $P = \frac12$ gives the certificate. If $\alpha \in \Kinf$,
+  Theorem~\ref{thm:5.3.1-certificate} applies. Otherwise $\alpha < L$ for some $L$, and with
+  $d \equiv L + 1$ and $x(0) = 0$ the state satisfies $x(t + 1) \ge x(t) + 1$, so
+  $x(t) \ge t$.
+\end{proof}

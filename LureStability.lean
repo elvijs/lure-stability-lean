@@ -6,6 +6,7 @@ public import LureStability.CircleCriterion
 public import LureStability.Comparison
 public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
+public import LureStability.Examples
 public import LureStability.GrowthCondition
 public import LureStability.ISS
 public import LureStability.LeftInverse
