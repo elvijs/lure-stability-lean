@@ -210,7 +210,7 @@
   \lean{LureStability.Theorem531, LureStability.exists_norm_add_sq_le,
     LureStability.LinearSystem.exists_storage_estimate,
     LureStability.LinearSystem.exists_injection_estimate,
-    LureStability.IsClassKInfGC.exists_step}
+    LureStability.IsClassKInfGC.exists_step, LureStability.theorem531}
   \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable, and let $K \in \F^{m \times p}$ and
   $r > 0$ satisfy the certificate. If there is $\alpha \in \Kinf$ with
@@ -220,9 +220,12 @@
 
 \begin{proof}
   \uses{lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.11, lem:5.1.12, prop:5.2.4}
-  Thesis pp.~70--73, in three steps. Steps 1 and 2 are proved. Step 1 is the estimate
+  \leanok
+  Thesis pp.~70--73, in three steps. Step 1 is the estimate
   (5.3.4) for $V$:
   $V(x(t+1)) - V(x(t)) \le -\tfrac{r}{2}\norm{y(t)}\alpha(\norm{y(t)}) + \gamma(\norm{d(t)})$.
   Step 2 is the estimate (5.3.6) for $U$, from Lemma~\ref{lem:2.3.1}, and the estimate for
-  $W := \alpha_1(cU)$ from Lemmas~\ref{lem:5.1.8} and~\ref{lem:5.1.11}.
+  $W := \alpha_1(cU)$ from Lemmas~\ref{lem:5.1.8} and~\ref{lem:5.1.11}. Step 3: $V + W$ is an
+  ISS-Lyapunov function, with $\alpha_1(s) := \tfrac{r}{2}\sqrt{s}\,\alpha(\sqrt{s})$, so
+  Proposition~\ref{prop:5.2.4} applies.
 \end{proof}
