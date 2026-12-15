@@ -153,6 +153,8 @@
 \begin{definition}[Growth condition; p.~63]
   \label{def:5.1.10}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInfGC}
+  \leanok
   $\alpha \in \Kinf$ satisfies the growth condition (GC) if
   $\lim_{x \to \infty} \bigl(\alpha((1 + \varepsilon)x) - \alpha(x)\bigr) = \infty$ for
   every $\varepsilon > 0$. These functions form $\Kinf^{GC}$.
@@ -161,18 +163,29 @@
 \begin{lemma}[p.~63]
   \label{lem:5.1.11}
   \uses{def:5.1.10}
+  \lean{LureStability.isClassKInfGC_iff, LureStability.IsClassKInfGC.exists_add_le,
+    LureStability.isClassKInfGC_of_exists_add_le}
+  \leanok
   $\alpha \in \Kinf^{GC}$ if and only if for every $\varepsilon > 0$ there is
   $\eta \in \Kinf$ with $\alpha(x - y) \le \alpha((1 + \varepsilon)x) - \eta(y)$ for all
-  $x \ge y \ge 0$.
+  $x \ge y \ge 0$. In Lean the inequality reads
+  $\alpha(x - y) + \eta(y) \le \alpha((1 + \varepsilon)x)$.
 \end{lemma}
 
 \begin{proof}
-  Thesis pp.~63--65. Appendix~B gives a second proof of ``only if''.
+  \leanok
+  Thesis pp.~63--65. Appendix~B gives a second proof of ``only if''. The Lean proof uses the
+  thesis's $\eta(y) := \inf_{x \ge y} \bigl(\alpha((1 + \varepsilon)x) - \alpha(x - y)\bigr)$.
+  For $y$ in a bounded interval the infimum is over a fixed compact interval, which gives the
+  continuity of $\eta$.
 \end{proof}
 
 \begin{lemma}[p.~65]
   \label{lem:5.1.12}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassKInf.exists_sqrt_mul_add_le,
+    LureStability.IsClassKInf.isClassKInfGC_sqrt_mul}
+  \leanok
   Let $\alpha \in \Kinf$ and $\tilde\alpha(s) := \sqrt{s}\,\alpha(\sqrt{s})$. Then for
   every $\varepsilon > 0$ there is $\eta \in \Kinf$ with
   $\tilde\alpha(s_1 - s_2) \le \tilde\alpha((1 + \varepsilon)s_1) - \eta(s_2)$ for all
@@ -181,6 +194,7 @@
 
 \begin{proof}
   \uses{lem:5.1.11, def:5.1.10}
+  \leanok
   Thesis p.~65: $\tilde\alpha \in \Kinf^{GC}$, then Lemma~\ref{lem:5.1.11}.
 \end{proof}
 
