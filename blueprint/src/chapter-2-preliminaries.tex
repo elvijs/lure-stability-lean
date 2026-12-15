@@ -93,15 +93,19 @@
 \begin{lemma}[Bounded real lemma, minimal systems; p.~22]
   \label{lem:2.2.4}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemmaMinimal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$ and $\Hnorm{G} \le 1$. Then there are $L$, $W$ and a positive semi-definite
   $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}.
+  Lean states the case $\F = \R$ as a named hypothesis in dissipation-inequality form, as for
+  Lemma~\ref{lem:2.2.3}.
 \end{lemma}
 
 \begin{proof}
   Cited: Haddad and Bernstein~[22, Lemma~3.1], which is real; the thesis extends it to
-  $\F = \C$ by inspection. In Lean this is part of the named hypothesis
-  \texttt{BoundedRealLemma}.
+  $\F = \C$ by inspection. In Lean the real case is the named hypothesis
+  \texttt{BoundedRealLemmaMinimal}.
 \end{proof}
 
 \begin{lemma}[p.~23]
