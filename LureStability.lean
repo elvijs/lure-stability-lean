@@ -1,5 +1,6 @@
 module
 
+public import LureStability.AizermanExamples
 public import LureStability.BallCondition
 public import LureStability.BallConditionISS
 public import LureStability.BoundedReal
