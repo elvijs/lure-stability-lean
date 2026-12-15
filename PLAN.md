@@ -117,7 +117,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 3.3 | Proposition 4.2.1 (b). | done |
 | 3.4 | Proposition 4.2.1 (c). | done |
 | 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | done |
-| 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | todo |
+| 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | done |
 | 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | todo |
 | 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
 
