@@ -1,8 +1,17 @@
 module
 
+public import LureStability.Comparison
+public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
 public import LureStability.LinearSystem
+public import LureStability.LoopShift
+public import LureStability.Lyapunov
+public import LureStability.OmegaLimit
+public import LureStability.OutputInjection
+public import LureStability.QuadraticForm
 public import LureStability.SchurStability
+public import LureStability.Stabilizability
+public import LureStability.StateBound
 
 /-!
 # LureStability

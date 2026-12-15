@@ -55,7 +55,7 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 - Every declaration lives in the `LureStability` namespace, which is what the axiom audit covers.
 - No module's name extends another's (`Foo/Basic.lean`, not `Foo.lean` next to `Foo/`), because the kernel re-check must run on one module at a time.
 - Anything without a thesis number goes in Chapter 1 of the blueprint, so that every thesis item keeps its number there.
-- Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1).
+- Feedback matrices in a ball B_C(K, r) are complex, for real systems too (Finding F1). Admissible feedback and the loop shift are defined over the system's field, so for a real system the complex case applies them to the complexified system.
 - For stabilisable and detectable systems, S_C(G) = {K ∈ A_C(D) : A_K is Schur stable}. This agrees with Definition 3.2.1 by Lemma 3.2.2.
 
 ## Named hypotheses
@@ -90,20 +90,20 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 |---|---|---|
 | 1.1 | Definitions 2.1.1–2.1.2, 4.1.1 and 5.2.1: systems, behaviours and Lur'e behaviours; the solution formula x(t) = Aᵗ x(0) + Σ_{s<t} A^{t−1−s} B u(s). | done |
 | 1.2 | Schur stability ⇔ ‖Aᵗ‖ ≤ c·aᵗ, via Gelfand's formula. | done |
-| 1.3 | Lemma 3.2.3, assuming Schur stability of A directly. | todo |
-| 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | todo |
-| 1.5 | Stabilisability and detectability; Lemma 2.3.1. | todo |
-| 1.6 | Lemma 2.2.1. | todo |
-| 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | todo |
-| 1.8 | Definition 2.4.1 and Lemma 2.4.2. | todo |
+| 1.3 | Lemma 3.2.3, assuming Schur stability of A directly. | done |
+| 1.4 | Discrete Lyapunov equation: A Schur stable ⇒ there is Q > 0 with A\*QA − Q = −I. | done |
+| 1.5 | Stabilisability and detectability; Lemma 2.3.1. | done |
+| 1.6 | Lemma 2.2.1. | done |
+| 1.7 | Definition 3.1.1; Lemma 3.1.2; the matrices (3.1.3); Lemma 3.1.4 (a) and (c); the first part of Lemma 3.1.5. Lemma 3.1.4 (c) is proved directly from the feedback definitions, without the Hautus test. | done |
+| 1.8 | Definition 2.4.1 and Lemma 2.4.2. | done |
 
 ### Phase 2: Comparison functions and ISS
 
 | Stage | Content | Status |
 |---|---|---|
-| 2.1 | Classes K, K∞ and KL; Lemmas 5.1.1–5.1.5. | todo |
-| 2.2 | Lemma 5.1.6. | todo |
-| 2.3 | Lemmas 5.1.7–5.1.9. | todo |
+| 2.1 | Classes K, K∞ and KL; Lemmas 5.1.1–5.1.5. | done |
+| 2.2 | Lemma 5.1.6. | done |
+| 2.3 | Lemmas 5.1.7–5.1.9. | done |
 | 2.4 | Definition 5.1.10; Lemmas 5.1.11–5.1.12. | todo |
 | 2.5 | Lemma 4.3.1; Lemmas 5.1.13–5.1.14. | todo |
 | 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | todo |
@@ -125,7 +125,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 | Stage | Content | Status |
 |---|---|---|
-| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b). | todo |
+| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b); the second part of Lemma 3.1.5. | todo |
 | 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | todo |
 | 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | todo |
 | 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | todo |
@@ -172,6 +172,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F9. Example 5.3.3.** The function α(s) := ½ − e^{−s} has α(0) = −½, so it is not in K. With α(s) := ½(1 − e^{−s}) the example works as written: α ∈ K \ K∞ and α(s) ≤ ½s, so f satisfies (5.3.2) with this α; no α₁ ∈ K∞ fits; and d ≡ 1 + ε gives x(t + 1) ≥ x(t) + ε. Resolution: use α(s) := ½(1 − e^{−s}).
 
 **F10. Proof of Proposition 5.1.15.** With f(s) := s ∧ f̃(s), s² f(s²) = s⁴ ∧ sα(s), not s³ ∧ sα(s), so η should be s ↦ s⁴ ∧ sα(s). In the closing chain of inequalities the first, ∫f ≥ ∫f̃, is reversed, since f ≤ f̃, and the last needs the lower limit (α⁻¹(1))² instead of α⁻¹(1). The conclusion stands: f = f̃ on [c₁, ∞), and f̃(s) ≥ s^{−1/2} for s ≥ (α⁻¹(1))². The statement is unaffected.
+
+**F11. Typo in the proof of Lemma 2.3.1.** The proof takes H ∈ F^{n×m}; for A + HC to be defined, H ∈ F^{n×p}.
 
 ## Workflow
 

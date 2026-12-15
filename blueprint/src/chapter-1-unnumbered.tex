@@ -48,6 +48,24 @@
   $\sigma(A) \subseteq \Disc$.
 \end{proof}
 
+\begin{lemma}[Discrete Lyapunov equation]
+  \label{lem:discrete-lyapunov}
+  \uses{def:schur-stable}
+  \lean{LureStability.exists_posDef_lyapunov_of_schurStable,
+    LureStability.exists_lyapunov_of_schurStable}
+  \leanok
+  If $A \in \F^{n \times n}$ is Schur stable, there is a positive definite $Q = Q^*$ with
+  $A^* Q A - Q = -I$. Moreover $Q$ can be chosen with $\norm{x}^2 \le \ip{Qx}{x}$ for all
+  $x \in \F^n$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-norm-pow}
+  \leanok
+  $Q := \sum_{t=0}^\infty (A^t)^* A^t$ converges because $\norm{A^t} \le c a^t$, satisfies
+  $A^* Q A = Q - I$ by shifting the index, and $\ip{Qx}{x} = \sum_t \norm{A^t x}^2 \ge \norm{x}^2$.
+\end{proof}
+
 \begin{lemma}[Trajectories of linear systems]
   \label{lem:trajectory-exists-unique}
   \uses{def:2.1.2}
@@ -77,9 +95,46 @@
   Induction on $t$.
 \end{proof}
 
+\begin{lemma}[State bound for a Schur stable state matrix]
+  \label{lem:state-bound}
+  \uses{def:2.1.2, def:schur-stable}
+  \lean{LureStability.LinearSystem.norm_state_le_of_schurStable}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ with $A$ Schur stable. Then there are $c > 0$ and
+  $a \in (0, 1)$ such that
+  $\norm{x(t)} \le c a^t \norm{x(0)} + c \max_{0 \le s \le t} \norm{u(s)}$
+  for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-norm-pow, lem:variation-of-constants}
+  \leanok
+  Bound the terms of the variation-of-constants formula with
+  $\norm{A^t} \le c_0 a^t$ and sum the geometric series:
+  $c := c_0 (1 + \norm{B} / (1 - a))$ works.
+\end{proof}
+
+\begin{lemma}[Detectability by output injection]
+  \label{lem:detectable-output-injection}
+  \uses{def:2.1.1, def:schur-stable}
+  \lean{LureStability.LinearSystem.detectable_iff,
+    LureStability.schurStable_conjTranspose_iff}
+  \leanok
+  A system $(A, B, C, D) \in \Sys(m, n, p; \F)$ is detectable if and only if
+  $\sigma(A + HC) \subseteq \Disc$ for some $H \in \F^{n \times p}$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-stable-iff}
+  \leanok
+  Thesis p.~27: $\sigma(M^*)$ is the complex conjugate of $\sigma(M)$, so $A^* + C^*K$ is
+  Schur stable exactly when $A + K^*C$ is.
+\end{proof}
+
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
   \uses{def:3.1.1}
+  \lean{LureStability.LinearSystem.loopShift}
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. The loop-shifted system $(A_K, B_K, C_K, D_K)$ is
   \begin{align*}
@@ -92,6 +147,8 @@
 
 \begin{definition}[Comparison functions; thesis \S5.1]
   \label{def:comparison-functions}
+  \lean{LureStability.IsClassK, LureStability.IsClassKInf, LureStability.IsClassKL}
+  \leanok
   $\Kc$ is the set of continuous, strictly increasing $\alpha \colon [0, \infty) \to [0, \infty)$
   with $\alpha(0) = 0$, and $\Kinf$ is the set of unbounded functions in $\Kc$. The
   discrete-time class $\KL$ consists of the $\beta \colon [0, \infty) \times \N_0 \to [0, \infty)$
@@ -102,6 +159,8 @@
 \begin{definition}[$\Kinf$-equivalence; thesis \S5.1]
   \label{def:kinf-equivalence}
   \uses{def:comparison-functions}
+  \lean{LureStability.KInfEquiv}
+  \leanok
   Functions $U, V \colon \F^n \to [0, \infty)$ are $\Kinf$-equivalent, written $U \sim V$,
   if there are $\alpha_1, \alpha_2 \in \Kinf$ with
   $\alpha_1(U(\xi)) \le V(\xi) \le \alpha_2(U(\xi))$ for all $\xi \in \F^n$.

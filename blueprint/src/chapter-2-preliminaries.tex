@@ -8,7 +8,8 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
-  \lean{LureStability.LinearSystem}
+  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
+    LureStability.LinearSystem.Detectable}
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -32,14 +33,20 @@
 
 \begin{lemma}[p.~20]
   \label{lem:2.2.1}
+  \lean{LureStability.re_inner_eq_zero_iff_of_posSemidef,
+    LureStability.exists_projection_of_posSemidef}
+  \leanok
   Let $P = P^* \in \F^{n \times n}$ be positive semi-definite and $V(\xi) := \ip{P\xi}{\xi}$.
   Then $V^{-1}(0) = \ker P$, and there are a projection $\Pi$ with $\ker \Pi = \ker P$ and
   $c > 0$ such that $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi \in \F^n$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis p.~21: diagonalise $P$ by the spectral theorem and take $\Pi$ the orthogonal
-  projection onto $(\ker P)^\perp$.
+  projection onto $(\ker P)^\perp$. The formal proof takes the same $\Pi$ but does not
+  diagonalise: it uses $\norm{P\xi}^2 \le (\norm{P} + 1) V(\xi)$ and that $P$ is bounded
+  below on $(\ker P)^\perp$.
 \end{proof}
 
 \begin{definition}[Hardy space; p.~21]
@@ -180,6 +187,8 @@
 \begin{lemma}[p.~26]
   \label{lem:2.3.1}
   \uses{def:2.1.2}
+  \lean{LureStability.LinearSystem.exists_lyapunov_of_detectable}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable. Then there are a positive definite
   $P = P^*$ and $\delta > 0$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
   \[
@@ -189,7 +198,10 @@
 \end{lemma}
 
 \begin{proof}
-  Thesis p.~27: choose $H$ with $\sigma(A + HC) \subseteq \Disc$, solve the discrete
+  \uses{lem:discrete-lyapunov, lem:detectable-output-injection}
+  \leanok
+  Thesis p.~27: choose $H \in \F^{n \times p}$ with $\sigma(A + HC) \subseteq \Disc$ (the thesis
+  writes $\F^{n \times m}$; Finding~F11), solve the discrete
   Lyapunov equation $(A + HC)^*Q(A + HC) - Q = -I$ with $Q > 0$, and estimate the cross
   terms with Cauchy--Schwarz and Young's inequality.
 \end{proof}
@@ -198,6 +210,8 @@
 
 \begin{definition}[$\omega$-limit set; p.~27]
   \label{def:2.4.1}
+  \lean{LureStability.omegaLimitSet, Metric.infDist}
+  \leanok
   For $v \in (\F^m)^{\N_0}$, $\Omega_v$ is the set of $\xi \in \F^m$ such that
   $v(t_j) \to \xi$ along some sequence $t_j \to \infty$. For nonempty $S \subseteq \F^m$,
   $\operatorname{dist}(\xi, S) := \inf_{\mu \in S} \norm{\xi - \mu}$.
@@ -206,10 +220,14 @@
 \begin{lemma}[p.~28]
   \label{lem:2.4.2}
   \uses{def:2.4.1}
+  \lean{LureStability.nonempty_omegaLimitSet_and_tendsto_infDist}
+  \leanok
   If $v \in (\F^m)^{\N_0}$ is bounded, then $\Omega_v$ is nonempty and
   $\operatorname{dist}(v(t), \Omega_v) \to 0$ as $t \to \infty$.
 \end{lemma}
 
 \begin{proof}
-  Thesis p.~28: the Bolzano--Weierstrass theorem, twice.
+  \leanok
+  Thesis p.~28: the Bolzano--Weierstrass theorem, twice. Lean states it for bounded
+  sequences in any proper metric space.
 \end{proof}
