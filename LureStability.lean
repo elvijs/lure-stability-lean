@@ -23,6 +23,7 @@ public import LureStability.OmegaLimit
 public import LureStability.OutputInjection
 public import LureStability.QuadraticForm
 public import LureStability.SchurStability
+public import LureStability.SmallGain
 public import LureStability.Stabilizability
 public import LureStability.StateBound
 public import LureStability.TransferFunction

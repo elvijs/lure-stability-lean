@@ -68,6 +68,10 @@
 \begin{corollary}[p.~47]
   \label{cor:4.2.2}
   \uses{def:4.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_smallGain,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_smallGain,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Write
   $s := \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi}$.
@@ -78,13 +82,23 @@
       $\xi \ne 0$ and $\norm{D} s < 1$, then it is globally asymptotically stable.
     \item[(c)] If $\Hnorm{G} s < 1$, then it is globally exponentially stable.
   \end{enumerate}
+  Lean states $\norm{D} s < 1$ as $\norm{D}\gamma < 1$ for some $\gamma$ with
+  $\norm{f(\xi)} \le \gamma\norm{\xi}$ for all $\xi$, and similarly in (c).
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
+  \uses{prop:4.2.1-certificate, lem:2.2.5-general, lem:schur-stable-of-brl}
+  \leanok
   Thesis p.~47: Proposition~\ref{prop:4.2.1} with $K = 0$, using Lemma~\ref{lem:3.2.7} for
   the ball condition. The radius $r$ is left implicit and has to be chosen per part;
-  $r = \Hnorm{G}^{-1}$ fails in (a) when $\norm{D} = \Hnorm{G}$.
+  $r = \Hnorm{G}^{-1}$ fails in (a) when $\norm{D} = \Hnorm{G}$ (Finding~F16).
+
+  Lean takes $r := \Hnorm{G}^{-1}$ and builds the certificate for $K = 0$ from
+  Lemma~\ref{lem:2.2.5-general}; Lemma~\ref{lem:schur-stable-of-brl} gives the Schur stability
+  of $A$ that $0 \in \SC(G)$ needs. If $\norm{D} < \Hnorm{G}$, parts (a) and (b) are those of
+  Proposition~\ref{prop:4.2.1-certificate}. If $\norm{D} = \Hnorm{G}$, then
+  $\Hnorm{G}\gamma \le \norm{D}\gamma < 1$, and part (c) gives global exponential
+  stability.
 \end{proof}
 
 \begin{example}[p.~48]
@@ -135,6 +149,10 @@
 \begin{corollary}[p.~49]
   \label{cor:4.2.5}
   \uses{def:4.1.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_lt_hInfNorm,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_lt_hInfNorm,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_lt_hInfNorm}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \F)$ be stabilizable and detectable with
   non-constant transfer function $g$. Let $k \in \F$ and $r > 0$ with
   $\BC(k, r) \subseteq \SC(g)$, and let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
@@ -147,13 +165,18 @@
     \item[(c)] If $\abs{f(\xi) - k\xi} \le (r - \delta)\abs{\xi}$ for some $\delta > 0$,
       then it is globally exponentially stable.
   \end{enumerate}
+  Lean proves this for any number of inputs and outputs, without assuming that $g$ is not
+  constant (Finding~F17). Part (b) assumes $p \ge 1$, as Proposition~\ref{prop:4.2.1} does.
 \end{corollary}
 
 \begin{proof}
   \uses{prop:4.2.1, lem:4.2.4, lem:3.2.7}
+  \leanok
   The thesis gives no proof: Proposition~\ref{prop:4.2.1}, where Lemma~\ref{lem:4.2.4}
   supplies $\abs{d^k} < 1/r$ because $\abs{g^k}$ is not constant, and
-  Lemma~\ref{lem:3.2.7} the bound $\Hnorm{g^k} \le 1/r$.
+  Lemma~\ref{lem:3.2.7} the bound $\Hnorm{g^k} \le 1/r$. In Lean, if $\abs{g^k} \equiv 1/r$
+  on $\Ext$, then $\abs{g^k(z_0)} = 1/r \ge \Hnorm{g^k}$ by continuity at $z_0$, against the
+  assumption; so Lemma~\ref{lem:4.2.4} applies without $g$ being non-constant.
 \end{proof}
 
 \begin{example}[p.~50]

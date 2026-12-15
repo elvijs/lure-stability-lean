@@ -326,6 +326,8 @@
 \begin{corollary}[p.~73]
   \label{cor:5.3.2}
   \uses{def:5.2.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isISS_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. If there is
   $\alpha \in \Kinf$ with $\Hnorm{G}\norm{f(\xi)} \le \norm{\xi} - \alpha(\norm{\xi})$ for
@@ -333,9 +335,12 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{thm:5.3.1, lem:3.2.7}
+  \uses{thm:5.3.1-certificate, lem:2.2.5-general, lem:schur-stable-of-brl}
+  \leanok
   Thesis p.~73: Theorem~\ref{thm:5.3.1} with $K = 0$ and $r = \Hnorm{G}^{-1}$, using
-  Lemma~\ref{lem:3.2.7}.
+  Lemma~\ref{lem:3.2.7}. Lean builds the certificate for $K = 0$ as in
+  Corollary~\ref{cor:4.2.2}, and applies Theorem~\ref{thm:5.3.1-certificate} with
+  $r\alpha \in \Kinf$ in place of $\alpha$.
 \end{proof}
 
 \begin{example}[p.~73]
