@@ -181,6 +181,39 @@
   complexified $MM^*$ has the same determinant.
 \end{proof}
 
+\begin{lemma}[Realification]
+  \label{lem:realification}
+  \uses{def:2.1.1, def:2.2.2, lem:controllable-kernel}
+  \lean{LureStability.LinearSystem.realify, LureStability.LinearSystem.Controllable.realify,
+    LureStability.LinearSystem.Observable.realify,
+    LureStability.LinearSystem.hInfNorm_realify_le_one}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \C)$ have transfer function $G$. Its realification
+  $(A_\R, B_\R, C_\R, D_\R) \in \Sys(2m, 2n, 2p; \R)$ replaces each matrix $M = M_1 + iM_2$,
+  with $M_1$ and $M_2$ real, by the block matrix with rows $(M_1, -M_2)$ and $(M_2, M_1)$. It
+  is controllable if $(A, B, C, D)$ is, and observable if $(A, B, C, D)$ is. Its transfer
+  function $G_\R$ has $\Hnorm{G_\R} \le 1$ if $\Hnorm{G} \le 1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Over $\C$, $M_\R$ maps $(a, -ia)$ to $(Ma, -iMa)$, and $(b, ib)$ to $(\bar M b, i \bar M b)$,
+  where $\bar M$ is the entrywise conjugate of $M$. Every vector of $\C^{2k}$ is
+  $(a, -ia) + (b, ib)$ for unique $a$ and $b$, and
+  $\norm{(a, -ia) + (b, ib)}^2 = 2\norm{a}^2 + 2\norm{b}^2$.
+
+  A real vector $\xi \in \R^{2n}$ has $2\xi = (a, -ia) + (\bar a, i \bar a)$ for some $a$. So if
+  $C_\R A_\R^k \xi = 0$ for all $k$, then $CA^k a = 0$ for all $k$. This gives observability.
+  Controllability follows by duality, as the realification of $M^*$ is the transpose of
+  $M_\R$.
+
+  Let $\abs{z} > 1$. If $zI - A_\R$ is invertible, then so are $zI - A$ and $\bar z I - A$, and
+  $G_\R(z)$ acts as $G(z)$ on vectors $(a, -ia)$ and as $b \mapsto \overline{G(\bar z)\bar b}$
+  on vectors $(b, ib)$. So $\norm{G_\R(z)} \le 1$. If $zI - A_\R$ is singular, then so is
+  $zI - A$ or $\bar z I - A$. Lean's inverse of a singular matrix is $0$, so then
+  $G_\R(z) = D_\R$, and $G(z) = D$ or $G(\bar z) = D$, which gives $\norm{D} \le 1$.
+\end{proof}
+
 \begin{definition}[Loop-shifted system; thesis \S3.1, (3.1.3) and (3.1.6)]
   \label{def:loop-shift}
   \uses{def:3.1.1}

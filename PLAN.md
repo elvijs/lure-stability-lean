@@ -138,7 +138,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.10 | Corollaries 4.2.2, 4.2.5 and 5.3.2, with the corrections from Findings F16 and F17. | done |
 | 4.11 | Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | done |
 | 4.12 | Lemma 2.2.4 as the named hypothesis `BoundedRealLemmaMinimal` over ℝ. | done |
-| 4.13 | The realification of a complex system, a real system with twice the dimensions. It preserves controllability and observability, and ‖G‖_H∞ ≤ 1 passes to its transfer function. | todo |
+| 4.13 | The realification of a complex system, a real system with twice the dimensions. It preserves controllability and observability, and ‖G‖_H∞ ≤ 1 passes to its transfer function. | done |
 | 4.14 | The complex case of `BoundedRealLemmaMinimal`, from the real case applied to the realification. | todo |
 | 4.15 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
 
