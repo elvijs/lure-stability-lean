@@ -46,19 +46,23 @@ def realify (M : Matrix (Fin p) (Fin m) ℂ) : Matrix (Fin (p + p)) (Fin (m + m)
 
 @[simp] theorem realify_apply_castAdd_castAdd (M : Matrix (Fin p) (Fin m) ℂ) (a : Fin p)
     (b : Fin m) : realify M (Fin.castAdd p a) (Fin.castAdd m b) = (M a b).re := by
-  simp [realify]
+  simp only [realify, reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_castAdd,
+    fromBlocks_apply₁₁, Matrix.map_apply]
 
 @[simp] theorem realify_apply_castAdd_natAdd (M : Matrix (Fin p) (Fin m) ℂ) (a : Fin p)
     (b : Fin m) : realify M (Fin.castAdd p a) (Fin.natAdd m b) = -(M a b).im := by
-  simp [realify]
+  simp only [realify, reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_castAdd,
+    finSumFinEquiv_symm_apply_natAdd, fromBlocks_apply₁₂, Matrix.neg_apply, Matrix.map_apply]
 
 @[simp] theorem realify_apply_natAdd_castAdd (M : Matrix (Fin p) (Fin m) ℂ) (a : Fin p)
     (b : Fin m) : realify M (Fin.natAdd p a) (Fin.castAdd m b) = (M a b).im := by
-  simp [realify]
+  simp only [realify, reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_castAdd,
+    finSumFinEquiv_symm_apply_natAdd, fromBlocks_apply₂₁, Matrix.map_apply]
 
 @[simp] theorem realify_apply_natAdd_natAdd (M : Matrix (Fin p) (Fin m) ℂ) (a : Fin p)
     (b : Fin m) : realify M (Fin.natAdd p a) (Fin.natAdd m b) = (M a b).re := by
-  simp [realify]
+  simp only [realify, reindex_apply, submatrix_apply, finSumFinEquiv_symm_apply_natAdd,
+    fromBlocks_apply₂₂, Matrix.map_apply]
 
 /-- The realification of `M*` is the transpose of the realification of `M`. -/
 theorem realify_conjTranspose (M : Matrix (Fin p) (Fin m) ℂ) : realify Mᴴ = (realify M)ᴴ := by
@@ -93,35 +97,53 @@ def embMinus (x : Fin k → ℂ) : Fin (k + k) → ℂ :=
 
 @[simp] theorem embPlus_zero : embPlus (0 : Fin k → ℂ) = 0 := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embPlus_castAdd, Pi.zero_apply]
+  · simp only [embPlus_natAdd, Pi.zero_apply, mul_zero]
 
 @[simp] theorem embMinus_zero : embMinus (0 : Fin k → ℂ) = 0 := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embMinus_castAdd, Pi.zero_apply]
+  · simp only [embMinus_natAdd, Pi.zero_apply, mul_zero]
 
 theorem embPlus_add (x y : Fin k → ℂ) : embPlus (x + y) = embPlus x + embPlus y := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embPlus_castAdd, Pi.add_apply]
+  · simp only [embPlus_natAdd, Pi.add_apply, mul_add]
 
 theorem embMinus_add (x y : Fin k → ℂ) : embMinus (x + y) = embMinus x + embMinus y := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embMinus_castAdd, Pi.add_apply]
+  · simp only [embMinus_natAdd, Pi.add_apply, mul_add]
 
 theorem embPlus_sub (x y : Fin k → ℂ) : embPlus (x - y) = embPlus x - embPlus y := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embPlus_castAdd, Pi.sub_apply]
+  · simp only [embPlus_natAdd, Pi.sub_apply, mul_sub]
 
 theorem embMinus_sub (x y : Fin k → ℂ) : embMinus (x - y) = embMinus x - embMinus y := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embMinus_castAdd, Pi.sub_apply]
+  · simp only [embMinus_natAdd, Pi.sub_apply, mul_sub]
 
 theorem embPlus_smul (c : ℂ) (x : Fin k → ℂ) : embPlus (c • x) = c • embPlus x := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embPlus_castAdd, Pi.smul_apply]
+  · simp only [embPlus_natAdd, Pi.smul_apply, smul_eq_mul]
+    ring
 
 theorem embMinus_smul (c : ℂ) (x : Fin k → ℂ) : embMinus (c • x) = c • embMinus x := by
   funext i
-  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i <;> simp <;> ring
+  refine Fin.addCases (fun a ↦ ?_) (fun a ↦ ?_) i
+  · simp only [embMinus_castAdd, Pi.smul_apply]
+  · simp only [embMinus_natAdd, Pi.smul_apply, smul_eq_mul]
+    ring
 
 /-- Every vector of `ℂ^{2k}` is `(a, −ia) + (b, ib)` for some `a` and `b`. -/
 theorem exists_embPlus_add_embMinus (w : Fin (k + k) → ℂ) :
@@ -157,11 +179,17 @@ theorem exists_embPlus_add_embMinus_star (ξ : Fin (k + k) → ℝ) :
   funext i
   refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) i
   · simp only [Pi.add_apply, Pi.star_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul,
-      embPlus_castAdd, embMinus_castAdd, toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+      embPlus_castAdd, embMinus_castAdd, toComplex_real_apply, Complex.star_def, map_add,
+      map_mul, Complex.conj_ofReal, Complex.conj_I]
+    ring
   · simp only [Pi.add_apply, Pi.star_apply, Pi.smul_apply, Function.comp_apply, smul_eq_mul,
-      embPlus_natAdd, embMinus_natAdd, toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+      embPlus_natAdd, embMinus_natAdd, toComplex_real_apply, Complex.star_def, map_add,
+      map_mul, Complex.conj_ofReal, Complex.conj_I]
+    linear_combination (-2 * (ξ (Fin.natAdd k j) : ℂ)) * I_sq
+
+theorem star_eq_re_sub_im (z : ℂ) : star z = z.re - z.im * I := by
+  rw [Complex.star_def]
+  apply Complex.ext <;> simp
 
 /-- The complexified realification of `M` maps `(x, −ix)` to `(Mx, −iMx)`. -/
 theorem realify_map_mulVec_embPlus (M : Matrix (Fin p) (Fin m) ℂ) (x : Fin m → ℂ) :
@@ -172,14 +200,14 @@ theorem realify_map_mulVec_embPlus (M : Matrix (Fin p) (Fin m) ℂ) (x : Fin m �
       realify_apply_castAdd_castAdd, realify_apply_castAdd_natAdd, embPlus_castAdd,
       embPlus_natAdd, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun b _ ↦ ?_
-    simp only [toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+    rw [toComplex_real_apply, toComplex_real_apply, Complex.ofReal_neg]
+    linear_combination (x b) * Complex.re_add_im (M a b)
   · simp only [mulVec, dotProduct, Fin.sum_univ_add, Matrix.map_apply,
       realify_apply_natAdd_castAdd, realify_apply_natAdd_natAdd, embPlus_castAdd,
       embPlus_natAdd, ← Finset.sum_add_distrib, Finset.mul_sum]
     refine Finset.sum_congr rfl fun b _ ↦ ?_
-    simp only [toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+    rw [toComplex_real_apply, toComplex_real_apply]
+    linear_combination (-I * x b) * Complex.re_add_im (M a b) + ((M a b).im * x b) * I_sq
 
 /-- The complexified realification of `M` maps `(x, ix)` to `(y, iy)` with `y` the conjugate of
 `Mx̄`. -/
@@ -191,15 +219,15 @@ theorem realify_map_mulVec_embMinus (M : Matrix (Fin p) (Fin m) ℂ) (x : Fin m 
       realify_apply_castAdd_castAdd, realify_apply_castAdd_natAdd, embMinus_castAdd,
       embMinus_natAdd, Pi.star_apply, star_sum, star_mul', star_star, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun b _ ↦ ?_
-    simp only [toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+    rw [toComplex_real_apply, toComplex_real_apply, Complex.ofReal_neg, star_eq_re_sub_im]
+    ring
   · simp only [mulVec, dotProduct, Fin.sum_univ_add, Matrix.map_apply,
       realify_apply_natAdd_castAdd, realify_apply_natAdd_natAdd, embMinus_castAdd,
       embMinus_natAdd, Pi.star_apply, star_sum, star_mul', star_star, ← Finset.sum_add_distrib,
       Finset.mul_sum]
     refine Finset.sum_congr rfl fun b _ ↦ ?_
-    simp only [toComplex_real_apply]
-    apply Complex.ext <;> simp <;> ring
+    rw [toComplex_real_apply, toComplex_real_apply, star_eq_re_sub_im]
+    linear_combination ((M a b).im * x b) * I_sq
 
 theorem realify_map_pow_mulVec_embPlus (A : Matrix (Fin n) (Fin n) ℂ) (t : ℕ) (x : Fin n → ℂ) :
     ((realify A).map (toComplex ℝ)) ^ t *ᵥ embPlus x = embPlus (A ^ t *ᵥ x) := by
@@ -222,7 +250,7 @@ theorem norm_sq_embPlus_add_embMinus (a b : Fin k → ℂ) :
     ‖(WithLp.toLp 2 (embPlus a + embMinus b) : EuclideanSpace ℂ (Fin (k + k)))‖ ^ 2 =
       2 * ‖(WithLp.toLp 2 a : EuclideanSpace ℂ (Fin k))‖ ^ 2 +
         2 * ‖(WithLp.toLp 2 b : EuclideanSpace ℂ (Fin k))‖ ^ 2 := by
-  simp only [EuclideanSpace.norm_sq_eq, PiLp.toLp_apply, Fin.sum_univ_add, Pi.add_apply,
+  simp only [EuclideanSpace.norm_sq_eq, Fin.sum_univ_add, Pi.add_apply,
     embPlus_castAdd, embMinus_castAdd, embPlus_natAdd, embMinus_natAdd, Finset.mul_sum,
     ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ ↦ ?_
@@ -233,7 +261,7 @@ theorem norm_sq_embPlus_add_embMinus (a b : Fin k → ℂ) :
 theorem norm_toLp_star (v : Fin k → ℂ) :
     ‖(WithLp.toLp 2 (star v) : EuclideanSpace ℂ (Fin k))‖ =
       ‖(WithLp.toLp 2 v : EuclideanSpace ℂ (Fin k))‖ := by
-  simp only [EuclideanSpace.norm_eq, PiLp.toLp_apply, Pi.star_apply, norm_star]
+  simp only [EuclideanSpace.norm_eq, Pi.star_apply, norm_star]
 
 /-- A matrix that acts as `X` on vectors `(a, −ia)` and as `b ↦ conj(Y b̄)` on vectors `(b, ib)`,
 with `‖X‖ ≤ 1` and `‖Y‖ ≤ 1`, has norm at most `1`. -/
