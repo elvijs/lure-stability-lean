@@ -207,10 +207,17 @@
 \begin{theorem}[Theorem~5.3.1 from the certificate]
   \label{thm:5.3.1-certificate}
   \uses{def:certificate, def:5.2.2}
-  \lean{LureStability.Theorem531}
+  \lean{LureStability.Theorem531, LureStability.exists_norm_add_sq_le,
+    LureStability.LinearSystem.exists_storage_estimate}
   \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable, and let $K \in \F^{m \times p}$ and
   $r > 0$ satisfy the certificate. If there is $\alpha \in \Kinf$ with
   $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi \in \F^p$, then
   $(A, B, C, D, f)$ is ISS.
 \end{theorem}
+
+\begin{proof}
+  \uses{lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  Thesis pp.~70--73, in three steps. Step 1, the estimate (5.3.4) for $V$, is proved:
+  $V(x(t+1)) - V(x(t)) \le -\tfrac{r}{2}\norm{y(t)}\alpha(\norm{y(t)}) + \gamma(\norm{d(t)})$.
+\end{proof}
