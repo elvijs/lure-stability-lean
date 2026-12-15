@@ -352,3 +352,22 @@
   with $x, y \in \R^m$. Then $\norm{Mv}^2 = \norm{Mx}^2 + \norm{My}^2
   \le \norm{M}^2 (\norm{x}^2 + \norm{y}^2) = \norm{M}^2 \norm{v}^2$.
 \end{proof}
+
+\begin{lemma}[Part of Lemma~3.2.2, from the bounded real lemma]
+  \label{lem:schur-stable-of-brl}
+  \uses{def:2.1.2, def:2.2.2, def:schur-stable}
+  \lean{LureStability.BoundedRealLemma.schurStable}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
+  function $G$, and let $\norm{G(z_0)} < \Hnorm{G} < \infty$ for some $\abs{z_0} = 1$. Then
+  $A$ is Schur stable.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.5-general}
+  \leanok
+  Lemma~\ref{lem:2.2.5-general} with $\rho := \Hnorm{G}^{-1}$, applied over $\C$, gives
+  $P \ge 0$ with $V(A\xi) - V(\xi) \le -\rho^2\norm{C\xi}^2$. If $Av = \lambda v$ with
+  $v \ne 0$ and $\abs{\lambda} \ge 1$, then $(\abs{\lambda}^2 - 1)V(v) \le -\rho^2\norm{Cv}^2$,
+  so $Cv = 0$. Then $(A + HC)v = \lambda v$ for every $H$, against detectability.
+\end{proof}
