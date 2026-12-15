@@ -170,39 +170,61 @@
 \begin{lemma}[p.~35]
   \label{lem:3.2.5}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.mem_stabilizingFeedback_loopShift_iff,
+    LureStability.LinearSystem.loopShift_loopShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $\SC(G) + \{-K\} = \SC(G^K)$ (Minkowski sum).
 \end{lemma}
 
 \begin{proof}
   \uses{lem:3.1.5}
-  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}.
+  \leanok
+  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}. Lean states it as
+  $M \in \SC(G^K) \iff K + M \in \SC(G)$. For $\SC$ in state-space form it uses
+  $(A_K)_M = A_{K+M}$, which follows by comparing the two systems' equations through
+  Lemma~\ref{lem:3.1.4}~(a).
 \end{proof}
 
 \begin{corollary}[p.~35]
   \label{cor:3.2.6}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff}
+  \leanok
   With $G$ as above and $K \in \F^{m \times p}$:
   $\BC(K, r) \subseteq \SC(G)$ if and only if $\BC(0, r) \subseteq \SC(G^K)$.
 \end{corollary}
 
 \begin{proof}
   \uses{lem:3.2.5}
-  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35).
+  \leanok
+  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35). Lean assumes
+  $K \in \AC(D)$, which $\BC(K, r) \subseteq \SC(G)$ implies for $r > 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]
   \label{lem:3.2.7}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff_hInfNorm_le,
+    LureStability.LinearSystem.ball_zero_subset_stabilizingFeedback_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \F^{m \times p}$ and $r > 0$. Then $\BC(K, r) \subseteq \SC(G)$ if and only if
-  $\Hnorm{G^K} \le 1/r$.
+  $\Hnorm{G^K} \le 1/r$. With $\SC$ in state-space form, Lean's right-hand side is
+  $K \in \SC(G)$ and $\Hnorm{G^K} \le 1/r$, where $G^K$ is the transfer function of
+  $(A_K, B_K, C_K, D_K)$.
 \end{lemma}
 
 \begin{proof}
-  \uses{cor:3.2.6, lem:3.2.4}
+  \uses{cor:3.2.6, lem:3.2.4, lem:feedback-determinant}
+  \leanok
   Thesis p.~36: Corollary~\ref{cor:3.2.6} reduces to $K = 0$, and Lemma~\ref{lem:3.2.4}
-  gives both directions.
+  gives both directions. Lean locates the eigenvalues of $A_M$ with
+  Lemma~\ref{lem:feedback-determinant} instead of rational functions. For ``only if'', $M$
+  from Lemma~\ref{lem:3.2.4}~(b) makes $\det(zI - A_M) = 0$ at some $\abs{z} > 1$. For
+  ``if'', $\norm{G(z)M} < 1$ for all $\abs{z} \ge 1$ and $\norm{DM} < 1$. The bound on
+  $\abs{z} = 1$ uses continuity of $G$ there, and the bound on $\norm{D}$ uses
+  $G(z) \to D$ as $\abs{z} \to \infty$.
 \end{proof}
 
 \begin{lemma}[p.~37]
