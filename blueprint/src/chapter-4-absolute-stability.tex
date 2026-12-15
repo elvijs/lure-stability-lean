@@ -182,6 +182,8 @@
 \begin{example}[p.~50]
   \label{ex:4.2.6}
   \uses{def:4.1.2}
+  \lean{LureStability.f426, LureStability.not_isGloballyStable_example426}
+  \leanok
   Examples~\ref{ex:4.2.6}--\ref{ex:4.2.8} use the system $(\frac12, 1, 1, 0)$, with
   $g(z) = (z - \frac12)^{-1}$, $\Hnorm{g} = 2$ and $\BC(0, \frac12) \subseteq \SC(g)$. For
   $\varepsilon > 0$ and $f_1(\xi) := (\frac12 + \varepsilon)\xi$, the Lur'e system is not
@@ -189,24 +191,34 @@
 \end{example}
 
 \begin{proof}
+  \leanok
   Thesis p.~50: $\abs{x(t+1)} = (1 + \varepsilon)\abs{x(t)}$.
 \end{proof}
 
 \begin{example}[p.~50]
   \label{ex:4.2.7}
   \uses{def:4.1.2}
+  \lean{LureStability.f427, LureStability.isGloballyStable_example427,
+    LureStability.not_isGloballyAsymptoticallyStable_example427}
+  \leanok
   With $f_2(\xi) := \frac12\xi$ the Lur'e system $(\frac12, 1, 1, 0, f_2)$ is globally
   stable but not globally asymptotically stable.
 \end{example}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
-  Thesis p.~50: global stability by Proposition~\ref{prop:4.2.1}~(a), and $x(t) = x(0)$.
+  \uses{prop:4.2.1-certificate, ex:5.3.3-certificate}
+  \leanok
+  Thesis p.~50: global stability by Proposition~\ref{prop:4.2.1}~(a), and $x(t) = x(0)$. Lean
+  applies Proposition~\ref{prop:4.2.1-certificate} with the certificate of
+  Example~\ref{ex:5.3.3-certificate}, which has the same system.
 \end{proof}
 
 \begin{example}[p.~50]
   \label{ex:4.2.8}
   \uses{def:4.1.2}
+  \lean{LureStability.f428, LureStability.isGloballyAsymptoticallyStable_example428,
+    LureStability.not_isGloballyExponentiallyStable_example428}
+  \leanok
   With $f_3(\xi) := \xi(\frac12 - \abs{\xi})$ for $\abs{\xi} < \frac12$ and
   $f_3(\xi) := 0$ otherwise, the Lur'e system $(\frac12, 1, 1, 0, f_3)$ is globally
   asymptotically stable but not globally exponentially stable. The thesis cuts $f_3$ off at
@@ -214,10 +226,14 @@
 \end{example}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
+  \uses{prop:4.2.1-certificate, ex:5.3.3-certificate}
+  \leanok
   Thesis pp.~50--51: global asymptotic stability by Proposition~\ref{prop:4.2.1}~(b), which
   needs $f_3$ continuous, and a direct argument against exponential stability. That argument
-  only uses small $\abs{x(t)}$, so the new cut-off does not affect it.
+  only uses small $\abs{x(t)}$, so the new cut-off does not affect it. Lean takes
+  $x(0) = \frac14$, so that $x(t + 1) = x(t)(1 - x(t))$ and $x(t)(4 + 2t) \ge 1$ for all $t$,
+  while exponential stability would give $x(t) \le \frac14 c a^t$ with
+  $a^t(4 + 2t) \to 0$.
 \end{proof}
 
 \begin{proposition}[p.~51]
