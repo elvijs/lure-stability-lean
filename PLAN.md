@@ -130,10 +130,11 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | done |
 | 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | done |
 | 4.5 | Lemmas 2.2.5 and 3.2.8, with the correction from Finding F14. | done |
-| 4.6 | Proposition 4.2.1 and Theorem 5.3.1 as stated in the thesis; Corollaries 4.2.2, 4.2.5, 5.3.2 and 5.3.4; Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | todo |
+| 4.6 | Proposition 4.2.1 and Theorem 5.3.1 as stated in the thesis. | done |
 | 4.7 | Lemma 4.2.4, via the maximum modulus principle. | todo |
 | 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ via Parseval; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
 | 4.9 | Controllability and observability (Definition 2.1.1); Lemma 2.2.4 as the named hypothesis `BoundedRealLemmaMinimal` over ℂ, with its real case; Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
+| 4.10 | Corollaries 4.2.2, 4.2.5, 5.3.2 and 5.3.4; Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | todo |
 
 ### Phase 5: Positive-real side
 

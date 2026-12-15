@@ -303,6 +303,8 @@
 \begin{theorem}[p.~70]
   \label{thm:5.3.1}
   \uses{def:5.2.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isISS}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$
@@ -311,11 +313,14 @@
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:3.2.8, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.8, thm:5.3.1-certificate}
+  \leanok
   Thesis pp.~70--73: take $V$ from Lemma~\ref{lem:3.2.8} and $U$ from
   Lemma~\ref{lem:2.3.1}; Lemmas~\ref{lem:5.1.8}, \ref{lem:5.1.9} and~\ref{lem:5.1.12} give
   the estimates showing that $V + \alpha_1(cU)$ is an ISS-Lyapunov function; conclude by
-  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4).
+  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4). In Lean,
+  Lemma~\ref{lem:3.2.8} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does
+  the rest.
 \end{proof}
 
 \begin{corollary}[p.~73]
