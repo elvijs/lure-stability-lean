@@ -2,6 +2,7 @@ module
 
 public import LureStability.BallCondition
 public import LureStability.BallConditionISS
+public import LureStability.BoundedReal
 public import LureStability.Certificate
 public import LureStability.CircleCriterion
 public import LureStability.Comparison
