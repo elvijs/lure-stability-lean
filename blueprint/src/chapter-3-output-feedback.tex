@@ -260,20 +260,32 @@
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.9}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.1, def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.exists_posDef_storage_of_minimal,
+    LureStability.BoundedRealLemma.certificate_of_minimal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
   $r > 0$. Then there is a positive definite $P = P^*$ satisfying the estimate of
-  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there.
+  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there. Lean states the positive definite $P$ and
+  the estimate, since $\Pi = I$ then serves. It also concludes that $(A, B, C, D)$, $K$ and $r$
+  have a certificate (Definition~\ref{def:certificate}).
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.4}
-  The thesis omits the proof (``similarly''). A route: argue as for
-  Lemma~\ref{lem:3.2.8} with Lemma~\ref{lem:2.2.4} in place of Lemma~\ref{lem:2.2.3}.
-  This needs the loop-shifted system to be controllable and observable, which
-  Lemma~\ref{lem:3.1.4}~(c) does not state; the same Hautus argument, run over all
-  $\lambda \in \C$, gives it. Observability makes $P$ positive definite, so $\Pi = I$.
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.6, lem:2.2.1, lem:controllable-preserved,
+    lem:controllable-kernel}
+  \leanok
+  The thesis omits the proof (``similarly''). Argue as for Lemma~\ref{lem:3.2.8}: $K$ is
+  admissible and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), and the loop-shifted system is
+  controllable and observable (Lemma~\ref{lem:controllable-preserved}). So
+  Lemma~\ref{lem:2.2.6} in its general form, with $\rho := r$, gives a positive semi-definite
+  $P$ with $\ker P \subseteq \ker C_K$ and the estimate for $(A_K, B_K, C_K, D_K)$, which
+  Lemma~\ref{lem:3.1.4}~(a) transfers to $(A, B, C, D)$. If $P\xi = 0$, the estimate with input
+  $0$ gives $0 \le V(A_K\xi) \le -r^2 \norm{C_K\xi}^2$, so $PA_K\xi = 0$ by
+  Lemma~\ref{lem:2.2.1}. Hence $\ker P$ is invariant under $A_K$ and lies in $\ker C_K$. So
+  $C_K A_K^k \xi = 0$ for every $k$ and every $\xi \in \ker P$, and observability gives
+  $\ker P = 0$.
 \end{proof}
 
 \begin{lemma}[p.~38]

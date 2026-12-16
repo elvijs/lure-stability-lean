@@ -381,8 +381,10 @@
 
 \begin{proposition}[p.~75]
   \label{prop:5.3.5}
-  \uses{def:5.2.2, def:3.2.1}
-  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable (Finding~F2) with
+  \uses{def:5.2.2, def:3.2.1, def:2.1.1}
+  \lean{LureStability.BoundedRealLemma.isISS_of_minimal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable (Finding~F2) with
   transfer function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $r > 0$ and
   $K \in \F^{m \times p}$. If there is $\alpha \in \Kinf$ with
   $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi$, then
@@ -390,10 +392,14 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.9, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.9, thm:5.3.1-certificate}
+  \leanok
   Thesis p.~75: the proof of Theorem~\ref{thm:5.3.1} with Lemma~\ref{lem:3.2.9} in place
-  of Lemma~\ref{lem:3.2.8}. Lemma~\ref{lem:3.2.9} needs a controllable and observable
-  system (Finding~F2).
+  of Lemma~\ref{lem:3.2.8}. The thesis assumes a stabilizable and detectable system, but
+  Lemma~\ref{lem:3.2.9} needs a controllable and observable one (Finding~F2). In Lean,
+  Lemma~\ref{lem:3.2.9} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does the
+  rest. Its detectability hypothesis follows from the ball condition, as
+  $A_K = A + (BK(I - DK)^{-1})C$ is Schur stable.
 \end{proof}
 
 \section{Positive real assumptions}
