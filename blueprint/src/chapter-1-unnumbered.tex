@@ -364,7 +364,9 @@
   \label{lem:2.2.5-general}
   \uses{def:2.1.2, def:2.2.2}
   \lean{LureStability.BoundedRealLemma.exists_storage_of_le,
-    LureStability.LinearSystem.scaleOutput, LureStability.LinearSystem.complexify_loopShift}
+    LureStability.LinearSystem.scaleOutput, LureStability.LinearSystem.complexify_loopShift,
+    LureStability.LinearSystem.hInfNorm_scaleOutput_le_one,
+    LureStability.LinearSystem.IsDissipative.of_scaleOutput}
   \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\rho > 0$ with $\Hnorm{G} \le 1/\rho$ and $\norm{G(z_0)} < 1/\rho$ for

@@ -139,7 +139,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.11 | Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | done |
 | 4.12 | Lemma 2.2.4, part 1: for σ > max(1, ρ(A)), storage functions for (A/σ, B/σ, C, D) from Lemma 2.2.5 in its general form, bounded uniformly in σ through controllability. | done |
 | 4.13 | Lemma 2.2.4, part 2: the limit as σ ↓ max(1, ρ(A)), with observability ruling out ρ(A) > 1. | done |
-| 4.14 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
+| 4.14 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | done |
 
 ### Phase 5: Positive-real side
 

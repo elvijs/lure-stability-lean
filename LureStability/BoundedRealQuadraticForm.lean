@@ -139,6 +139,53 @@ theorem complexify_loopShift (S : LinearSystem 𝕜 m n p) {K : Matrix (Fin m) (
   refine ext_of_step fun _ _ _ _ h ↦ ?_
   rwa [← hA, ← hB, ← hC, ← hD]
 
+/-- For `ρ ≥ 0`, the transfer function `ρG` of `(A, B, ρC, ρD)` has norm `ρ‖G(z)‖` at every `z`. -/
+theorem norm_transferFunction_scaleOutput (S : LinearSystem 𝕜 m n p) {ρ : ℝ} (hρ : 0 ≤ ρ)
+    (z : ℂ) : ‖(S.scaleOutput (ρ : 𝕜)).complexify.transferFunction z‖ =
+      ρ * ‖S.complexify.transferFunction z‖ := by
+  rw [S.complexify_scaleOutput, transferFunction_scaleOutput, toComplex_ofReal, norm_smul,
+    Complex.norm_real, Real.norm_of_nonneg hρ]
+
+/-- If `‖G‖_H∞ ≤ 1/ρ`, the transfer function `ρG` of `(A, B, ρC, ρD)` has `‖ρG‖_H∞ ≤ 1`. -/
+theorem hInfNorm_scaleOutput_le_one (S : LinearSystem 𝕜 m n p) {ρ : ℝ} (hρ : 0 < ρ)
+    (hG : hInfNorm S.complexify.transferFunction ≤ ENNReal.ofReal (1 / ρ)) :
+    hInfNorm (S.scaleOutput (ρ : 𝕜)).complexify.transferFunction ≤ 1 := by
+  have hle := (hInfNorm_le_ofReal_iff (one_div_pos.mpr hρ).le).mp hG
+  rw [← ENNReal.ofReal_one, hInfNorm_le_ofReal_iff zero_le_one]
+  intro z hz
+  rw [S.norm_transferFunction_scaleOutput hρ.le]
+  calc ρ * ‖S.complexify.transferFunction z‖ ≤ ρ * (1 / ρ) :=
+        mul_le_mul_of_nonneg_left (hle z hz) hρ.le
+    _ = 1 := mul_one_div_cancel hρ.ne'
+
+/-- A storage function of `(A, B, ρC, ρD)` for the supply rate `‖u‖² − ‖y‖²` is one of
+`(A, B, C, D)` for `‖u‖² − ρ²‖y‖²`. If it is positive semi-definite, its kernel lies in `ker C`:
+if `Pξ = 0`, the inequality with `u = 0` gives `0 ≤ V(Aξ) ≤ −ρ²‖Cξ‖²`. -/
+theorem IsDissipative.of_scaleOutput {S : LinearSystem 𝕜 m n p} {ρ : ℝ} (hρ : 0 < ρ)
+    {P : Matrix (Fin n) (Fin n) 𝕜} (hP : P.PosSemidef)
+    (h : (S.scaleOutput (ρ : 𝕜)).IsDissipative P) :
+    LinearMap.ker (toEuclideanLin P) ≤ LinearMap.ker (toEuclideanLin S.C) ∧
+      ∀ ξ u, re ⟪toEuclideanLin S.A ξ + toEuclideanLin S.B u,
+          toEuclideanLin P (toEuclideanLin S.A ξ + toEuclideanLin S.B u)⟫_𝕜 -
+        re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 ≤
+          ‖u‖ ^ 2 - ρ ^ 2 * ‖toEuclideanLin S.C ξ + toEuclideanLin S.D u‖ ^ 2 := by
+  have key : ∀ ξ u, re ⟪toEuclideanLin S.A ξ + toEuclideanLin S.B u,
+        toEuclideanLin P (toEuclideanLin S.A ξ + toEuclideanLin S.B u)⟫_𝕜 -
+      re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 ≤
+        ‖u‖ ^ 2 - ρ ^ 2 * ‖toEuclideanLin S.C ξ + toEuclideanLin S.D u‖ ^ 2 := by
+    intro ξ u
+    have h' := h ξ u
+    rw [scaleOutput_C, scaleOutput_D, map_smul, map_smul, LinearMap.smul_apply,
+      LinearMap.smul_apply, ← smul_add, norm_smul, mul_pow, norm_ofReal, abs_of_pos hρ] at h'
+    exact h'
+  refine ⟨fun ξ hξ ↦ ?_, key⟩
+  rw [LinearMap.mem_ker] at hξ ⊢
+  have h' := key ξ 0
+  have hV := (isPositive_toEuclideanLin_iff.mpr hP).re_inner_nonneg_right (toEuclideanLin S.A ξ)
+  rw [map_zero, add_zero, map_zero, add_zero, hξ, inner_zero_right, map_zero, norm_zero] at h'
+  have hsq : ‖toEuclideanLin S.C ξ‖ ^ 2 ≤ 0 := by nlinarith [pow_pos hρ 2]
+  exact norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp (le_antisymm hsq (sq_nonneg _)))
+
 end LinearSystem
 
 /-- Lemma 2.2.5 for any `ρ > 0` with `‖G‖_H∞ ≤ 1/ρ` and `‖G(z₀)‖ < 1/ρ` for some `|z₀| = 1`
@@ -154,42 +201,15 @@ theorem BoundedRealLemma.exists_storage_of_le (hBRL : BoundedRealLemma)
           toEuclideanLin P (toEuclideanLin S.A ξ + toEuclideanLin S.B u)⟫_𝕜 -
         re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 ≤
           ‖u‖ ^ 2 - ρ ^ 2 * ‖toEuclideanLin S.C ξ + toEuclideanLin S.D u‖ ^ 2 := by
-  have hnorm : ∀ z, ‖(S.scaleOutput (ρ : 𝕜)).complexify.transferFunction z‖ =
-      ρ * ‖S.complexify.transferFunction z‖ := fun z ↦ by
-    rw [S.complexify_scaleOutput, LinearSystem.transferFunction_scaleOutput, toComplex_ofReal,
-      norm_smul, Complex.norm_real, Real.norm_of_nonneg hρ.le]
-  have hle := (hInfNorm_le_ofReal_iff (one_div_pos.mpr hρ).le).mp hG
-  have hT1 : hInfNorm (S.scaleOutput (ρ : 𝕜)).complexify.transferFunction ≤ 1 := by
-    rw [← ENNReal.ofReal_one, hInfNorm_le_ofReal_iff zero_le_one]
-    intro z hz
-    rw [hnorm]
-    calc ρ * ‖S.complexify.transferFunction z‖ ≤ ρ * (1 / ρ) :=
-          mul_le_mul_of_nonneg_left (hle z hz) hρ.le
-      _ = 1 := mul_one_div_cancel hρ.ne'
   obtain ⟨z₀, hz₀1, hz₀G⟩ := hz₀
   have hTz₀ : ‖(S.scaleOutput (ρ : 𝕜)).complexify.transferFunction z₀‖ < 1 := by
-    rw [hnorm]
+    rw [S.norm_transferFunction_scaleOutput hρ.le]
     calc ρ * ‖S.complexify.transferFunction z₀‖ < ρ * (1 / ρ) := mul_lt_mul_of_pos_left hz₀G hρ
       _ = 1 := mul_one_div_cancel hρ.ne'
   obtain ⟨P, hP, hdiss⟩ := hBRL.exists_posSemidef_isDissipative (S.scaleOutput (ρ : 𝕜))
-    (hS.scaleOutput _) (hD.scaleOutput (RCLike.ofReal_ne_zero.mpr hρ.ne')) hT1 ⟨z₀, hz₀1, hTz₀⟩
-  have key : ∀ ξ u, re ⟪toEuclideanLin S.A ξ + toEuclideanLin S.B u,
-        toEuclideanLin P (toEuclideanLin S.A ξ + toEuclideanLin S.B u)⟫_𝕜 -
-      re ⟪ξ, toEuclideanLin P ξ⟫_𝕜 ≤
-        ‖u‖ ^ 2 - ρ ^ 2 * ‖toEuclideanLin S.C ξ + toEuclideanLin S.D u‖ ^ 2 := by
-    intro ξ u
-    have h := hdiss ξ u
-    rw [LinearSystem.scaleOutput_C, LinearSystem.scaleOutput_D, map_smul, map_smul,
-      LinearMap.smul_apply, LinearMap.smul_apply, ← smul_add, norm_smul, mul_pow, norm_ofReal,
-      abs_of_pos hρ] at h
-    exact h
-  refine ⟨P, hP, fun ξ hξ ↦ ?_, key⟩
-  rw [LinearMap.mem_ker] at hξ ⊢
-  have h := key ξ 0
-  have hV := (isPositive_toEuclideanLin_iff.mpr hP).re_inner_nonneg_right (toEuclideanLin S.A ξ)
-  rw [map_zero, add_zero, map_zero, add_zero, hξ, inner_zero_right, map_zero, norm_zero] at h
-  have hsq : ‖toEuclideanLin S.C ξ‖ ^ 2 ≤ 0 := by nlinarith [pow_pos hρ 2]
-  exact norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp (le_antisymm hsq (sq_nonneg _)))
+    (hS.scaleOutput _) (hD.scaleOutput (RCLike.ofReal_ne_zero.mpr hρ.ne'))
+    (S.hInfNorm_scaleOutput_le_one hρ hG) ⟨z₀, hz₀1, hTz₀⟩
+  exact ⟨P, hP, hdiss.of_scaleOutput hρ hP⟩
 
 /-- Lemma 2.2.5: if `‖G‖_H∞ < ∞` and `‖G(z₀)‖ < ‖G‖_H∞` for some `|z₀| = 1`, some positive
 semi-definite `P` makes `V(ξ) := ⟨Pξ, ξ⟩` satisfy
