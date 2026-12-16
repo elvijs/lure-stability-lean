@@ -21,6 +21,7 @@ public import LureStability.LeftInverse
 public import LureStability.LinearSystem
 public import LureStability.LoopShift
 public import LureStability.MainResults
+public import LureStability.MinimalSystems
 public import LureStability.Lyapunov
 public import LureStability.OmegaLimit
 public import LureStability.OutputInjection
