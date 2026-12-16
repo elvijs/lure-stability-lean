@@ -421,3 +421,58 @@
   $v \ne 0$ and $\abs{\lambda} \ge 1$, then $(\abs{\lambda}^2 - 1)V(v) \le -\rho^2\norm{Cv}^2$,
   so $Cv = 0$. Then $(A + HC)v = \lambda v$ for every $H$, against detectability.
 \end{proof}
+
+\begin{lemma}[Storage functions of the scaled system; part of Lemma~2.2.4]
+  \label{lem:scaled-storage}
+  \uses{lem:2.2.5-general, def:schur-stable}
+  \lean{LureStability.BoundedRealLemma.exists_storage_scaled,
+    LureStability.LinearSystem.scaleState, LureStability.LinearSystem.transferFunction_scaleState,
+    LureStability.schurStable_inv_smul}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \C)$ have transfer function $G$ with $\Hnorm{G} \le 1$,
+  and let $\sigma > 1$ exceed the modulus of every eigenvalue of $A$. Then there is a positive
+  semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
+  \[
+    V(A\xi + Bu) - \sigma^2 V(\xi) \le \sigma^2 \norm{u}^2 - \norm{C\xi + Du}^2
+  \]
+  for all $\xi$ and $u$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.5-general}
+  \leanok
+  The matrix $A/\sigma$ is Schur stable, so $(A/\sigma, B/\sigma, C, D)$ is stabilizable and
+  detectable. Its transfer function is $z \mapsto G(\sigma z)$, as
+  $(zI - A/\sigma)^{-1}/\sigma = (\sigma z I - A)^{-1}$. For $\abs{z} > 1$ we have
+  $\abs{\sigma z} > 1$, so its $H^\infty$ norm is at most $1 < \sigma$, and at $z_0 := 1$ its value
+  $G(\sigma)$ has norm at most $1 < \sigma$. Lemma~\ref{lem:2.2.5-general} with $\rho := 1/\sigma$
+  gives $P \ge 0$ with
+  $V((A\xi + Bu)/\sigma) - V(\xi) \le \norm{u}^2 - \sigma^{-2}\norm{C\xi + Du}^2$. Multiply by
+  $\sigma^2$.
+\end{proof}
+
+\begin{lemma}[Controllability bounds storage functions; part of Lemma~2.2.4]
+  \label{lem:storage-bound}
+  \uses{def:2.1.1}
+  \lean{LureStability.LinearSystem.Controllable.exists_norm_le,
+    LureStability.re_inner_reachable_le, LureStability.norm_le_of_re_inner_le,
+    LureStability.controllabilityMatrix_mul_conjTranspose}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \C)$ be controllable. Then there is $K \ge 0$ such that
+  every positive semi-definite $P$ with
+  $V(A\xi + Bu) \le \sigma^2 V(\xi) + \sigma^2 \norm{u}^2$ for all $\xi$ and $u$, for some
+  $\sigma \ge 1$, has $\norm{P} \le \sigma^{2n} K$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Since $\sum_{i \le t} A^iBv_i = A \sum_{i < t} A^iBv_{i+1} + Bv_0$, induction on $t$ gives
+  $V(\sum_{i < t} A^iBv_i) \le \sigma^{2t} \sum_{i < t} \norm{v_i}^2$. Let
+  $M := [B \; AB \; \cdots \; A^{n-1}B]$. Then $W := MM^* = \sum_{k < n} A^kB(A^kB)^*$ has rank
+  $n$, so it is invertible. For $\xi \in \C^n$, the inputs $v_k := (A^kB)^*W^{-1}\xi$ give
+  $\sum_{k < n} A^kBv_k = WW^{-1}\xi = \xi$ and
+  $\sum_k \norm{v_k}^2 \le K \norm{\xi}^2$ with
+  $K := \sum_k \norm{(A^kB)^*}^2 \norm{W^{-1}}^2$. Hence $V(\xi) \le \sigma^{2n} K \norm{\xi}^2$.
+  Writing $P = L^*L$, this says $\norm{L\xi}^2 \le \sigma^{2n} K \norm{\xi}^2$, so
+  $\norm{P} = \norm{L}^2 \le \sigma^{2n} K$.
+\end{proof}

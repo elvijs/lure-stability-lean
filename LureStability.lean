@@ -24,6 +24,7 @@ public import LureStability.Lyapunov
 public import LureStability.OmegaLimit
 public import LureStability.OutputInjection
 public import LureStability.QuadraticForm
+public import LureStability.ScaledStorage
 public import LureStability.SchurStability
 public import LureStability.SmallGain
 public import LureStability.Stabilizability
