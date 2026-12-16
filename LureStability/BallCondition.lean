@@ -22,10 +22,10 @@ matrices.
   `‖G^K‖_H∞ ≤ 1/r` contains it for stabilizable and detectable systems, by Lemma 3.2.2.
 
 The proof of Lemma 3.2.7 locates eigenvalues with the determinant identity of Stage 4.2 where the
-thesis argues with rational functions. It needs two analytic facts about the transfer function of
-a system with Schur stable `A`: `G(z) → D` as `|z| → ∞` (`LinearSystem.norm_D_le`), and `G` is
-continuous on `|z| ≥ 1`, so a bound on `|z| > 1` extends to `|z| = 1`
-(`LinearSystem.norm_transferFunction_le_of_one_le`).
+thesis argues with rational functions. It needs two analytic facts about the transfer function:
+`G(z) → D` as `|z| → ∞` (`LinearSystem.norm_D_le`), and a bound on `|z| > 1` extends to `|z| = 1`
+(`LinearSystem.norm_transferFunction_le_of_one_le`). The second holds because `G` is continuous
+wherever `zI − A` is invertible, and elsewhere Lean's `G(z)` is `D`.
 -/
 
 @[expose] public section
@@ -182,15 +182,20 @@ theorem norm_D_le {c : ℝ} (h : ∀ z : ℂ, 1 < ‖z‖ → ‖T.transferFunct
   filter_upwards [tendsto_norm_cobounded_atTop.eventually_gt_atTop 1] with z hz
   exact h z hz
 
-/-- For Schur stable `A`, a bound `‖G(z)‖ ≤ c` on `|z| > 1` extends to `|z| ≥ 1`. -/
-theorem norm_transferFunction_le_of_one_le (hA : SchurStable T.A) {c : ℝ}
+/-- A bound `‖G(z)‖ ≤ c` on `|z| > 1` extends to `|z| ≥ 1`. Where `zI − A` is invertible, `G` is
+continuous; where it is not, Lean's `G(z)` is `D`, and `‖D‖ ≤ c` by `norm_D_le`. -/
+theorem norm_transferFunction_le_of_one_le {c : ℝ}
     (h : ∀ z : ℂ, 1 < ‖z‖ → ‖T.transferFunction z‖ ≤ c) {z : ℂ} (hz : 1 ≤ ‖z‖) :
     ‖T.transferFunction z‖ ≤ c := by
   rcases hz.lt_or_eq with hz' | hz'
   · exact h z hz'
+  by_cases hdet : ¬IsUnit (z • 1 - T.A).det
+  · rw [transferFunction, nonsing_inv_apply_not_isUnit _ hdet, Matrix.mul_zero, Matrix.zero_mul,
+      zero_add]
+    exact T.norm_D_le h
+  rw [not_not] at hdet
   -- On `|z| = 1`, approach `z` along `(1 + 1/(k + 1))z`.
-  have hcont := (T.continuousAt_transferFunction
-    (isUnit_iff_ne_zero.mpr (schurStable_iff_det.mp hA z hz))).norm
+  have hcont := (T.continuousAt_transferFunction hdet).norm
   have hseq : Tendsto (fun k : ℕ ↦ ((1 + 1 / ((k : ℝ) + 1) : ℝ) : ℂ) * z) atTop (𝓝 z) := by
     have h1 : Tendsto (fun k : ℕ ↦ (1 + 1 / ((k : ℝ) + 1) : ℝ)) atTop (𝓝 1) := by
       simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_add (1 : ℝ)
@@ -247,7 +252,7 @@ theorem ball_zero_subset_stabilizingFeedback_iff {r : ℝ} (hr : 0 < r) :
     refine ⟨hadm, schurStable_iff_det.mpr fun z hz h0 ↦ ?_⟩
     have hz' : (z • 1 - T.A).det ≠ 0 := schurStable_iff_det.mp hA z hz
     have hGM : (1 - T.transferFunction z * M).det ≠ 0 :=
-      det_one_sub_mul_ne_zero hr (T.norm_transferFunction_le_of_one_le hA hG hz) hMr
+      det_one_sub_mul_ne_zero hr (T.norm_transferFunction_le_of_one_le hG hz) hMr
     have hid := T.det_smul_sub_loopShift_mul_det hadm (isUnit_iff_ne_zero.mpr hz')
     rw [h0, zero_mul] at hid
     exact mul_ne_zero hz' hGM hid.symm
