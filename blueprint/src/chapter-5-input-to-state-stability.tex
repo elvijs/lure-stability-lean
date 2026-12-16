@@ -502,33 +502,66 @@
 \begin{proposition}[p.~80]
   \label{prop:5.5.3}
   \uses{def:5.5.1, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isExpISS,
+    LureStability.BoundedRealLemma.isExpISS_of_loopShift, LureStability.norm_le_truncNorm,
+    LureStability.truncNorm_le_of_norm_le, LureStability.truncNorm_le_of_norm_le_pow,
+    LureStability.norm_ofReal_pow_smul}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$.
   If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$ and all $\xi$,
-  then $(A, B, C, D, f)$ is exponentially ISS.
+  then $(A, B, C, D, f)$ is exponentially ISS. Lean does not assume that $(A, B, C, D)$ is
+  stabilizable and detectable: its $\SC(G)$ asks $A_K$ to be Schur stable, which implies both.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.7, lem:3.1.4, lem:3.2.2, lem:5.5.2}
-  Thesis pp.~80--82, by exponential weighting: Lemma~\ref{lem:3.2.7} gives
-  $\Hnorm{G^K} \le 1/r$; choose $s > 1$ with $\Hnorm{G^K(\cdot/s)} < 1/(r - \delta)$; apply
-  Lemma~\ref{lem:5.5.2} to $(sA_K, sB_K, C_K, D_K)$ and Lemma~\ref{lem:3.1.4} to the
-  weighted trajectories. The thesis asserts that the weighted system is stabilizable and
-  detectable; that needs $s$ also below $1/\rho(A_K)$, which is possible because $A_K$ is
-  stable (Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}).
+  \uses{lem:3.2.7, lem:3.1.4, lem:5.5.2, lem:transfer-margin, lem:exp-weighting,
+    lem:state-bound}
+  \leanok
+  Thesis pp.~80--82, by exponential weighting. Lemma~\ref{lem:3.2.7} gives $A_K$ Schur stable
+  and $\Hnorm{G^K} \le 1/r$. Replacing $\delta$ by $\min(\delta, r/2)$, assume $\delta < r$,
+  and pick $\gamma$ with $1/r < \gamma < 1/(r - \delta)$. Lemma~\ref{lem:transfer-margin} gives
+  $\rho \in (0, 1)$ above the moduli of the eigenvalues of $A_K$ with
+  $\norm{G^K(w)} < \gamma$ for all $\abs{w} > \rho$. The thesis asserts that the weighted
+  system is stabilizable and detectable, which needs $s < 1/\rho(A_K)$; with $s := 1/\rho$, the
+  matrix $sA_K$ is Schur stable. The transfer function of $(sA_K, sB_K, C_K, D_K)$ is
+  $z \mapsto G^K(z/s)$, so its $H^\infty$ norm $g$ is at most $\gamma$, and
+  $g(r - \delta) < 1$.
+
+  Let $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded. By Lemmas~\ref{lem:3.1.4}
+  and~\ref{lem:exp-weighting}, the weighted system has the trajectory $(u_s, x_s, y_s)$ with
+  $u_s(t) := s^t(f(y(t)) - Ky(t) + d(t))$, $x_s(t) := s^t x(t)$ and $y_s(t) := s^t y(t)$. Write
+  $d_s(t) := s^t d(t)$. Lemma~\ref{lem:5.5.2} gives
+  $\norm{\pi_t y_s}_2 \le c_1\norm{x(0)} + g\norm{\pi_t u_s}_2$, and
+  $\norm{\pi_t u_s}_2 \le (r - \delta)\norm{\pi_t y_s}_2 + \norm{\pi_t d_s}_2$. Since
+  $\norm{\pi_t d_s}_2 \le s^t (s^2/(s^2 - 1))^{1/2}\norm{d}_\infty$, this bounds
+  $\norm{\pi_t y_s}_2$, and hence $\norm{u_s(j)}$ for $j \le t$, by
+  $c\norm{x(0)} + c' s^t\norm{d}_\infty$. The thesis then bounds $x_s(t)$ by the variation of
+  constants formula and H\"older's inequality. Lean applies Lemma~\ref{lem:state-bound} to the
+  Schur stable $sA_K$ instead, which bounds $\norm{x_s(t)}$ by $\norm{x(0)}$ and
+  $\max_{j \le t}\norm{u_s(j)}$. Dividing by $s^t$ gives
+  $\norm{x(t)} \le c_1'\rho^t\norm{x(0)} + c_2'\norm{d}_\infty$.
 \end{proof}
 
 \begin{corollary}[p.~82]
   \label{cor:5.5.4}
   \uses{def:5.5.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isExpISS_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. If $\Hnorm{G} \cdot \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi} < 1$, then
-  $(A, B, C, D, f)$ is exponentially ISS.
+  $(A, B, C, D, f)$ is exponentially ISS. Lean reads the hypothesis as $G \in \Hinf$ and
+  $\Hnorm{G}\gamma < 1$ for some $\gamma$ with $\norm{f(\xi)} \le \gamma\norm{\xi}$ for all
+  $\xi$.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:5.5.3, lem:3.2.7}
-  Thesis p.~82: Proposition~\ref{prop:5.5.3} with $K = 0$, using Lemma~\ref{lem:3.2.7}.
+  \uses{prop:5.5.3, lem:3.2.7, lem:schur-stable-of-brl}
+  \leanok
+  Thesis p.~82: Proposition~\ref{prop:5.5.3} with $K = 0$, using Lemma~\ref{lem:3.2.7}. Its
+  ball condition needs $A$ Schur stable, which Lemma~\ref{lem:schur-stable-of-brl} gives.
+  Lean applies the argument of Proposition~\ref{prop:5.5.3} with $K = 0$ and the sector bound
+  $a := \max(\gamma, 1/(\Hnorm{G} + 1))$, which is positive with $\Hnorm{G}\,a < 1$.
 \end{proof}
 
 \begin{corollary}[p.~82]

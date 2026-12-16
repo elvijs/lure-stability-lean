@@ -64,7 +64,7 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 |---|---|---|---|
 | `BoundedRealLemma` | Lemma 2.2.3, citing Wimmer [62, Thm 5.3] | Lemmas 2.2.4–2.2.6, 3.2.8, 3.2.9 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. A proof is a later block. |
 | `PositiveRealLemma` | Lemma 2.2.8, citing [28] | Lemmas 2.2.9 and 3.2.13, which nothing later uses | Optional. Stated over ℂ (Finding F6). |
-| `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | A proof is a later block. |
+| `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | Its direction "stabilisable, detectable and G ∈ H∞ imply σ(A) ⊆ 𝔻" follows from `BoundedRealLemma` (Stage 4.15). A proof of the rest is a later block. |
 
 Three further cited results are planned as theorems rather than hypotheses:
 
@@ -140,7 +140,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.12 | Lemma 2.2.4, part 1: for σ > max(1, ρ(A)), storage functions for (A/σ, B/σ, C, D) from Lemma 2.2.5 in its general form, bounded uniformly in σ through controllability. | done |
 | 4.13 | Lemma 2.2.4, part 2: the limit as σ ↓ max(1, ρ(A)), with observability ruling out ρ(A) > 1. | done |
 | 4.14 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | done |
-| 4.15 | Proposition 5.5.3, by exponential weighting; Corollary 5.5.4. | todo |
+| 4.15 | Proposition 5.5.3, by exponential weighting; Corollary 5.5.4. | done |
 
 ### Phase 5: Positive-real side
 
