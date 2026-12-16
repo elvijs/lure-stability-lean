@@ -457,15 +457,21 @@
 \begin{definition}[Exponential ISS; p.~79]
   \label{def:5.5.1}
   \uses{def:5.2.1}
+  \lean{LureStability.LinearSystem.IsExpISS, LureStability.truncNorm}
+  \leanok
   $(A, B, C, D, f)$ is exponentially ISS if there are $c_1, c_2 > 0$ and $a \in (0, 1)$ with
   $\norm{x(t)} \le c_1 a^t\norm{x(0)} + c_2\norm{d}_\infty$ for all $t$ and all
   $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded. The thesis also defines the
-  truncations $\pi_T$ and the space $\ell^2$ here.
+  truncations $\pi_T$ and the space $\ell^2$ here. Lean defines only the norms
+  $\norm{\pi_t u}_2 = (\sum_{j \le t} \norm{u(j)}^2)^{1/2}$ of truncations, which is all that
+  Section~5.5 uses.
 \end{definition}
 
 \begin{lemma}[p.~79]
   \label{lem:5.5.2}
-  \uses{def:2.1.2, def:2.2.2}
+  \uses{def:2.1.2, def:2.2.2, def:5.5.1}
+  \lean{LureStability.BoundedRealLemma.exists_truncNorm_le}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G \in \Hinf$. Then there is $c > 0$ with
   $\norm{\pi_t y}_2 \le c\norm{x(0)} + \Hnorm{G}\norm{\pi_t u}_2$ for all $t$ and all
@@ -473,10 +479,24 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.2.2}
+  \uses{lem:2.2.5-general}
+  \leanok
   Thesis p.~80: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and the
   $\ell^2$-induced norm of the input--output map equals $\Hnorm{G}$, citing Hinrichsen and
-  Pritchard~[25, Theorem~2.3.28]. The plan proves the inequality it needs in Stage~4.8.
+  Pritchard~[25, Theorem~2.3.28]. Lean uses neither, and derives the lemma from
+  Lemma~\ref{lem:2.2.3} instead.
+
+  For every $\gamma > \Hnorm{G}$, Lemma~\ref{lem:2.2.5-general} with $\rho := 1/\gamma$ gives
+  a positive semi-definite $P$ with
+  $V(A\xi + Bu) - V(\xi) \le \norm{u}^2 - \gamma^{-2}\norm{C\xi + Du}^2$. Its hypothesis
+  $\norm{G(z_0)} < \gamma$ holds at $z_0 = 1$, as the bound $\norm{G(z)} \le \Hnorm{G}$ on
+  $\abs{z} > 1$ extends to the unit circle. Summing the inequality along a trajectory gives
+  $\norm{\pi_t y}_2^2 \le \gamma^2(\norm{\pi_t u}_2^2 + V(x(0)))$. Now write $y = w + \tilde y$,
+  where $w(t) := CA^t x(0)$ is the output for input $0$, and $\tilde y$ is the output from the
+  initial state $0$ with input $u$. With $\gamma := \Hnorm{G} + 1$, the estimate gives
+  $\norm{\pi_t w}_2 \le c\norm{x(0)}$. The estimate also gives
+  $\norm{\pi_t \tilde y}_2 \le \gamma\norm{\pi_t u}_2$ for every $\gamma > \Hnorm{G}$, hence for
+  $\gamma = \Hnorm{G}$.
 \end{proof}
 
 \begin{proposition}[p.~80]

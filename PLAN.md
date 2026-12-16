@@ -69,7 +69,7 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 Three further cited results are planned as theorems rather than hypotheses:
 
 - Lemma 2.2.4 cites Haddad–Bernstein [22, Lemma 3.1]. Stages 4.12 and 4.13 derive it from Lemma 2.2.3 instead. For σ > max(1, ρ(A)), the system (A/σ, B/σ, C, D) is Schur stable and has transfer function G(σz), so Lemma 2.2.5 in its general form gives it a storage function. Controllability bounds these storage functions uniformly in σ. A limit as σ ↓ max(1, ρ(A)) then gives one for (A, B, C, D), because observability rules out ρ(A) > 1.
-- Lemma 5.5.2 cites Hinrichsen–Pritchard [25, Thm 2.3.28] for "ℓ² gain = ‖G‖_H∞". Only "≤" is needed. Stage 4.8 derives it from `BoundedRealLemma` with a strict margin: for every γ > ‖G‖_H∞ the lemma applies to G/γ, and summing its dissipation inequality from x(0) = 0 bounds the ℓ² gain by γ.
+- Lemma 5.5.2 cites Hinrichsen–Pritchard [25, Thm 2.3.28] for "ℓ² gain = ‖G‖_H∞", and uses σ(A) ⊆ 𝔻 from Lemma 3.2.2. Stage 4.8 derives the lemma from `BoundedRealLemma` instead and needs neither. For every γ > ‖G‖_H∞, Lemma 2.2.5 in its general form gives a storage function, and summing its dissipation inequality bounds ‖π_t y‖₂² by γ²(‖π_t u‖₂² + V(x(0))). Splitting y into the free response and the response from x(0) = 0 gives the lemma with ‖G‖_H∞ itself.
 - Proposition 3.2.15 cites [27, Prop 2.1] for the complex stability radius. Stage 5.4 proves it with the determinant identity from Stage 4.2.
 
 ## Part I stages
@@ -133,13 +133,14 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 4.5 | Lemmas 2.2.5 and 3.2.8, with the correction from Finding F14. | done |
 | 4.6 | Proposition 4.2.1 and Theorem 5.3.1 as stated in the thesis. | done |
 | 4.7 | Lemma 4.2.4, via the maximum modulus principle. | done |
-| 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ from `BoundedRealLemma` with a strict margin; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
+| 4.8 | Definition 5.5.1; Lemma 5.5.2, from `BoundedRealLemma`. | done |
 | 4.9 | Controllability and observability (Definition 2.1.1), and their invariance under loop shifting, output scaling and complexification. | done |
 | 4.10 | Corollaries 4.2.2, 4.2.5 and 5.3.2, with the corrections from Findings F16 and F17. | done |
 | 4.11 | Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | done |
 | 4.12 | Lemma 2.2.4, part 1: for σ > max(1, ρ(A)), storage functions for (A/σ, B/σ, C, D) from Lemma 2.2.5 in its general form, bounded uniformly in σ through controllability. | done |
 | 4.13 | Lemma 2.2.4, part 2: the limit as σ ↓ max(1, ρ(A)), with observability ruling out ρ(A) > 1. | done |
 | 4.14 | Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | done |
+| 4.15 | Proposition 5.5.3, by exponential weighting; Corollary 5.5.4. | todo |
 
 ### Phase 5: Positive-real side
 
@@ -147,7 +148,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 |---|---|---|
 | 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12; Corollary 5.3.4. | todo |
 | 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
-| 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3. | todo |
+| 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3; Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3. | todo |
 | 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
