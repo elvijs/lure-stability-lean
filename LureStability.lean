@@ -1,6 +1,7 @@
 module
 
 public import LureStability.Certificate
+public import LureStability.CircleCriterion
 public import LureStability.Comparison
 public import LureStability.ComparisonEstimates
 public import LureStability.Conventions

@@ -184,12 +184,19 @@
   \label{prop:4.2.1-certificate}
   \uses{def:certificate, def:4.1.2}
   \lean{LureStability.Proposition421a, LureStability.Proposition421b,
-    LureStability.Proposition421c}
+    LureStability.Proposition421c, LureStability.proposition421a}
   \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$, $K \in \F^{m \times p}$ and $r > 0$ satisfy the
   certificate. Then parts (a), (b) and (c) of Proposition~\ref{prop:4.2.1} hold, where (b)
   assumes $p \ge 1$ and (c) assumes $(A, B, C, D)$ detectable.
 \end{proposition}
+
+\begin{proof}
+  \uses{lem:2.2.1, lem:3.1.4, lem:state-bound, lem:2.4.2, lem:2.3.1}
+  Thesis pp.~43--46. Part (a) is proved: $V(x(t))$ does not increase, $\ker P \subseteq \ker C$
+  bounds $\norm{Cx(t)}$, the loop-shifted output equation with $\norm{D^K} < 1/r$ bounds
+  $\norm{y(t)}$, and the state bound for $A_K$ bounds $\norm{x(t)}$.
+\end{proof}
 
 \begin{theorem}[Theorem~5.3.1 from the certificate]
   \label{thm:5.3.1-certificate}
