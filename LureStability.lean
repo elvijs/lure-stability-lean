@@ -13,6 +13,7 @@ public import LureStability.ComparisonEstimates
 public import LureStability.Controllability
 public import LureStability.Conventions
 public import LureStability.Examples
+public import LureStability.ExponentialISS
 public import LureStability.FeedbackDeterminant
 public import LureStability.FeedthroughNorm
 public import LureStability.GrowthCondition
