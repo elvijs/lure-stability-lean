@@ -93,15 +93,32 @@
 \begin{lemma}[Bounded real lemma, minimal systems; p.~22]
   \label{lem:2.2.4}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_posSemidef_isDissipative_of_minimal,
+    LureStability.BoundedRealLemma.exists_posSemidef_isDissipative_of_minimal_complex}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$ and $\Hnorm{G} \le 1$. Then there are $L$, $W$ and a positive semi-definite
-  $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}.
+  $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}. As for Lemma~\ref{lem:2.2.3},
+  Lean states the conclusion in dissipation-inequality form.
 \end{lemma}
 
 \begin{proof}
+  \uses{lem:2.2.3, lem:scaled-storage, lem:storage-bound, lem:controllable-kernel}
+  \leanok
   Cited: Haddad and Bernstein~[22, Lemma~3.1], which is real; the thesis extends it to
-  $\F = \C$ by inspection. In Lean this is part of the named hypothesis
-  \texttt{BoundedRealLemma}.
+  $\F = \C$ by inspection. Lean derives it from Lemma~\ref{lem:2.2.3} instead, over $\C$, and
+  obtains the case $\F = \R$ through the complexified system.
+
+  Let $\sigma_0 \ge 1$ bound the moduli of the eigenvalues of $A$, with $\sigma_0 = 1$ or
+  $\sigma_0 = \abs{\mu}$ for an eigenvalue $\mu$. For $\sigma_k := \sigma_0 + 1/(k + 1)$,
+  Lemma~\ref{lem:scaled-storage} gives positive semi-definite $P_k$ with
+  $V(A\xi + Bu) - \sigma_k^2 V(\xi) \le \sigma_k^2 \norm{u}^2 - \norm{C\xi + Du}^2$, and
+  Lemma~\ref{lem:storage-bound} bounds the $P_k$ uniformly. A subsequence converges to some
+  $P \ge 0$, which satisfies the same inequality with $\sigma_0$ in place of $\sigma_k$. If
+  $\sigma_0 = \abs{\mu}$ and $Av = \mu v$ with $v \ne 0$, then $\xi := v$ and $u := 0$ give
+  $0 \le -\norm{Cv}^2$. Then $CA^kv = \mu^k Cv = 0$ for every $k$, against observability
+  (Lemma~\ref{lem:controllable-kernel}). Hence $\sigma_0 = 1$, and the inequality with
+  $\sigma_0 = 1$ is the dissipation inequality.
 \end{proof}
 
 \begin{lemma}[p.~23]
