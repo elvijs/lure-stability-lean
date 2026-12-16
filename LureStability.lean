@@ -3,6 +3,8 @@ module
 public import LureStability.Comparison
 public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
+public import LureStability.GrowthCondition
+public import LureStability.LeftInverse
 public import LureStability.LinearSystem
 public import LureStability.LoopShift
 public import LureStability.Lyapunov

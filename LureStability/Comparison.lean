@@ -19,6 +19,7 @@ Section 5.1. The classes `K`, `K∞` and (discrete-time) `KL` of comparison func
 * Lemma 5.1.4: `kInfEquiv_equivalence`.
 * Lemma 5.1.5: `kInfEquiv_add_max`.
 * Lemma 5.1.6: `IsClassKInf.exists_le_and_sub`.
+* Lemma 5.1.13: `IsClassK.comp_isClassKL`.
 -/
 
 @[expose] public section
@@ -110,6 +111,10 @@ theorem isClassKInf_two_mul : IsClassKInf fun s ↦ 2 * s :=
   ⟨⟨continuous_const.mul continuous_id, fun _ _ h ↦ mul_lt_mul_of_pos_left h two_pos,
     mul_zero 2⟩, tendsto_id.const_mul_atTop two_pos⟩
 
+theorem isClassKInf_const_mul {c : ℝ≥0} (hc : 0 < c) : IsClassKInf fun s ↦ c * s :=
+  ⟨⟨continuous_const.mul continuous_id, fun _ _ h ↦ mul_lt_mul_of_pos_left h hc,
+    mul_zero c⟩, tendsto_id.const_mul_atTop hc⟩
+
 namespace IsClassKInf
 
 /-- Lemma 5.1.2, sums. -/
@@ -192,6 +197,15 @@ theorem exists_le_and_sub (hα : IsClassKInf α) :
     exact (hβ.comp hα₁).add hα₁
 
 end IsClassKInf
+
+/-- Lemma 5.1.13: if `α ∈ K` and `β ∈ KL`, then `α ∘ β ∈ KL`. -/
+theorem IsClassK.comp_isClassKL (hα : IsClassK α) {β : ℝ≥0 → ℕ → ℝ≥0} (hβ : IsClassKL β) :
+    IsClassKL fun s t ↦ α (β s t) where
+  isClassK t := hα.comp (hβ.isClassK t)
+  antitone s := hα.strictMono.monotone.comp_antitone (hβ.antitone s)
+  tendsto_zero s := by
+    have h := (hα.continuous.tendsto 0).comp (hβ.tendsto_zero s)
+    rwa [hα.map_zero] at h
 
 /-- `K∞`-equivalence (§5.1): `U ∼ V` if `α₁(U(ξ)) ≤ V(ξ) ≤ α₂(U(ξ))` for all `ξ`, for some
 `α₁, α₂` of class `K∞`. -/

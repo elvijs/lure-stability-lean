@@ -196,15 +196,22 @@
 
 \begin{lemma}[p.~52]
   \label{lem:4.3.1}
+  \lean{LureStability.sharp, LureStability.toEuclideanLin_mul_sharp,
+    LureStability.norm_mul_sharp, LureStability.exists_norm_sq_sub_le,
+    LureStability.exists_mul_eq_one_iff_injective}
+  \leanok
   Let $L \in \F^{m \times p}$ be left-invertible and $L^\sharp := (L^*L)^{-1}L^*$. Then
   (a) $LL^\sharp$ is the orthogonal projection onto $\operatorname{im} L$;
   (b) $\norm{LL^\sharp} = 1$;
   (c) for every $\delta > 0$ there is $\delta_1 > 0$ with
   $\norm{\xi}^2 - \delta\norm{L^\sharp\xi}^2 \le (1 - \delta_1)^2\norm{\xi}^2$ for all
   $\xi \in \operatorname{im} L$.
+  In Lean, (b) assumes $p \ge 1$, since $LL^\sharp = 0$ when $p = 0$, and (c) gives
+  $\delta_1 < 1$ as well, which the proof provides; without it, $\delta_1 = 2$ would do.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~52--53: $LL^\sharp$ is the Moore--Penrose projection, and $L^\sharp$ is
   bounded below on $(\ker L^\sharp)^\perp = \operatorname{im} L$.
 \end{proof}
