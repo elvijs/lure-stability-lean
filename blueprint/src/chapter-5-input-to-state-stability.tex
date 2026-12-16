@@ -201,17 +201,22 @@
 \begin{lemma}[p.~65]
   \label{lem:5.1.13}
   \uses{def:comparison-functions}
+  \lean{LureStability.IsClassK.comp_isClassKL}
+  \leanok
   If $\alpha \in \Kc$ and $\beta \in \KL$, then $\alpha \circ \beta \in \KL$.
 \end{lemma}
 
 \begin{proof}
   \uses{lem:5.1.1}
+  \leanok
   Thesis p.~65, using Lemma~\ref{lem:5.1.1} and continuity of $\alpha$.
 \end{proof}
 
 \begin{lemma}[p.~66]
   \label{lem:5.1.14}
   \uses{def:comparison-functions}
+  \lean{LureStability.exists_norm_mul_sharp_sq_sub_le}
+  \leanok
   Let $\alpha \in \Kinf$, let $L \in \F^{m \times p}$ be left-invertible and
   $L^\sharp := (L^*L)^{-1}L^*$. Then there is $\alpha_1 \in \Kinf$ with $\alpha_1 < \id$ on
   $(0, \infty)$ and
@@ -221,6 +226,7 @@
 
 \begin{proof}
   \uses{lem:4.3.1}
+  \leanok
   Thesis pp.~66--67: split $\xi$ along $\operatorname{im} L$ and its orthogonal complement,
   using Lemma~\ref{lem:4.3.1}.
 \end{proof}
