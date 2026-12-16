@@ -9,7 +9,7 @@ public import Mathlib.Topology.Instances.Matrix
 /-!
 # Positive real transfer functions
 
-* Definition 2.2.7 (p. 24): `IsPositiveReal`, `IsStrictlyPositiveReal` and
+* Definition 2.2.7 (p. 25): `IsPositiveReal`, `IsStrictlyPositiveReal` and
   `IsStronglyPositiveReal`.
 * Lemma 2.2.10 (p. 25): `isPositiveReal_iff`, from its pointwise form
   `posSemidef_conjTranspose_add_iff_cayley`.
