@@ -146,10 +146,11 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 | Stage | Content | Status |
 |---|---|---|
-| 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12; Corollary 5.3.4. | todo |
+| 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12. | done |
 | 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
 | 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3; Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3. | todo |
 | 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
+| 5.5 | Corollary 5.3.4. | todo |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
