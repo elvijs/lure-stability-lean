@@ -408,18 +408,20 @@
 \begin{lemma}[Part of Lemma~3.2.2, from the bounded real lemma]
   \label{lem:schur-stable-of-brl}
   \uses{def:2.1.2, def:2.2.2, def:schur-stable}
-  \lean{LureStability.BoundedRealLemma.schurStable}
+  \lean{LureStability.BoundedRealLemma.schurStable_of_ne_top,
+    LureStability.BoundedRealLemma.schurStable}
   \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
-  function $G$, and let $\norm{G(z_0)} < \Hnorm{G} < \infty$ for some $\abs{z_0} = 1$. Then
-  $A$ is Schur stable.
+  function $G \in \Hinf$. Then $A$ is Schur stable.
 \end{lemma}
 
 \begin{proof}
   \uses{lem:2.2.5-general}
   \leanok
-  Lemma~\ref{lem:2.2.5-general} with $\rho := \Hnorm{G}^{-1}$, applied over $\C$, gives
-  $P \ge 0$ with $V(A\xi) - V(\xi) \le -\rho^2\norm{C\xi}^2$. If $Av = \lambda v$ with
+  Lemma~\ref{lem:2.2.5-general} with $\rho := 1/(\Hnorm{G} + 1)$ and $z_0 := 1$, applied over
+  $\C$, gives $P \ge 0$ with $V(A\xi) - V(\xi) \le -\rho^2\norm{C\xi}^2$. Its hypothesis
+  $\norm{G(1)} < 1/\rho$ holds, as the bound $\norm{G(z)} \le \Hnorm{G}$ on $\abs{z} > 1$
+  extends to the unit circle. If $Av = \lambda v$ with
   $v \ne 0$ and $\abs{\lambda} \ge 1$, then $(\abs{\lambda}^2 - 1)V(v) \le -\rho^2\norm{Cv}^2$,
   so $Cv = 0$. Then $(A + HC)v = \lambda v$ for every $H$, against detectability.
 \end{proof}
@@ -477,4 +479,40 @@
   $K := \sum_k \norm{(A^kB)^*}^2 \norm{W^{-1}}^2$. Hence $V(\xi) \le \sigma^{2n} K \norm{\xi}^2$.
   Writing $P = L^*L$, this says $\norm{L\xi}^2 \le \sigma^{2n} K \norm{\xi}^2$, so
   $\norm{P} = \norm{L}^2 \le \sigma^{2n} K$.
+\end{proof}
+
+\begin{lemma}[A margin beyond the unit circle]
+  \label{lem:transfer-margin}
+  \uses{def:2.2.2, def:schur-stable}
+  \lean{LureStability.LinearSystem.exists_norm_transferFunction_lt}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \C)$ have $A$ Schur stable and transfer function $G$ with
+  $\norm{G(z)} \le c$ for all $\abs{z} > 1$, and let $\gamma > c$. Then there is
+  $\rho \in (0, 1)$ above the modulus of every eigenvalue of $A$ with $\norm{G(w)} < \gamma$ for
+  all $\abs{w} > \rho$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Pick $\rho_1 \in (0, 1)$ above the moduli of the eigenvalues of $A$. Then $G$ is continuous on
+  $\abs{w} \ge \rho_1$, and $G(w) \to D$ as $\abs{w} \to \infty$, where $\norm{D} \le c < \gamma$.
+  So $F := \{w : \abs{w} \ge \rho_1,\ \norm{G(w)} \ge \gamma\}$ is closed and bounded, hence
+  compact. It misses $\abs{w} \ge 1$, where $\norm{G(w)} \le c$. If $F$ is empty, take
+  $\rho := \rho_1$. Otherwise $\abs{w}$ attains a maximum $\abs{w_0} < 1$ on $F$; take
+  $\rho := \max(\rho_1, \abs{w_0})$.
+\end{proof}
+
+\begin{lemma}[Exponential weighting]
+  \label{lem:exp-weighting}
+  \uses{def:2.1.2}
+  \lean{LureStability.LinearSystem.mem_behaviour_scaleState,
+    LureStability.LinearSystem.complexify_scaleState}
+  \leanok
+  If $(u, x, y) \in \Beh(A, B, C, D)$ and $c \in \F$, then
+  $(c^t u(t), c^t x(t), c^t y(t))_{t \in \N_0} \in \Beh(cA, cB, C, D)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Multiply the state equation at time $t$ by $c^{t+1}$ and the output equation by $c^t$.
 \end{proof}
