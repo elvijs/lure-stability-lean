@@ -2,6 +2,8 @@ module
 
 public import LureStability.BallCondition
 public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Matrix.Hermitian
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Tactic.TFAE
 public import Mathlib.Topology.Instances.Matrix
@@ -248,7 +250,7 @@ theorem transferFunction_of_finite (T : LinearSystem ℂ m n p)
       nhdsWithin_le_nhds ((isOpen_lt continuous_const continuous_norm).mem_nhds hz)
     have h2 : ∀ᶠ w in 𝓝[≠] z, w ∉ Z := by
       have h3 : ∀ᶠ w in 𝓝 z, w ∉ Z \ {z} :=
-        (hZ.subset Set.diff_subset).isClosed.isOpen_compl.mem_nhds fun hz' ↦
+        (hZ.subset Set.sdiff_subset).isClosed.isOpen_compl.mem_nhds fun hz' ↦
           hz'.2 (Set.mem_singleton z)
       filter_upwards [nhdsWithin_le_nhds h3, self_mem_nhdsWithin] with w hw hwz hwZ
       exact hw ⟨hwZ, hwz⟩
