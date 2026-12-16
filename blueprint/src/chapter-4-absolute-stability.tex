@@ -18,6 +18,10 @@
 \begin{definition}[Global stability; p.~43]
   \label{def:4.1.2}
   \uses{def:4.1.1}
+  \lean{LureStability.LinearSystem.IsGloballyStable,
+    LureStability.LinearSystem.IsGloballyAsymptoticallyStable,
+    LureStability.LinearSystem.IsGloballyExponentiallyStable}
+  \leanok
   The Lur'e system $(A, B, C, D, f)$ is \emph{globally stable} if there is $c > 0$ with
   $\norm{x(t)} \le c\norm{x(0)}$ and $\norm{y(t)} \le c\norm{x(0)}$ for all $t$ and all
   $(x, y) \in \Beh(A, B, C, D, f)$; \emph{globally asymptotically stable} if moreover

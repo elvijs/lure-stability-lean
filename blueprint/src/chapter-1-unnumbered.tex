@@ -165,3 +165,39 @@
   if there are $\alpha_1, \alpha_2 \in \Kinf$ with
   $\alpha_1(U(\xi)) \le V(\xi) \le \alpha_2(U(\xi))$ for all $\xi \in \F^n$.
 \end{definition}
+
+\begin{definition}[Certificate; see \texttt{PLAN.md}]
+  \label{def:certificate}
+  \uses{def:2.1.2, def:3.1.1, def:loop-shift, def:schur-stable}
+  \lean{LureStability.LinearSystem.Certificate}
+  \leanok
+  For $(A, B, C, D) \in \Sys(m, n, p; \F)$, $K \in \F^{m \times p}$ and $r > 0$, the
+  certificate holds if $K \in \AC(D)$, $A_K$ is Schur stable, and there is a positive
+  semi-definite $P = P^*$ with $\ker P \subseteq \ker C$ such that
+  $V(\xi) := \langle P\xi, \xi\rangle$ satisfies
+  $V(x(t+1)) - V(x(t)) \le \norm{u(t) - Ky(t)}^2 - r^2\norm{y(t)}^2$ for all $t$ and all
+  $(u, x, y) \in \Beh(A, B, C, D)$. This is the conclusion of Lemma~\ref{lem:3.2.8}, by
+  Lemma~\ref{lem:2.2.1}, together with what $K \in \SC(G)$ gives.
+\end{definition}
+
+\begin{proposition}[Proposition~4.2.1 from the certificate]
+  \label{prop:4.2.1-certificate}
+  \uses{def:certificate, def:4.1.2}
+  \lean{LureStability.Proposition421a, LureStability.Proposition421b,
+    LureStability.Proposition421c}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$, $K \in \F^{m \times p}$ and $r > 0$ satisfy the
+  certificate. Then parts (a), (b) and (c) of Proposition~\ref{prop:4.2.1} hold, where (b)
+  assumes $p \ge 1$ and (c) assumes $(A, B, C, D)$ detectable.
+\end{proposition}
+
+\begin{theorem}[Theorem~5.3.1 from the certificate]
+  \label{thm:5.3.1-certificate}
+  \uses{def:certificate, def:5.2.2}
+  \lean{LureStability.Theorem531}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be detectable, and let $K \in \F^{m \times p}$ and
+  $r > 0$ satisfy the certificate. If there is $\alpha \in \Kinf$ with
+  $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi \in \F^p$, then
+  $(A, B, C, D, f)$ is ISS.
+\end{theorem}
