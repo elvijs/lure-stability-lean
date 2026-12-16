@@ -106,7 +106,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 2.3 | Lemmas 5.1.7–5.1.9. | done |
 | 2.4 | Definition 5.1.10; Lemmas 5.1.11–5.1.12. | done |
 | 2.5 | Lemma 4.3.1; Lemmas 5.1.13–5.1.14. | done |
-| 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | todo |
+| 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | done |
 
 ### Phase 3: Main results from the certificate
 
