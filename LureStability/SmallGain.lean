@@ -14,9 +14,9 @@ Three points need more than the thesis's one-line derivations.
 
 * For `K = 0` the certificate needs `A` to be Schur stable. The thesis gets this from
   `G ∈ H∞` through Lemma 3.2.2, a cited result. Here it comes from the bounded real lemma
-  (`BoundedRealLemma.schurStable`). An eigenvector `v` of `A` for an eigenvalue `|λ| ≥ 1` gives
-  `(|λ|² − 1) V(v) ≤ −ρ²‖Cv‖²`, so `Cv = 0`. Then `v` is an eigenvector of `A + HC` for every
-  `H`, which contradicts detectability.
+  (`BoundedRealLemma.schurStable_of_ne_top`). An eigenvector `v` of `A` for an eigenvalue
+  `|λ| ≥ 1` gives `(|λ|² − 1) V(v) ≤ −ρ²‖Cv‖²`, so `Cv = 0`. Then `v` is an eigenvector of
+  `A + HC` for every `H`, which contradicts detectability.
 * Finding F16: parts (a) and (b) of Corollary 4.2.2 assume `‖D‖ sup ‖f(ξ)‖/‖ξ‖ < 1`, where
   Proposition 4.2.1 needs `‖D‖ < ‖G‖_H∞`. When `‖D‖ = ‖G‖_H∞`, the assumption forces
   `sup ‖f(ξ)‖/‖ξ‖ < ‖G‖_H∞⁻¹`, and part (c) gives global exponential stability.
@@ -86,19 +86,25 @@ theorem norm_transferFunction_eq_of_norm_eq_one (hA : SchurStable T.A) {c : ℝ}
 end LinearSystem
 
 /-- Part of Lemma 3.2.2, from the bounded real lemma: a stabilizable and detectable system with
-`‖G(z₀)‖ < ‖G‖_H∞ < ∞` for some `|z₀| = 1` has `A` Schur stable. -/
-theorem BoundedRealLemma.schurStable (hBRL : BoundedRealLemma) (S : LinearSystem 𝕜 m n p)
-    (hS : S.Stabilizable) (hD : S.Detectable)
-    (hz₀ : ∃ z₀ : ℂ, ‖z₀‖ = 1 ∧
-      ‖S.complexify.transferFunction z₀‖ < (hInfNorm S.complexify.transferFunction).toReal) :
-    SchurStable S.A := by
-  obtain ⟨z₀, hz₀1, hz₀G⟩ := hz₀
-  have hg : 0 < (hInfNorm S.complexify.transferFunction).toReal := (norm_nonneg _).trans_lt hz₀G
-  have hG : hInfNorm S.complexify.transferFunction ≠ ⊤ := (ENNReal.toReal_pos_iff.mp hg).2.ne
+`‖G‖_H∞ < ∞` has `A` Schur stable. -/
+theorem BoundedRealLemma.schurStable_of_ne_top (hBRL : BoundedRealLemma)
+    (S : LinearSystem 𝕜 m n p) (hS : S.Stabilizable) (hD : S.Detectable)
+    (hG : hInfNorm S.complexify.transferFunction ≠ ⊤) : SchurStable S.A := by
+  have hg0 : 0 ≤ (hInfNorm S.complexify.transferFunction).toReal := ENNReal.toReal_nonneg
+  have hg : 0 < (hInfNorm S.complexify.transferFunction).toReal + 1 := by linarith
+  have hle := (hInfNorm_le_ofReal_iff hg0).mp (ENNReal.ofReal_toReal hG).ge
   have hTT := S.complexify.complexify_complex
+  -- Lemma 2.2.5 in its general form, with `ρ := 1/(‖G‖_H∞ + 1)` and `z₀ := 1`.
   obtain ⟨P, hP, -, hdiss⟩ := hBRL.exists_storage_of_le S.complexify hS.complexify hD.complexify
-    (one_div_pos.mpr hg) (by rw [hTT, one_div_one_div, ENNReal.ofReal_toReal hG])
-    ⟨z₀, hz₀1, by rwa [hTT, one_div_one_div]⟩
+    (one_div_pos.mpr hg)
+    (by
+      rw [hTT, one_div_one_div]
+      exact (ENNReal.ofReal_toReal hG).symm.le.trans
+        (ENNReal.ofReal_le_ofReal (le_add_of_nonneg_right zero_le_one)))
+    ⟨1, norm_one, by
+      rw [hTT, one_div_one_div]
+      exact (S.complexify.norm_transferFunction_le_of_one_le hle norm_one.ge).trans_lt
+        (lt_add_one _)⟩
   refine schurStable_map_toComplex.mp ?_
   change SchurStable S.complexify.A
   refine schurStable_iff_det.mpr fun z hz hdet ↦ ?_
@@ -127,6 +133,17 @@ theorem BoundedRealLemma.schurStable (hBRL : BoundedRealLemma) (S : LinearSystem
   refine schurStable_iff_det.mp hH z hz (exists_mulVec_eq_zero_iff.mp ⟨v, hv0, ?_⟩)
   rw [sub_mulVec, add_mulVec, smul_mulVec, one_mulVec, ← mulVec_mulVec, hCv, mulVec_zero,
     add_zero, ← hv, sub_self]
+
+/-- Part of Lemma 3.2.2, from the bounded real lemma: a stabilizable and detectable system with
+`‖G(z₀)‖ < ‖G‖_H∞ < ∞` for some `|z₀| = 1` has `A` Schur stable. -/
+theorem BoundedRealLemma.schurStable (hBRL : BoundedRealLemma) (S : LinearSystem 𝕜 m n p)
+    (hS : S.Stabilizable) (hD : S.Detectable)
+    (hz₀ : ∃ z₀ : ℂ, ‖z₀‖ = 1 ∧
+      ‖S.complexify.transferFunction z₀‖ < (hInfNorm S.complexify.transferFunction).toReal) :
+    SchurStable S.A := by
+  obtain ⟨z₀, -, hz₀G⟩ := hz₀
+  exact hBRL.schurStable_of_ne_top S hS hD
+    (ENNReal.toReal_pos_iff.mp ((norm_nonneg _).trans_lt hz₀G)).2.ne
 
 /-- The certificate for `K = 0` and `r := ‖G‖_H∞⁻¹`, under the hypotheses of Corollary 4.2.2. -/
 theorem BoundedRealLemma.certificate_zero (hBRL : BoundedRealLemma) (S : LinearSystem 𝕜 m n p)
