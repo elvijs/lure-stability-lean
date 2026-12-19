@@ -606,6 +606,8 @@
 \begin{corollary}[p.~82]
   \label{cor:5.5.5}
   \uses{def:5.5.1, def:2.2.7, def:3.1.1}
+  \lean{LureStability.BoundedRealLemma.isExpISS_of_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
   $(I - K_2G)(I - K_1G)^{-1}$ positive real. If
@@ -614,9 +616,18 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:4.3.1, prop:5.5.3}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:4.3.1, prop:5.5.3, lem:3.2.2, lem:3.2.7,
+    lem:circle-system, lem:circle-transfer-iss, lem:circle-exp-iss}
+  \leanok
   The thesis omits the proof as similar to that of Proposition~\ref{prop:5.4.1}, and shows
-  the key estimate (5.5.6) as in Lemma~\ref{lem:5.1.14}. A route: the transformation of
-  Proposition~\ref{prop:5.4.1}, with Proposition~\ref{prop:5.5.3} in place of
-  Proposition~\ref{prop:5.3.5}.
+  the key estimate (5.5.6) as in Lemma~\ref{lem:5.1.14}. In Lean the proof is the
+  transformation of Proposition~\ref{prop:5.4.1}, with Proposition~\ref{prop:5.5.3} in place of
+  Proposition~\ref{prop:5.3.5}. The ball condition $\BC(-LL^\sharp, 1) \subseteq \SC(T)$ is that
+  of Lemma~\ref{lem:circle-system}, whose proof needs controllability and observability only to
+  make $A_K$ Schur stable. Here $(A_K, B_K, LC_K, LD_K)$ is stabilizable and detectable
+  (Lemmas~\ref{lem:3.1.4} and~\ref{lem:circle-exp-iss}), so Lemma~\ref{lem:3.2.2} does that.
+  The estimate (5.5.6) follows from Lemma~\ref{lem:4.3.1}~(c) at
+  $LL^\sharp\xi \in \operatorname{im} L$, as $\norm{LL^\sharp\xi} \le \norm{\xi}$. The thesis
+  states (5.5.6) for $\delta \ge 0$, but it needs $\delta > 0$ (Finding~F21), which the
+  corollary assumes.
 \end{proof}

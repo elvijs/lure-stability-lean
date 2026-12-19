@@ -597,6 +597,8 @@
   \label{lem:circle-system}
   \uses{def:2.1.1, def:2.2.7, def:3.1.1, def:3.2.1, def:loop-shift}
   \lean{LureStability.BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal,
+    LureStability.LinearSystem.hInfNorm_mapOutput_loopShift_le_one_of_isPositiveReal,
+    LureStability.LinearSystem.ball_subset_stabilizingFeedback_mapOutput,
     LureStability.LinearSystem.loopShift_mapOutput_neg_mul_sharp,
     LureStability.LinearSystem.neg_mul_sharp_mem_admissibleFeedback,
     LureStability.LinearSystem.isPositiveReal_mul_loopShift_of_isPositiveReal,
@@ -631,6 +633,8 @@
   $LG^K = N(I + N)^{-1}$, and Lemma~\ref{lem:2.2.10} for $I + 2N$ gives
   $\norm{N(I + N)^{-1}} \le 1$, so $\Hnorm{LG^K} \le 1$. Then $A_K$ is Schur stable by
   Lemma~\ref{lem:schur-stable-of-minimal}, and Lemma~\ref{lem:3.2.7} gives the ball condition.
+  Only this use of Lemma~\ref{lem:schur-stable-of-minimal} needs controllability and
+  observability, so the rest also holds for stabilizable and detectable systems.
 \end{proof}
 
 \begin{lemma}[The change of variables in the proof of Proposition~4.3.2]
@@ -678,4 +682,26 @@
   As for Lemma~\ref{lem:circle-transfer}, with input $f(y) + d$: by Lemma~\ref{lem:3.1.4},
   $(f(y) - K_1y + d, x, y)$ is a trajectory of $(A_{K_1}, B_{K_1}, C_{K_1}, D_{K_1})$, and
   $g(Ly) = f(y) - K_1y$. The two systems have the same states and disturbances.
+\end{proof}
+
+\begin{lemma}[The system in the proof of Corollary~5.5.5]
+  \label{lem:circle-exp-iss}
+  \uses{def:2.1.1, def:5.5.1, lem:circle-transfer-iss}
+  \lean{LureStability.LinearSystem.Stabilizable.mapOutput,
+    LureStability.LinearSystem.Detectable.mapOutput,
+    LureStability.LinearSystem.isExpISS_of_mapOutput}
+  \leanok
+  If $(A, B, C, D)$ is stabilizable, then so is $(A, B, XC, Y + XD)$ for all $X$ and $Y$. If
+  $(A, B, C, D)$ is detectable and $X$ is injective, then $(A, B, XC, Y + XD)$ is detectable.
+  In the setting of Lemma~\ref{lem:circle-transfer-iss}, if
+  $(A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1}, g)$ is exponentially ISS, then so is
+  $(A, B, C, D, f)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:circle-transfer-iss}
+  \leanok
+  Stabilizability involves only $A$ and $B$. If $A + HC$ is Schur stable, then so is
+  $A + (HX^\sharp)(XC) = A + HC$. The two Lur'e systems have the same states and disturbances,
+  by Lemma~\ref{lem:circle-transfer-iss}.
 \end{proof}
