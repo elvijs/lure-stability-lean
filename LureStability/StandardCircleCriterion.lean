@@ -3,9 +3,16 @@ module
 public import LureStability.LeftInverse
 public import LureStability.MinimalSystems
 public import LureStability.PositiveReal
+public import Mathlib.Tactic.Module
 
 /-!
-# The "standard" circle criterion: the system of its proof
+# Proposition 4.3.2: the "standard" circle criterion
+
+* Proposition 4.3.2 (p. 52): `BoundedRealLemma.isGloballyStable_of_isPositiveReal`,
+  `BoundedRealLemma.isGloballyAsymptoticallyStable_of_isPositiveReal` and
+  `BoundedRealLemma.isGloballyExponentiallyStable_of_isPositiveReal`.
+
+## The system of its proof
 
 The proof of Proposition 4.3.2 (p. 52) writes `K₁ = K + L` and `K₂ = K − L`, with
 `K := ½(K₁ + K₂)` and `L := ½(K₁ − K₂)`, and `L` injective. It applies Proposition 4.2.9 to the
@@ -35,6 +42,30 @@ feedback `−LL♯` and radius `1`. This file proves what that application needs
   Lemma 3.2.7 then gives the ball condition.
 
 `LinearSystem.mapOutput` builds `(A, B, XC, Y + XD)`.
+
+## The proposition
+
+A trajectory `(x, y)` of `(A, B, C, D, f)` gives the trajectory `(x, Ly)` of `(T, g)`, with
+`g(η) := f(L♯η) − K₁L♯η` (`LinearSystem.mem_lureBehaviour_mapOutput`), and `y = L♯(Ly)`. So each
+kind of stability of `(T, g)` gives the same kind for `(A, B, C, D, f)`
+(`LinearSystem.isGloballyStable_of_mapOutput` and its two companions). For `ζ := L♯η`,
+`g(η) + LL♯η = f(ζ) − Kζ`, and (4.3.4) reads
+`‖f(ζ) − Kζ‖² = Re⟨f(ζ) − K₁ζ, f(ζ) − K₂ζ⟩ + ‖Lζ‖²` (`norm_sq_sub_add_eq`). With `‖LL♯‖ ≤ 1` and
+Lemma 4.3.1 (c), each sector condition on `f` gives the matching hypothesis of Proposition 4.2.9
+for `g`, with feedback `−LL♯` and radius `1`.
+
+Deviations from the thesis's statement:
+
+* (b) assumes `f` continuous (Finding F7) and `p ≥ 1`, as Proposition 4.2.1 (b) does.
+  Continuity also gives `f(0) = 0`, which the proof uses when `L♯η = 0`.
+* (b) and (c) do not assume `ker(K₁ − K₂) = {0}`; as the thesis notes, their sector conditions
+  imply it.
+* (c) does not assume `‖LD^K‖ < 1`, which Proposition 4.2.9 (c) does not need.
+* The thesis's `⟨f(ξ) − K₁ξ, f(ξ) − K₂ξ⟩` is Lean's `⟪f ξ − K₂ξ, f ξ − K₁ξ⟫`, by the convention
+  for inner products.
+* Positive realness of `(I − K₂G)(I − K₁G)⁻¹` is read pointwise, with Lean's values at finitely
+  many points: `0` where `I − K₁G(z)` is singular, and the limit at infinity at the eigenvalues
+  of `A`. As for Corollary 5.3.4, this asks for no more than Definition 2.2.7 does.
 -/
 
 @[expose] public section
@@ -370,5 +401,299 @@ theorem BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal
       exact hG'
   refine ⟨hK, (hC.loopShift hK₁).mapOutput L 0, (hO.loopShift hK₁).mapOutput hL 0, hball, ?_⟩
   rw [hid, LinearSystem.mapOutput_D, zero_add]
+
+
+/-! ### Proposition 4.3.2 -/
+
+/-- `re ⟪u + v, u − v⟫ = ‖u‖² − ‖v‖²`. -/
+theorem re_inner_add_sub_eq_norm_sq_sub {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace 𝕜 E] (u v : E) : re ⟪u + v, u - v⟫_𝕜 = ‖u‖ ^ 2 - ‖v‖ ^ 2 := by
+  rw [inner_add_left, inner_sub_right, inner_sub_right, map_add, map_sub, map_sub,
+    inner_self_eq_norm_sq, inner_self_eq_norm_sq, inner_re_symm (𝕜 := 𝕜) v u]
+  ring
+
+/-- (4.3.4), with `w := f(ζ)`: for `K₁ − K₂ = 2L`,
+`‖w − K₁ζ + Lζ‖² = Re⟨w − K₁ζ, w − K₂ζ⟩ + ‖Lζ‖²`. Here `w − K₁ζ + Lζ = w − Kζ` with
+`K := K₁ − L`. -/
+theorem norm_sq_sub_add_eq {K₁ K₂ L : Matrix (Fin m) (Fin p) 𝕜} (hKL : K₁ - K₂ = (2 : 𝕜) • L)
+    (w : EuclideanSpace 𝕜 (Fin m)) (ζ : EuclideanSpace 𝕜 (Fin p)) :
+    ‖w - toEuclideanLin K₁ ζ + toEuclideanLin L ζ‖ ^ 2 =
+      re ⟪w - toEuclideanLin K₂ ζ, w - toEuclideanLin K₁ ζ⟫_𝕜 + ‖toEuclideanLin L ζ‖ ^ 2 := by
+  have hK₂ : K₂ = K₁ - (2 : 𝕜) • L := by rw [← hKL, sub_sub_cancel]
+  have key := re_inner_add_sub_eq_norm_sq_sub (𝕜 := 𝕜)
+    (w - toEuclideanLin K₁ ζ + toEuclideanLin L ζ) (toEuclideanLin L ζ)
+  have h1 : w - toEuclideanLin K₁ ζ + toEuclideanLin L ζ + toEuclideanLin L ζ =
+      w - toEuclideanLin K₂ ζ := by
+    rw [hK₂, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, two_smul]
+    abel
+  rw [add_sub_cancel_right, h1] at key
+  rw [key]
+  ring
+
+/-- For `K₁ − K₂ = 2L` and `Lξ = 0`, `K₂ξ = K₁ξ`. -/
+theorem apply_eq_apply_of_sub_eq_two_smul {K₁ K₂ L : Matrix (Fin m) (Fin p) 𝕜}
+    (hKL : K₁ - K₂ = (2 : 𝕜) • L) {ξ : EuclideanSpace 𝕜 (Fin p)} (hξ : toEuclideanLin L ξ = 0) :
+    toEuclideanLin K₂ ξ = toEuclideanLin K₁ ξ := by
+  have hK₂ : K₂ = K₁ - (2 : 𝕜) • L := by rw [← hKL, sub_sub_cancel]
+  rw [hK₂, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, hξ, smul_zero, sub_zero]
+
+/-- `K₁ − K₂ = 2L` for `L := ½(K₁ − K₂)`. -/
+theorem sub_eq_two_smul_half (K₁ K₂ : Matrix (Fin m) (Fin p) 𝕜) :
+    K₁ - K₂ = (2 : 𝕜) • ((1 / 2 : 𝕜) • (K₁ - K₂)) := by
+  rw [smul_smul, show (2 : 𝕜) * (1 / 2) = 1 by norm_num, one_smul]
+
+/-- `K₁ − L = K` for `L := ½(K₁ − K₂)` and `K := ½(K₁ + K₂)`. -/
+theorem sub_half_smul_sub (K₁ K₂ : Matrix (Fin m) (Fin p) 𝕜) :
+    K₁ - (1 / 2 : 𝕜) • (K₁ - K₂) = (1 / 2 : 𝕜) • (K₁ + K₂) := by
+  module
+
+/-- `g(η) + LL♯η = w − K₁ζ + Lζ` for `ζ := L♯η`, where `g(η) = w − K₁ζ`. -/
+theorem sub_neg_mul_sharp_apply (K₁ L : Matrix (Fin m) (Fin p) 𝕜)
+    (w η : EuclideanSpace 𝕜 (Fin m)) :
+    w - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) - toEuclideanLin (-(L * sharp L)) η =
+      w - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) +
+        toEuclideanLin L (toEuclideanLin (sharp L) η) := by
+  rw [map_neg, LinearMap.neg_apply, sub_neg_eq_add, toLpLin_mul_same, LinearMap.comp_apply]
+
+/-- `‖LL♯η‖ ≤ ‖η‖`, by Lemma 4.3.1 (b). -/
+theorem norm_apply_sharp_apply_le {L : Matrix (Fin m) (Fin p) 𝕜}
+    (hL : Function.Injective (toEuclideanLin L)) (η : EuclideanSpace 𝕜 (Fin m)) :
+    ‖toEuclideanLin L (toEuclideanLin (sharp L) η)‖ ≤ ‖η‖ := by
+  rw [← LinearMap.comp_apply, ← toLpLin_mul_same]
+  exact (norm_toEuclideanLin_apply_le _ η).trans
+    (mul_le_of_le_one_left (norm_nonneg η) (norm_mul_sharp_le hL))
+
+namespace LinearSystem
+
+/-- The change of variables in the proof of Proposition 4.3.2: a trajectory `(x, y)` of
+`(A, B, C, D, f)` gives the trajectory `(x, Ly)` of `(A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}, g)` with
+`g(η) := f(L♯η) − K₁L♯η`, because `g(Ly) = f(y) − K₁y` and Lemma 3.1.4 applies. -/
+theorem mem_lureBehaviour_mapOutput (S : LinearSystem 𝕜 m n p) {K₁ L : Matrix (Fin m) (Fin p) 𝕜}
+    (hK₁ : K₁ ∈ admissibleFeedback S.D) (hL : Function.Injective (toEuclideanLin L))
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    {x : ℕ → EuclideanSpace 𝕜 (Fin n)} {y : ℕ → EuclideanSpace 𝕜 (Fin p)}
+    (h : (x, y) ∈ S.lureBehaviour f) :
+    (x, fun t ↦ toEuclideanLin L (y t)) ∈ ((S.loopShift K₁).mapOutput L 0).lureBehaviour
+      fun η ↦ f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) := by
+  have h0 : (f ∘ y, x, y) ∈ S.behaviour := h
+  have h1 := (S.mem_behaviour_loopShift_iff hK₁ (f ∘ y) x y).mp h0
+  rw [mem_behaviour] at h1
+  rw [mem_lureBehaviour]
+  intro t
+  obtain ⟨hx, hy⟩ := h1 t
+  simp only [Function.comp_apply] at hx hy
+  simp only [toEuclideanLin_sharp_apply hL, mapOutput_A, mapOutput_B, mapOutput_C, mapOutput_D,
+    zero_add, toLpLin_mul_same, LinearMap.comp_apply]
+  refine ⟨hx, ?_⟩
+  rw [← map_add, ← hy]
+
+/-- In the proof of Proposition 4.3.2, global stability of
+`(A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}, g)` gives that of `(A, B, C, D, f)`: a trajectory `(x, y)`
+gives `(x, Ly)`, and `‖y‖ = ‖L♯Ly‖ ≤ ‖L♯‖‖Ly‖`. -/
+theorem isGloballyStable_of_mapOutput (S : LinearSystem 𝕜 m n p)
+    {K₁ L : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hL : Function.Injective (toEuclideanLin L))
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (h : ((S.loopShift K₁).mapOutput L 0).IsGloballyStable fun η ↦
+      f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η)) :
+    S.IsGloballyStable f := by
+  obtain ⟨c, hc, h⟩ := h
+  refine ⟨c * (1 + ‖sharp L‖), mul_pos hc (by positivity), fun x y hxy t ↦ ?_⟩
+  obtain ⟨hx, hy⟩ := h x _ (S.mem_lureBehaviour_mapOutput hK₁ hL hxy) t
+  have hy' : ‖toEuclideanLin L (y t)‖ ≤ c * ‖x 0‖ := hy
+  have hn := norm_nonneg (sharp L)
+  have hz : 0 ≤ c * ‖x 0‖ := mul_nonneg hc.le (norm_nonneg _)
+  refine ⟨by nlinarith [mul_nonneg hn hz], ?_⟩
+  calc ‖y t‖ = ‖toEuclideanLin (sharp L) (toEuclideanLin L (y t))‖ := by
+        rw [toEuclideanLin_sharp_apply hL]
+    _ ≤ ‖sharp L‖ * ‖toEuclideanLin L (y t)‖ := norm_toEuclideanLin_apply_le _ _
+    _ ≤ ‖sharp L‖ * (c * ‖x 0‖) := mul_le_mul_of_nonneg_left hy' hn
+    _ ≤ c * (1 + ‖sharp L‖) * ‖x 0‖ := by nlinarith [mul_nonneg hn hz]
+
+/-- In the proof of Proposition 4.3.2, global asymptotic stability of
+`(A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}, g)` gives that of `(A, B, C, D, f)`: `Ly → 0` gives
+`y = L♯Ly → 0`. -/
+theorem isGloballyAsymptoticallyStable_of_mapOutput (S : LinearSystem 𝕜 m n p)
+    {K₁ L : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hL : Function.Injective (toEuclideanLin L))
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (h : ((S.loopShift K₁).mapOutput L 0).IsGloballyAsymptoticallyStable fun η ↦
+      f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η)) :
+    S.IsGloballyAsymptoticallyStable f := by
+  refine ⟨S.isGloballyStable_of_mapOutput hK₁ hL h.1, fun x y hxy ↦ ?_⟩
+  obtain ⟨hx, hy⟩ := h.2 x _ (S.mem_lureBehaviour_mapOutput hK₁ hL hxy)
+  refine ⟨hx, ?_⟩
+  have hcont : Continuous (toEuclideanLin (sharp L)) :=
+    LinearMap.continuous_of_finiteDimensional _
+  have h0 := (hcont.tendsto 0).comp hy
+  rw [map_zero] at h0
+  convert h0 using 1
+  funext t
+  exact (toEuclideanLin_sharp_apply hL (y t)).symm
+
+/-- In the proof of Proposition 4.3.2, global exponential stability of
+`(A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}, g)` gives that of `(A, B, C, D, f)`, as for global stability. -/
+theorem isGloballyExponentiallyStable_of_mapOutput (S : LinearSystem 𝕜 m n p)
+    {K₁ L : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hL : Function.Injective (toEuclideanLin L))
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (h : ((S.loopShift K₁).mapOutput L 0).IsGloballyExponentiallyStable fun η ↦
+      f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η)) :
+    S.IsGloballyExponentiallyStable f := by
+  obtain ⟨hgs, c, hc, a, ha, h⟩ := h
+  refine ⟨S.isGloballyStable_of_mapOutput hK₁ hL hgs, c * (1 + ‖sharp L‖),
+    mul_pos hc (by positivity), a, ha, fun x y hxy t ↦ ?_⟩
+  obtain ⟨hx, hy⟩ := h x _ (S.mem_lureBehaviour_mapOutput hK₁ hL hxy) t
+  have hy' : ‖toEuclideanLin L (y t)‖ ≤ c * a ^ t * ‖x 0‖ := hy
+  have hn := norm_nonneg (sharp L)
+  have hz : 0 ≤ c * a ^ t * ‖x 0‖ :=
+    mul_nonneg (mul_nonneg hc.le (pow_nonneg ha.1.le t)) (norm_nonneg _)
+  refine ⟨by nlinarith [mul_nonneg hn hz], ?_⟩
+  calc ‖y t‖ = ‖toEuclideanLin (sharp L) (toEuclideanLin L (y t))‖ := by
+        rw [toEuclideanLin_sharp_apply hL]
+    _ ≤ ‖sharp L‖ * ‖toEuclideanLin L (y t)‖ := norm_toEuclideanLin_apply_le _ _
+    _ ≤ ‖sharp L‖ * (c * a ^ t * ‖x 0‖) := mul_le_mul_of_nonneg_left hy' hn
+    _ ≤ c * (1 + ‖sharp L‖) * a ^ t * ‖x 0‖ := by nlinarith [mul_nonneg hn hz]
+
+end LinearSystem
+
+/-- Proposition 4.3.2 (a), the "standard" circle criterion: let `(A, B, C, D)` be controllable and
+observable, `K₁ ∈ A_C(D)`, `(I − K₂G)(I − K₁G)⁻¹` positive real and `‖LD^K‖ < 1`, where
+`K := ½(K₁ + K₂)` and `L := ½(K₁ − K₂)`. If `ker(K₁ − K₂) = {0}` and
+`Re⟨f(ξ) − K₁ξ, f(ξ) − K₂ξ⟩ ≤ 0` for all `ξ`, then `(A, B, C, D, f)` is globally stable. -/
+theorem BoundedRealLemma.isGloballyStable_of_isPositiveReal (hBRL : BoundedRealLemma)
+    {S : LinearSystem 𝕜 m n p} (hC : S.Controllable) (hO : S.Observable)
+    {K₁ K₂ : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hPR : IsPositiveReal fun z ↦ (1 - K₂.map (toComplex 𝕜) * S.complexify.transferFunction z) *
+      (1 - K₁.map (toComplex 𝕜) * S.complexify.transferFunction z)⁻¹)
+    (hLD : ‖((1 / 2 : 𝕜) • (K₁ - K₂)) * (S.loopShift ((1 / 2 : 𝕜) • (K₁ + K₂))).D‖ < 1)
+    (hker : Function.Injective (toEuclideanLin (K₁ - K₂)))
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (hf : ∀ ξ, re ⟪f ξ - toEuclideanLin K₂ ξ, f ξ - toEuclideanLin K₁ ξ⟫_𝕜 ≤ 0) :
+    S.IsGloballyStable f := by
+  obtain ⟨L, hLdef⟩ : ∃ L, L = (1 / 2 : 𝕜) • (K₁ - K₂) := ⟨_, rfl⟩
+  have hKL : K₁ - K₂ = (2 : 𝕜) • L := by rw [hLdef]; exact sub_eq_two_smul_half K₁ K₂
+  have hKeq : K₁ - L = (1 / 2 : 𝕜) • (K₁ + K₂) := by rw [hLdef]; exact sub_half_smul_sub K₁ K₂
+  rw [← hLdef] at hLD
+  have hL : Function.Injective (toEuclideanLin L) := by
+    intro a b hab
+    rw [hLdef, map_smul, LinearMap.smul_apply, LinearMap.smul_apply] at hab
+    exact hker ((smul_right_inj (by norm_num : (1 / 2 : 𝕜) ≠ 0)).mp hab)
+  obtain ⟨-, hTC, hTO, hball, hTD⟩ :=
+    hBRL.ball_subset_stabilizingFeedback_of_isPositiveReal hC hO hKL hL hK₁ hPR
+  refine S.isGloballyStable_of_mapOutput hK₁ hL
+    (hBRL.isGloballyStable_of_minimal hTC hTO one_pos hball ?_ fun η ↦ ?_)
+  · rwa [hTD, hKeq, div_one]
+  -- `‖g(η) + LL♯η‖² = Re⟨f(ζ) − K₁ζ, f(ζ) − K₂ζ⟩ + ‖LL♯η‖² ≤ ‖η‖²`.
+  change ‖f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) -
+    toEuclideanLin (-(L * sharp L)) η‖ ≤ 1 * ‖η‖
+  rw [sub_neg_mul_sharp_apply, one_mul, ← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _),
+    norm_sq_sub_add_eq hKL]
+  nlinarith [hf (toEuclideanLin (sharp L) η),
+    pow_le_pow_left₀ (norm_nonneg _) (norm_apply_sharp_apply_le hL η) 2]
+
+/-- Proposition 4.3.2 (b), with the correction from Finding F7: with the assumptions of (a) on
+`(A, B, C, D)`, if `p ≥ 1`, `f` is continuous and `Re⟨f(ξ) − K₁ξ, f(ξ) − K₂ξ⟩ < 0` for all
+`ξ ≠ 0`, then `(A, B, C, D, f)` is globally asymptotically stable. -/
+theorem BoundedRealLemma.isGloballyAsymptoticallyStable_of_isPositiveReal
+    (hBRL : BoundedRealLemma) {S : LinearSystem 𝕜 m n p} (hp : p ≠ 0) (hC : S.Controllable)
+    (hO : S.Observable) {K₁ K₂ : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hPR : IsPositiveReal fun z ↦ (1 - K₂.map (toComplex 𝕜) * S.complexify.transferFunction z) *
+      (1 - K₁.map (toComplex 𝕜) * S.complexify.transferFunction z)⁻¹)
+    (hLD : ‖((1 / 2 : 𝕜) • (K₁ - K₂)) * (S.loopShift ((1 / 2 : 𝕜) • (K₁ + K₂))).D‖ < 1)
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)} (hfc : Continuous f)
+    (hf : ∀ ξ, ξ ≠ 0 → re ⟪f ξ - toEuclideanLin K₂ ξ, f ξ - toEuclideanLin K₁ ξ⟫_𝕜 < 0) :
+    S.IsGloballyAsymptoticallyStable f := by
+  obtain ⟨L, hLdef⟩ : ∃ L, L = (1 / 2 : 𝕜) • (K₁ - K₂) := ⟨_, rfl⟩
+  have hKL : K₁ - K₂ = (2 : 𝕜) • L := by rw [hLdef]; exact sub_eq_two_smul_half K₁ K₂
+  have hKeq : K₁ - L = (1 / 2 : 𝕜) • (K₁ + K₂) := by rw [hLdef]; exact sub_half_smul_sub K₁ K₂
+  rw [← hLdef] at hLD
+  -- `L` is injective: if `Lξ = 0`, then `K₂ξ = K₁ξ`, and (4.3.2) would make `‖f(ξ) − K₁ξ‖² < 0`.
+  have hL : Function.Injective (toEuclideanLin L) := by
+    refine (injective_iff_map_eq_zero _).mpr fun ξ hξ ↦ ?_
+    by_contra hne
+    have h0 := hf ξ hne
+    rw [apply_eq_apply_of_sub_eq_two_smul hKL hξ, inner_self_eq_norm_sq] at h0
+    exact absurd h0 (not_lt.mpr (sq_nonneg _))
+  -- `f(0) = 0`: `p ≥ 1` gives nonzero vectors arbitrarily close to `0`.
+  have hK₁c : Continuous (toEuclideanLin K₁) := LinearMap.continuous_of_finiteDimensional _
+  have hK₂c : Continuous (toEuclideanLin K₂) := LinearMap.continuous_of_finiteDimensional _
+  have hf0 : f 0 = 0 := by
+    obtain ⟨e, he⟩ : ∃ e : EuclideanSpace 𝕜 (Fin p), e ≠ 0 :=
+      ⟨_, EuclideanSpace.orthonormal_single.ne_zero ⟨0, Nat.pos_of_ne_zero hp⟩⟩
+    have : Nontrivial (EuclideanSpace 𝕜 (Fin p)) := nontrivial_of_ne e 0 he
+    have := Module.punctured_nhds_neBot 𝕜 (EuclideanSpace 𝕜 (Fin p)) 0
+    have hg : Continuous fun ξ ↦
+        re ⟪f ξ - toEuclideanLin K₂ ξ, f ξ - toEuclideanLin K₁ ξ⟫_𝕜 := by
+      fun_prop
+    have h := le_of_tendsto (hg.continuousWithinAt (s := {0}ᶜ) (x := 0)).tendsto
+      (eventually_nhdsWithin_of_forall fun ξ hξ ↦ (hf ξ hξ).le)
+    have h2 : ‖f 0‖ ^ 2 ≤ 0 := by simpa [inner_self_eq_norm_sq] using h
+    exact norm_eq_zero.mp (le_antisymm (by nlinarith [norm_nonneg (f 0)]) (norm_nonneg _))
+  -- `m ≥ 1`, since `L : 𝕜ᵖ → 𝕜ᵐ` is injective.
+  have hm : m ≠ 0 := by
+    have h := LinearMap.finrank_le_finrank_of_injective hL
+    simp only [finrank_euclideanSpace_fin] at h
+    omega
+  have hsc : Continuous (toEuclideanLin (sharp L)) := LinearMap.continuous_of_finiteDimensional _
+  have hgc : Continuous fun η ↦
+      f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) := by
+    fun_prop
+  obtain ⟨-, hTC, hTO, hball, hTD⟩ :=
+    hBRL.ball_subset_stabilizingFeedback_of_isPositiveReal hC hO hKL hL hK₁ hPR
+  refine S.isGloballyAsymptoticallyStable_of_mapOutput hK₁ hL
+    (hBRL.isGloballyAsymptoticallyStable_of_minimal hm hTC hTO one_pos hball hgc ?_
+      fun η hη ↦ ?_)
+  · rwa [hTD, hKeq, div_one]
+  change ‖f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) -
+    toEuclideanLin (-(L * sharp L)) η‖ < 1 * ‖η‖
+  rw [sub_neg_mul_sharp_apply, one_mul]
+  rcases eq_or_ne (toEuclideanLin (sharp L) η) 0 with hζ | hζ
+  · -- If `L♯η = 0`, then `g(η) + LL♯η = f(0) = 0`.
+    rw [hζ, hf0, map_zero, map_zero, sub_zero, add_zero, norm_zero]
+    exact norm_pos_iff.mpr hη
+  · rw [← sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _), norm_sq_sub_add_eq hKL]
+    nlinarith [hf _ hζ, pow_le_pow_left₀ (norm_nonneg _) (norm_apply_sharp_apply_le hL η) 2]
+
+/-- Proposition 4.3.2 (c): let `(A, B, C, D)` be controllable and observable, `K₁ ∈ A_C(D)` and
+`(I − K₂G)(I − K₁G)⁻¹` positive real. If some `δ > 0` gives
+`Re⟨f(ξ) − K₁ξ, f(ξ) − K₂ξ⟩ ≤ −δ‖ξ‖²` for all `ξ`, then `(A, B, C, D, f)` is globally
+exponentially stable. -/
+theorem BoundedRealLemma.isGloballyExponentiallyStable_of_isPositiveReal
+    (hBRL : BoundedRealLemma) {S : LinearSystem 𝕜 m n p} (hC : S.Controllable)
+    (hO : S.Observable) {K₁ K₂ : Matrix (Fin m) (Fin p) 𝕜} (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hPR : IsPositiveReal fun z ↦ (1 - K₂.map (toComplex 𝕜) * S.complexify.transferFunction z) *
+      (1 - K₁.map (toComplex 𝕜) * S.complexify.transferFunction z)⁻¹)
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (hf : ∃ δ : ℝ, 0 < δ ∧
+      ∀ ξ, re ⟪f ξ - toEuclideanLin K₂ ξ, f ξ - toEuclideanLin K₁ ξ⟫_𝕜 ≤ -δ * ‖ξ‖ ^ 2) :
+    S.IsGloballyExponentiallyStable f := by
+  obtain ⟨δ, hδ, hf⟩ := hf
+  obtain ⟨L, hLdef⟩ : ∃ L, L = (1 / 2 : 𝕜) • (K₁ - K₂) := ⟨_, rfl⟩
+  have hKL : K₁ - K₂ = (2 : 𝕜) • L := by rw [hLdef]; exact sub_eq_two_smul_half K₁ K₂
+  -- `L` is injective: if `Lξ = 0`, then `‖f(ξ) − K₁ξ‖² ≤ −δ‖ξ‖²`, so `ξ = 0`.
+  have hL : Function.Injective (toEuclideanLin L) := by
+    refine (injective_iff_map_eq_zero _).mpr fun ξ hξ ↦ ?_
+    have h0 := hf ξ
+    rw [apply_eq_apply_of_sub_eq_two_smul hKL hξ, inner_self_eq_norm_sq] at h0
+    have h1 : ‖ξ‖ ^ 2 ≤ 0 := by nlinarith [sq_nonneg ‖f ξ - toEuclideanLin K₁ ξ‖]
+    exact norm_eq_zero.mp (le_antisymm (by nlinarith [norm_nonneg ξ]) (norm_nonneg _))
+  obtain ⟨-, hTC, hTO, hball, -⟩ :=
+    hBRL.ball_subset_stabilizingFeedback_of_isPositiveReal hC hO hKL hL hK₁ hPR
+  -- Lemma 4.3.1 (c).
+  obtain ⟨δ₁, hδ₁, hδ₁1, hδ₁L⟩ := exists_norm_sq_sub_le hL hδ
+  refine S.isGloballyExponentiallyStable_of_mapOutput hK₁ hL
+    (hBRL.isGloballyExponentiallyStable_of_minimal hTC hTO one_pos hball ⟨δ₁, hδ₁, fun η ↦ ?_⟩)
+  change ‖f (toEuclideanLin (sharp L) η) - toEuclideanLin K₁ (toEuclideanLin (sharp L) η) -
+    toEuclideanLin (-(L * sharp L)) η‖ ≤ (1 - δ₁) * ‖η‖
+  rw [sub_neg_mul_sharp_apply]
+  -- With `η₁ := LL♯η ∈ im L`, `L♯η₁ = L♯η`.
+  have h1 := hδ₁L _ (LinearMap.mem_range_self (toEuclideanLin L) (toEuclideanLin (sharp L) η))
+  rw [toEuclideanLin_sharp_apply hL] at h1
+  have hη₁ := pow_le_pow_left₀ (norm_nonneg _) (norm_apply_sharp_apply_le hL η) 2
+  have hδ₁' : 0 ≤ 1 - δ₁ := by linarith
+  rw [← sq_le_sq₀ (norm_nonneg _) (mul_nonneg hδ₁' (norm_nonneg _)), norm_sq_sub_add_eq hKL,
+    mul_pow]
+  nlinarith [hf (toEuclideanLin (sharp L) η), mul_le_mul_of_nonneg_left hη₁ (sq_nonneg (1 - δ₁))]
 
 end LureStability
