@@ -41,6 +41,12 @@ feedback `−LL♯` and radius `1`. This file proves what that application needs
     gives it (`BoundedRealLemma.schurStable_of_minimal`).
   Lemma 3.2.7 then gives the ball condition.
 
+Only the Schur stability of `A_K` uses controllability and observability. The rest is in
+`LinearSystem.hInfNorm_mapOutput_loopShift_le_one_of_isPositiveReal`, which gives `K ∈ A_C(D)` and
+`‖LG^K‖_H∞ ≤ 1`, and `LinearSystem.ball_subset_stabilizingFeedback_mapOutput`, which gives the
+ball condition once `A_K` is Schur stable. Corollary 5.5.5 uses both for stabilizable and
+detectable systems.
+
 `LinearSystem.mapOutput` builds `(A, B, XC, Y + XD)`.
 
 ## The proposition
@@ -329,27 +335,16 @@ theorem loopShift_mapOutput_neg_mul_sharp (S : LinearSystem 𝕜 m n p)
     toLpLin_mul_same, LinearMap.comp_apply, LinearMap.comp_apply, ← map_add, ← hy']
   exact ⟨hx', hη⟩
 
-end LinearSystem
-
-/-- The ball condition in the proof of Proposition 4.3.2. Let `(A, B, C, D)` be controllable and
-observable, `K₁ ∈ A_C(D)`, `K₁ − K₂ = 2L` with `L` injective, and `(I − K₂G)(I − K₁G)⁻¹`
-positive real. Then:
-* `K := K₁ − L ∈ A_C(D)`;
-* `T := (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁})` is controllable and observable;
-* `B_C(−LL♯, 1) ⊆ S_C(T)`;
-* `T` shifted by `−LL♯` has feedthrough `LD^K`. -/
-theorem BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal
-    (hBRL : BoundedRealLemma) {S : LinearSystem 𝕜 m n p} (hC : S.Controllable)
-    (hO : S.Observable) {K₁ K₂ L : Matrix (Fin m) (Fin p) 𝕜} (hKL : K₁ - K₂ = (2 : 𝕜) • L)
-    (hL : Function.Injective (toEuclideanLin L)) (hK₁ : K₁ ∈ admissibleFeedback S.D)
+/-- The first step of the ball condition in the proof of Proposition 4.3.2: if `K₁ ∈ A_C(D)`,
+`K₁ − K₂ = 2L` and `(I − K₂G)(I − K₁G)⁻¹` is positive real, then `K := K₁ − L ∈ A_C(D)` and
+`‖LG^K‖_H∞ ≤ 1`. -/
+theorem hInfNorm_mapOutput_loopShift_le_one_of_isPositiveReal (S : LinearSystem 𝕜 m n p)
+    {K₁ K₂ L : Matrix (Fin m) (Fin p) 𝕜} (hKL : K₁ - K₂ = (2 : 𝕜) • L)
+    (hK₁ : K₁ ∈ admissibleFeedback S.D)
     (hPR : IsPositiveReal fun z ↦ (1 - K₂.map (toComplex 𝕜) * S.complexify.transferFunction z) *
       (1 - K₁.map (toComplex 𝕜) * S.complexify.transferFunction z)⁻¹) :
-    K₁ - L ∈ admissibleFeedback S.D ∧ ((S.loopShift K₁).mapOutput L 0).Controllable ∧
-      ((S.loopShift K₁).mapOutput L 0).Observable ∧
-      Metric.ball ((-(L * sharp L)).map (toComplex 𝕜)) 1 ⊆
-        ((S.loopShift K₁).mapOutput L 0).stabilizingFeedback ∧
-      (((S.loopShift K₁).mapOutput L 0).loopShift (-(L * sharp L))).D =
-        L * (S.loopShift (K₁ - L)).D := by
+    K₁ - L ∈ admissibleFeedback S.D ∧
+      hInfNorm ((S.loopShift (K₁ - L)).mapOutput L 0).complexify.transferFunction ≤ 1 := by
   have hK₁c : K₁.map (toComplex 𝕜) ∈ admissibleFeedback S.complexify.D :=
     map_mem_admissibleFeedback hK₁
   have hKLc : K₁.map (toComplex 𝕜) - K₂.map (toComplex 𝕜) = (2 : ℂ) • L.map (toComplex 𝕜) := by
@@ -372,9 +367,6 @@ theorem BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal
   -- `‖LG^K‖_H∞ ≤ 1`.
   have hG := LinearSystem.hInfNorm_mul_loopShift_neg_le_one _ hLc hPR₁
   rw [S.complexify.loopShift_loopShift hK₁c hLc] at hG
-  -- The change of variables.
-  have hM := S.neg_mul_sharp_mem_admissibleFeedback hL hK₁ hK
-  have hid := S.loopShift_mapOutput_neg_mul_sharp hL hK₁ hK hM
   have htf : ((S.loopShift (K₁ - L)).mapOutput L 0).complexify.transferFunction =
       fun z ↦ L.map (toComplex 𝕜) * (S.complexify.loopShift
         (K₁.map (toComplex 𝕜) + -L.map (toComplex 𝕜))).transferFunction z := by
@@ -382,25 +374,62 @@ theorem BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal
     rw [LinearSystem.complexify_mapOutput, S.complexify_loopShift hK,
       LinearSystem.transferFunction_mapOutput, Matrix.map_zero _ (map_zero (toComplex 𝕜)), zero_add,
       Matrix.map_sub _ (map_sub (toComplex 𝕜)), sub_eq_add_neg]
-  have hG' : hInfNorm ((S.loopShift (K₁ - L)).mapOutput L 0).complexify.transferFunction ≤ 1 := by
-    rw [htf]
-    exact hG
-  -- `A_K` is Schur stable.
-  have hstab : SchurStable ((S.loopShift (K₁ - L)).mapOutput L 0).A :=
-    hBRL.schurStable_of_minimal _ ((hC.loopShift hK).mapOutput L 0)
-      ((hO.loopShift hK).mapOutput hL 0) (ne_top_of_le_ne_top ENNReal.one_ne_top hG')
+  refine ⟨hK, ?_⟩
+  rw [htf]
+  exact hG
+
+/-- The second step of the ball condition in the proof of Proposition 4.3.2: let `L` be
+injective, `K₁` and `K := K₁ − L` admissible, `A_K` Schur stable and `‖LG^K‖_H∞ ≤ 1`. Then
+`B_C(−LL♯, 1) ⊆ S_C(T)` for `T := (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁})`, by Lemma 3.2.7, and `T`
+shifted by `−LL♯` has feedthrough `LD^K`. -/
+theorem ball_subset_stabilizingFeedback_mapOutput (S : LinearSystem 𝕜 m n p)
+    {K₁ L : Matrix (Fin m) (Fin p) 𝕜} (hL : Function.Injective (toEuclideanLin L))
+    (hK₁ : K₁ ∈ admissibleFeedback S.D) (hK : K₁ - L ∈ admissibleFeedback S.D)
+    (hA : SchurStable (S.loopShift (K₁ - L)).A)
+    (hG : hInfNorm ((S.loopShift (K₁ - L)).mapOutput L 0).complexify.transferFunction ≤ 1) :
+    Metric.ball ((-(L * sharp L)).map (toComplex 𝕜)) 1 ⊆
+        ((S.loopShift K₁).mapOutput L 0).stabilizingFeedback ∧
+      (((S.loopShift K₁).mapOutput L 0).loopShift (-(L * sharp L))).D =
+        L * (S.loopShift (K₁ - L)).D := by
+  have hM := S.neg_mul_sharp_mem_admissibleFeedback hL hK₁ hK
+  have hid := S.loopShift_mapOutput_neg_mul_sharp hL hK₁ hK hM
+  refine ⟨?_, by rw [hid, LinearSystem.mapOutput_D, zero_add]⟩
   -- Lemma 3.2.7.
-  have hball : Metric.ball ((-(L * sharp L)).map (toComplex 𝕜)) 1 ⊆
-      ((S.loopShift K₁).mapOutput L 0).stabilizingFeedback := by
-    refine (((S.loopShift K₁).mapOutput L 0).ball_subset_stabilizingFeedback_iff_hInfNorm_le _
-      one_pos).mpr
-        ⟨LinearSystem.mem_stabilizingFeedback.mpr ⟨map_mem_admissibleFeedback hM, ?_⟩, ?_⟩
-    · rw [← LinearSystem.complexify_loopShift _ hM, hid]
-      exact schurStable_map_toComplex.mpr hstab
-    · rw [← LinearSystem.complexify_loopShift _ hM, hid, div_one, ENNReal.ofReal_one]
-      exact hG'
-  refine ⟨hK, (hC.loopShift hK₁).mapOutput L 0, (hO.loopShift hK₁).mapOutput hL 0, hball, ?_⟩
-  rw [hid, LinearSystem.mapOutput_D, zero_add]
+  refine (((S.loopShift K₁).mapOutput L 0).ball_subset_stabilizingFeedback_iff_hInfNorm_le _
+    one_pos).mpr
+      ⟨LinearSystem.mem_stabilizingFeedback.mpr ⟨map_mem_admissibleFeedback hM, ?_⟩, ?_⟩
+  · rw [← LinearSystem.complexify_loopShift _ hM, hid]
+    exact schurStable_map_toComplex.mpr hA
+  · rw [← LinearSystem.complexify_loopShift _ hM, hid, div_one, ENNReal.ofReal_one]
+    exact hG
+
+end LinearSystem
+
+/-- The ball condition in the proof of Proposition 4.3.2. Let `(A, B, C, D)` be controllable and
+observable, `K₁ ∈ A_C(D)`, `K₁ − K₂ = 2L` with `L` injective, and `(I − K₂G)(I − K₁G)⁻¹`
+positive real. Then:
+* `K := K₁ − L ∈ A_C(D)`;
+* `T := (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁})` is controllable and observable;
+* `B_C(−LL♯, 1) ⊆ S_C(T)`;
+* `T` shifted by `−LL♯` has feedthrough `LD^K`. -/
+theorem BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal
+    (hBRL : BoundedRealLemma) {S : LinearSystem 𝕜 m n p} (hC : S.Controllable)
+    (hO : S.Observable) {K₁ K₂ L : Matrix (Fin m) (Fin p) 𝕜} (hKL : K₁ - K₂ = (2 : 𝕜) • L)
+    (hL : Function.Injective (toEuclideanLin L)) (hK₁ : K₁ ∈ admissibleFeedback S.D)
+    (hPR : IsPositiveReal fun z ↦ (1 - K₂.map (toComplex 𝕜) * S.complexify.transferFunction z) *
+      (1 - K₁.map (toComplex 𝕜) * S.complexify.transferFunction z)⁻¹) :
+    K₁ - L ∈ admissibleFeedback S.D ∧ ((S.loopShift K₁).mapOutput L 0).Controllable ∧
+      ((S.loopShift K₁).mapOutput L 0).Observable ∧
+      Metric.ball ((-(L * sharp L)).map (toComplex 𝕜)) 1 ⊆
+        ((S.loopShift K₁).mapOutput L 0).stabilizingFeedback ∧
+      (((S.loopShift K₁).mapOutput L 0).loopShift (-(L * sharp L))).D =
+        L * (S.loopShift (K₁ - L)).D := by
+  obtain ⟨hK, hG⟩ := S.hInfNorm_mapOutput_loopShift_le_one_of_isPositiveReal hKL hK₁ hPR
+  -- `A_K` is Schur stable.
+  have hA := hBRL.schurStable_of_minimal _ ((hC.loopShift hK).mapOutput L 0)
+    ((hO.loopShift hK).mapOutput hL 0) (ne_top_of_le_ne_top ENNReal.one_ne_top hG)
+  obtain ⟨hball, hD⟩ := S.ball_subset_stabilizingFeedback_mapOutput hL hK₁ hK hA hG
+  exact ⟨hK, (hC.loopShift hK₁).mapOutput L 0, (hO.loopShift hK₁).mapOutput hL 0, hball, hD⟩
 
 
 /-! ### Proposition 4.3.2 -/

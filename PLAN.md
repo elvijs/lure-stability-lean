@@ -153,7 +153,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 5.5 | Corollary 5.3.4, with the corrections from Finding F18. | done |
 | 5.6 | Proposition 4.3.2, part 1: the system (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}) of its proof and B_C(−LL♯, 1) ⊆ S_C(LG^{K₁}), with the correction from Finding F19. | done |
 | 5.7 | Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | done |
-| 5.8 | Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3. | todo |
+| 5.8 | Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3; its key step (5.5.6) needs δ > 0 (Finding F21). | done |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
@@ -204,6 +204,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F19. Proof of Proposition 4.3.2.** The proof checks, with the Hautus tests, that (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}) is stabilizable and detectable, and then applies Proposition 4.2.9, which needs a controllable and observable system. The system is controllable and observable: loop shifting preserves both properties, and observability of (A_{K₁}, C_{K₁}) passes to (A_{K₁}, LC_{K₁}) because L is injective. Resolution: Stage 5.6 proves this.
 
 **F20. Typo in Corollary 5.4.2.** The corollary introduces K ∈ F^{m×p}, but its hypotheses, "I − K₂G is positive real" and Re⟨f(ξ), f(ξ) − K₂ξ⟩ ≤ −‖ξ‖α(‖ξ‖), use K₂. It is Proposition 5.4.1 with K₁ = 0 and K₂ = K. Resolution: Stage 5.3 states it with K.
+
+**F21. Step (5.5.6) needs δ > 0.** The sketch of the proof of Corollary 5.5.5 claims that, "for any δ ≥ 0", some δ₁ ∈ (0, 1) gives ‖LL♯ξ‖² − δ‖L♯ξ‖² ≤ (1 − δ₁)‖ξ‖² for all ξ. For δ = 0 this fails whenever p ≥ 1: at ξ = Lζ with ζ ≠ 0, LL♯ξ = ξ ≠ 0. The sketch's own choice δ₁ := δc is positive only for δ > 0. Corollary 5.5.5 assumes δ > 0, so it is unaffected. Resolution: Stage 5.8 takes the step from Lemma 4.3.1 (c), which assumes δ > 0.
 
 ## Workflow
 
