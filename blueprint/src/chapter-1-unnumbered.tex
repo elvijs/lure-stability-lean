@@ -516,3 +516,61 @@
   \leanok
   Multiply the state equation at time $t$ by $c^{t+1}$ and the output equation by $c^t$.
 \end{proof}
+
+\begin{lemma}[Admissibility at infinity]
+  \label{lem:pr-admissible}
+  \uses{def:2.2.7, def:3.1.1}
+  \lean{LureStability.LinearSystem.neg_smul_one_mem_admissibleFeedback_of_isPositiveReal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, m; \C)$ have transfer function $G$, and let $\lambda \in \C$.
+  If $I + 2\lambda G$ is positive real, then $I + \lambda D$ is invertible, that is,
+  $-\lambda I \in \AC(D)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.10}
+  \leanok
+  As $\abs{z} \to \infty$, $G(z) \to D$, and a positive semi-definite Hermitian part is a closed
+  condition, so $(I + 2\lambda D)^* + (I + 2\lambda D) \ge 0$. By Lemma~\ref{lem:2.2.10} for a
+  single matrix, $I + (I + 2\lambda D) = 2(I + \lambda D)$ is invertible.
+\end{proof}
+
+\begin{lemma}[A quotient as a loop shift]
+  \label{lem:pr-loop-shift}
+  \uses{def:2.2.7, def:loop-shift}
+  \lean{LureStability.LinearSystem.isPositiveReal_loopShift_of_isPositiveReal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, m; \C)$ have transfer function $G$, and let
+  $k_1, k_2 \in \C$ with $k_1 I \in \AC(D)$. If $(I - k_1 G)^{-1}(I - k_2 G)$ is positive real,
+  then so is $I + (k_1 - k_2) G^{k_1 I}$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4}
+  \leanok
+  Away from the eigenvalues of $A$ and $A_{k_1 I}$, $G^{k_1 I} = (I - k_1 G)^{-1} G$ by
+  Lemma~\ref{lem:3.1.4}, so
+  $(I - k_1 G)^{-1}(I - k_2 G) = (I - k_1 G)^{-1}\bigl((I - k_1 G) + (k_1 - k_2) G\bigr)
+  = I + (k_1 - k_2) G^{k_1 I}$. The right-hand side is the transfer function of
+  $(A_{k_1 I}, B_{k_1 I}, (k_1 - k_2) C_{k_1 I}, I + (k_1 - k_2) D_{k_1 I})$, so the closed
+  condition extends to the finitely many remaining points of $\Ext$, as in the proof of
+  Corollary~3.2.11.
+\end{proof}
+
+\begin{lemma}[The sector condition of Corollary~5.3.4]
+  \label{lem:sector-norm}
+  \uses{def:comparison-functions}
+  \lean{LureStability.norm_sub_le_of_sector}
+  \leanok
+  Let $k_1, k_2 \in \R$, $\alpha \in \Kc$ and $f \colon \R \to \R$ with $f(0) = 0$ and
+  $k_1\xi^2 + \abs{\xi}\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \abs{\xi}\alpha(\abs{\xi})$
+  for all $\xi$. With $k := \frac12(k_1 + k_2)$ and $r := \frac12(k_2 - k_1)$,
+  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$ for all $\xi$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  At $\xi = 0$ both sides vanish. Otherwise subtracting $k\xi^2$ gives
+  $\abs{(f(\xi) - k\xi)\xi} \le r\xi^2 - \abs{\xi}\alpha(\abs{\xi})
+  = (r\abs{\xi} - \alpha(\abs{\xi}))\abs{\xi}$; divide by $\abs{\xi}$.
+\end{proof}

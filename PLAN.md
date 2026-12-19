@@ -150,7 +150,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
 | 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3; Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3. | todo |
 | 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
-| 5.5 | Corollary 5.3.4. | todo |
+| 5.5 | Corollary 5.3.4, with the corrections from Finding F18. | done |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
@@ -195,6 +195,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F16. Corollary 4.2.2 (a) and (b).** The corollary is Proposition 4.2.1 with K = 0, and parts (a) and (b) assume ‖D‖ sup ‖f(ξ)‖/‖ξ‖ < 1 where Proposition 4.2.1 needs ‖D‖ < 1/r. The radius r is left implicit. With r := ‖G‖_H∞⁻¹, the hypothesis ‖G‖_H∞‖f(ξ)‖ ≤ ‖ξ‖ is the sector condition, but ‖D‖ < ‖G‖_H∞ can fail: ‖D‖ ≤ ‖G‖_H∞ always, with equality possible. The statements still hold. When ‖D‖ = ‖G‖_H∞, the assumption forces sup ‖f(ξ)‖/‖ξ‖ < ‖G‖_H∞⁻¹, and part (c) gives global exponential stability. Resolution: Stage 4.10 proves (a) and (b) by this case split.
 
 **F17. Corollary 4.2.5 assumes more than it needs.** The corollary assumes that the transfer function g is not constant, so that Lemma 4.2.4 gives |d^k| < 1/r. But Lemma 4.2.4 needs only that |g^k| is not the constant 1/r on |z| > 1, and the corollary's hypothesis |g^k(z₀)| < ‖g^k‖_H∞ already rules that out: if |g^k| ≡ 1/r there, then |g^k(z₀)| = 1/r ≥ ‖g^k‖_H∞ by continuity at z₀. The argument needs neither the non-constancy nor a SISO system. Resolution: Stage 4.10 states the corollary for any number of inputs and outputs, without the non-constancy assumption.
+
+**F18. Sector condition of Corollary 5.3.4.** As printed, (5.3.10) reads k₁ξ² + ξα(|ξ|) ≤ f(ξ)ξ ≤ k₂ξ² − ξα(|ξ|). For ξ < 0 the terms ±ξα(|ξ|) widen the sector instead of narrowing it, so the proof's step to |f(ξ) − kξ| ≤ r|ξ| − α(|ξ|) fails, and so does the corollary. Take the Schur stable system (½, ½, 1, 0) ∈ Σ(1, 1, 1; ℝ), whose transfer function is g(z) = 1/(2z − 1), with k₁ = −1 and k₂ = 1. Then (1 − g)/(1 + g) = (z − 1)/z is positive real, and for k = 0, |g(−1)| = ⅓ < 1 = ‖g‖_H∞. With α(s) := s/2, the function f(ξ) := 3ξ/2 for ξ < 0 and f(ξ) := 0 for ξ ≥ 0 satisfies (5.3.10) as printed, but from x(0) = −1 the state is x(t) = −(5/4)^t. The step holds with |ξ|α(|ξ|) in place of ξα(|ξ|). Moreover, at ξ = 0 the condition says nothing about f(0), while (5.3.2) in Theorem 5.3.1 forces f(0) = 0. For the same system, f(0) := 1 and f(ξ) := 0 for ξ ≠ 0 satisfy the corrected condition, but from x(0) = 0 the state is x(1) = ½. Resolution: Stage 5.5 states the corollary with |ξ|α(|ξ|) and assumes f(0) = 0.
 
 ## Workflow
 

@@ -363,20 +363,35 @@
 \begin{corollary}[p.~74]
   \label{cor:5.3.4}
   \uses{def:5.2.2, def:2.2.7, def:loop-shift}
+  \lean{LureStability.BoundedRealLemma.isISS_of_sector}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be stabilizable and detectable with transfer
   function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
   real, and with $k := \frac12(k_1 + k_2)$ let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
-  $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$ with
-  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
-  all $\xi \in \R$, then the Lur'e system is ISS.
+  $\abs{z_0} = 1$. If $f(0) = 0$ and there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \abs{\xi}\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \abs{\xi}\alpha(\abs{\xi})$
+  for all $\xi \in \R$, then the Lur'e system is ISS.
+
+  The thesis writes $\xi\alpha(\abs{\xi})$ in place of $\abs{\xi}\alpha(\abs{\xi})$ and does
+  not assume $f(0) = 0$. The corollary needs both changes (Finding~F18). Lean reads
+  $k_1 \ne d^{-1}$ as $k_1 d \ne 1$.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:3.2.12, thm:5.3.1}
+  \uses{prop:3.2.12, thm:5.3.1, lem:sector-norm, lem:pr-loop-shift, lem:pr-admissible,
+    lem:3.2.10, lem:3.2.7, lem:schur-stable-of-brl}
+  \leanok
   Thesis pp.~74--75: with $r := \frac12(k_2 - k_1)$ the sector condition becomes
-  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$, and
+  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$ (Lemma~\ref{lem:sector-norm}), and
+  $(1 - k_2 g)/(1 - k_1 g) = 1 - 2r g^{k_1}$ (Lemma~\ref{lem:pr-loop-shift}).
   Proposition~\ref{prop:3.2.12} turns positive realness into $\BC(k, r) \subseteq \SC(g)$;
   then Theorem~\ref{thm:5.3.1}.
+
+  Lean's $\SC(g)$ asks $A_k$ to be Schur stable, which (c) of Proposition~\ref{prop:3.2.12}
+  does not give, so the proof supplies $k \in \SC(g)$. Lemma~\ref{lem:pr-admissible} gives
+  $k = k_1 + r \in \AC(d)$. Lemma~\ref{lem:3.2.10}, for the system shifted by $k$ with
+  $\lambda := -r$, gives $\Hnorm{g^k} \le 1/r$, and Lemma~\ref{lem:schur-stable-of-brl} then
+  makes $A_k$ Schur stable. Lemma~\ref{lem:3.2.7} gives $\BC(k, r) \subseteq \SC(g)$.
 \end{proof}
 
 \begin{proposition}[p.~75]
