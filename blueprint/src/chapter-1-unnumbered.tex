@@ -705,3 +705,20 @@
   $A + (HX^\sharp)(XC) = A + HC$. The two Lur'e systems have the same states and disturbances,
   by Lemma~\ref{lem:circle-transfer-iss}.
 \end{proof}
+
+\begin{lemma}[The stability radius and the ball condition at $0$]
+  \label{lem:radius-ball}
+  \uses{def:3.2.1, def:3.2.14, def:loop-shift}
+  \lean{LureStability.LinearSystem.ball_zero_subset_stabilizingFeedback_iff_le_stabilityRadius,
+    LureStability.LinearSystem.mem_stabilizingFeedback_iff_of_D_eq_zero}
+  \leanok
+  Let $(A, B, C, 0) \in \Sys(m, n, p; \F)$ have transfer function $G$. Then $M \in \SC(G)$
+  exactly when $A + BMC$ is Schur stable, and $\BC(0, r) \subseteq \SC(G)$ exactly when
+  $r \le \rC(A; B, C)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $D = 0$ every $M$ is admissible and $A_M = A + BMC$. So both conditions say that
+  $A + BMC$ is Schur stable whenever $\norm{M} < r$.
+\end{proof}
