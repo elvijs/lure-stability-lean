@@ -4,9 +4,10 @@ public import LureStability.BoundedRealMinimal
 public import LureStability.MainResults
 
 /-!
-# Lemmas 2.2.6 and 3.2.9 and Proposition 5.3.5: controllable and observable systems
+# Lemmas 2.2.6 and 3.2.9 and Propositions 4.2.9 and 5.3.5: controllable and observable systems
 
-The versions of Lemmas 2.2.5 and 3.2.8 and Theorem 5.3.1 for controllable and observable systems.
+The versions of Lemmas 2.2.5 and 3.2.8, Proposition 4.2.1 and Theorem 5.3.1 for controllable and
+observable systems.
 They come from Lemma 2.2.4 (`BoundedRealLemma.exists_posSemidef_isDissipative_of_minimal`) and
 need no point `|z₀| = 1` at which `‖G(z₀)‖` is below the bound.
 
@@ -23,6 +24,11 @@ need no point `|z₀| = 1` at which `‖G(z₀)‖` is below the bound.
   gives `0 ≤ V(A_K ξ) ≤ −r²‖C_K ξ‖² ≤ 0`, so `ker P` is invariant under `A_K` and lies in
   `ker C_K`. Observability then makes `P` positive definite, and the projection of the thesis's
   statement is the identity. `BoundedRealLemma.certificate_of_minimal` records the certificate.
+* Proposition 4.2.9 (`BoundedRealLemma.isGloballyStable_of_minimal`,
+  `BoundedRealLemma.isGloballyAsymptoticallyStable_of_minimal` and
+  `BoundedRealLemma.isGloballyExponentiallyStable_of_minimal`): Proposition 4.2.1 from the
+  certificate of Lemma 3.2.9. Part (b) assumes `p ≥ 1`, as Proposition 4.2.1 (b) does. The proof
+  of part (c) uses detectability, which the certificate provides, as for Proposition 5.3.5 below.
 * Proposition 5.3.5 (`BoundedRealLemma.isISS_of_minimal`). Finding F2: the thesis assumes a
   stabilizable and detectable system, but its proof uses Lemma 3.2.9. So it is stated here for
   controllable and observable systems. The proof of Theorem 5.3.1 also uses detectability, which
@@ -170,6 +176,47 @@ theorem BoundedRealLemma.certificate_of_minimal (hBRL : BoundedRealLemma)
   rw [← LinearMap.comp_apply, ← toLpLin_mul_same, nonsing_inv_mul _ hdet, toLpLin_one,
     LinearMap.id_apply, map_zero] at h
   rw [h, map_zero]
+
+/-- Proposition 4.2.9 (a): for a controllable and observable system with `B_C(K, r) ⊆ S_C(G)`,
+if `‖D^K‖ < 1/r` and `‖f(ξ) − Kξ‖ ≤ r‖ξ‖` for all `ξ`, then `(A, B, C, D, f)` is globally
+stable. -/
+theorem BoundedRealLemma.isGloballyStable_of_minimal (hBRL : BoundedRealLemma)
+    {S : LinearSystem 𝕜 m n p} (hC : S.Controllable) (hO : S.Observable)
+    {K : Matrix (Fin m) (Fin p) 𝕜} {r : ℝ} (hr : 0 < r)
+    (hball : Metric.ball (K.map (toComplex 𝕜)) r ⊆ S.stabilizingFeedback)
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (hDK : ‖(S.loopShift K).D‖ < 1 / r) (hf : ∀ ξ, ‖f ξ - toEuclideanLin K ξ‖ ≤ r * ‖ξ‖) :
+    S.IsGloballyStable f :=
+  proposition421a S K r f hr (hBRL.certificate_of_minimal S hC hO K hr hball) hDK hf
+
+/-- Proposition 4.2.9 (b): for a controllable and observable system with `B_C(K, r) ⊆ S_C(G)`,
+if `p ≥ 1`, `f` is continuous, `‖D^K‖ < 1/r` and `‖f(ξ) − Kξ‖ < r‖ξ‖` for all `ξ ≠ 0`, then
+`(A, B, C, D, f)` is globally asymptotically stable. -/
+theorem BoundedRealLemma.isGloballyAsymptoticallyStable_of_minimal (hBRL : BoundedRealLemma)
+    {S : LinearSystem 𝕜 m n p} (hp : p ≠ 0) (hC : S.Controllable) (hO : S.Observable)
+    {K : Matrix (Fin m) (Fin p) 𝕜} {r : ℝ} (hr : 0 < r)
+    (hball : Metric.ball (K.map (toComplex 𝕜)) r ⊆ S.stabilizingFeedback)
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)} (hfc : Continuous f)
+    (hDK : ‖(S.loopShift K).D‖ < 1 / r)
+    (hf : ∀ ξ, ξ ≠ 0 → ‖f ξ - toEuclideanLin K ξ‖ < r * ‖ξ‖) :
+    S.IsGloballyAsymptoticallyStable f :=
+  proposition421b S K r f hp hr (hBRL.certificate_of_minimal S hC hO K hr hball) hfc hDK hf
+
+/-- Proposition 4.2.9 (c): for a controllable and observable system with `B_C(K, r) ⊆ S_C(G)`,
+if some `δ > 0` gives `‖f(ξ) − Kξ‖ ≤ (r − δ)‖ξ‖` for all `ξ`, then `(A, B, C, D, f)` is globally
+exponentially stable. -/
+theorem BoundedRealLemma.isGloballyExponentiallyStable_of_minimal (hBRL : BoundedRealLemma)
+    {S : LinearSystem 𝕜 m n p} (hC : S.Controllable) (hO : S.Observable)
+    {K : Matrix (Fin m) (Fin p) 𝕜} {r : ℝ} (hr : 0 < r)
+    (hball : Metric.ball (K.map (toComplex 𝕜)) r ⊆ S.stabilizingFeedback)
+    {f : EuclideanSpace 𝕜 (Fin p) → EuclideanSpace 𝕜 (Fin m)}
+    (hf : ∃ δ : ℝ, 0 < δ ∧ ∀ ξ, ‖f ξ - toEuclideanLin K ξ‖ ≤ (r - δ) * ‖ξ‖) :
+    S.IsGloballyExponentiallyStable f := by
+  have hcert := hBRL.certificate_of_minimal S hC hO K hr hball
+  -- `A_K = A + (BK(I − DK)⁻¹)C` is Schur stable, so `(A, B, C, D)` is detectable.
+  have hD : S.Detectable :=
+    LinearSystem.detectable_iff.mpr ⟨S.B * K * (1 - S.D * K)⁻¹, hcert.schurStable⟩
+  exact proposition421c S K r f hr hD hcert hf
 
 /-- Proposition 5.3.5, for controllable and observable systems (Finding F2): if
 `B_C(K, r) ⊆ S_C(G)` and some `α ∈ K∞` gives `‖f(ξ) − Kξ‖ ≤ r‖ξ‖ − α(‖ξ‖)` for all `ξ`, then

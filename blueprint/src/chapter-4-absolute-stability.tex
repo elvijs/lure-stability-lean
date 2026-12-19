@@ -239,16 +239,24 @@
 \begin{proposition}[p.~51]
   \label{prop:4.2.9}
   \uses{def:4.1.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_minimal,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_minimal,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_minimal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
   $r > 0$. Then (a), (b) and (c) of Proposition~\ref{prop:4.2.1} hold, without the
-  assumption on the unit circle.
+  assumption on the unit circle. Part (b) assumes $p \ge 1$, as Proposition~\ref{prop:4.2.1}
+  does.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.9, lem:2.3.1, lem:3.1.4, lem:3.2.3, lem:3.2.7, lem:2.4.2}
+  \uses{lem:3.2.9, prop:4.2.1-certificate}
+  \leanok
   Thesis p.~51: the proof of Proposition~\ref{prop:4.2.1} with Lemma~\ref{lem:3.2.9} in
-  place of Lemma~\ref{lem:3.2.8}.
+  place of Lemma~\ref{lem:3.2.8}. In Lean, Lemma~\ref{lem:3.2.9} gives the certificate, and
+  Proposition~\ref{prop:4.2.1-certificate} the three parts. Part (c) also needs detectability,
+  which the certificate gives: $A_K = A + BK(I - DK)^{-1}C$ is Schur stable.
 \end{proof}
 
 \section{``Standard'' version of the circle criterion}
