@@ -574,3 +574,61 @@
   $\abs{(f(\xi) - k\xi)\xi} \le r\xi^2 - \abs{\xi}\alpha(\abs{\xi})
   = (r\abs{\xi} - \alpha(\abs{\xi}))\abs{\xi}$; divide by $\abs{\xi}$.
 \end{proof}
+
+\begin{lemma}[Part of Lemma~3.2.2 for controllable and observable systems]
+  \label{lem:schur-stable-of-minimal}
+  \uses{def:2.1.1, def:2.2.2, def:schur-stable}
+  \lean{LureStability.BoundedRealLemma.schurStable_of_minimal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G \in \Hinf$. Then $A$ is Schur stable.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.6}
+  \leanok
+  Lemma~\ref{lem:2.2.6} in its general form, with $\rho := 1/(\Hnorm{G} + 1)$, applied over
+  $\C$, gives $P \ge 0$ with $V(A\xi) - V(\xi) \le -\rho^2\norm{C\xi}^2$. If $Av = zv$ with
+  $v \ne 0$ and $\abs{z} \ge 1$, then $(\abs{z}^2 - 1)V(v) \le -\rho^2\norm{Cv}^2$, so
+  $Cv = 0$. Then $CA^kv = z^kCv = 0$ for all $k$, against observability.
+\end{proof}
+
+\begin{lemma}[The system in the proof of Proposition~4.3.2]
+  \label{lem:circle-system}
+  \uses{def:2.1.1, def:2.2.7, def:3.1.1, def:3.2.1, def:loop-shift}
+  \lean{LureStability.BoundedRealLemma.ball_subset_stabilizingFeedback_of_isPositiveReal,
+    LureStability.LinearSystem.loopShift_mapOutput_neg_mul_sharp,
+    LureStability.LinearSystem.neg_mul_sharp_mem_admissibleFeedback,
+    LureStability.LinearSystem.isPositiveReal_mul_loopShift_of_isPositiveReal,
+    LureStability.LinearSystem.isUnit_det_one_add_mul_D_of_isPositiveReal,
+    LureStability.LinearSystem.hInfNorm_mul_loopShift_neg_le_one,
+    LureStability.norm_mul_inv_one_add_le_one, LureStability.map_mem_admissibleFeedback,
+    LureStability.LinearSystem.Observable.mapOutput,
+    LureStability.LinearSystem.Controllable.mapOutput,
+    LureStability.LinearSystem.complexify_mapOutput}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
+  function $G$. Let $K_1 \in \AC(D)$, let $K_1 - K_2 = 2L$ with $L$ injective, and let
+  $(I - K_2G)(I - K_1G)^{-1}$ be positive real. Then $K := K_1 - L \in \AC(D)$, the system
+  $T := (A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1})$ is controllable and observable,
+  $\BC(-LL^\sharp, 1) \subseteq \SC(T)$, and $T$ loop-shifted by $-LL^\sharp$ is
+  $(A_K, B_K, LC_K, LD_K)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:2.2.10, lem:3.1.4, lem:3.1.5, lem:3.2.7, lem:4.3.1, lem:schur-stable-of-minimal}
+  \leanok
+  Loop shifting preserves controllability and observability, and observability passes from
+  $(A_{K_1}, C_{K_1})$ to $(A_{K_1}, LC_{K_1})$ because $L$ is injective. Away from finitely
+  many points, $(I - K_2G)(I - K_1G)^{-1} = I + 2LG^{K_1}$ by Lemma~\ref{lem:3.1.4}, so
+  $I + 2LG^{K_1}$ is positive real, as in the proof of Corollary~3.2.11. At infinity
+  $I + 2LD^{K_1}$ has positive semi-definite Hermitian part, so by Lemma~\ref{lem:2.2.10} for
+  a single matrix $I + LD^{K_1}$ is invertible: $-L \in \AC(D^{K_1})$, so $K \in \AC(D)$ by
+  Lemma~\ref{lem:3.1.5}, and $-LL^\sharp \in \AC(LD^{K_1})$, as
+  $\det(I + LD^{K_1}LL^\sharp) = \det(I + D^{K_1}L)$. If $T$ shifted by $-LL^\sharp$ has input
+  $w$ and output $\eta$, then $\eta = Ly$ for the output $y$ of $(A, B, C, D)$ with input
+  $w + Ky$, which gives the loop-shifted system. With $N := LG^{K_1}$,
+  $LG^K = N(I + N)^{-1}$, and Lemma~\ref{lem:2.2.10} for $I + 2N$ gives
+  $\norm{N(I + N)^{-1}} \le 1$, so $\Hnorm{LG^K} \le 1$. Then $A_K$ is Schur stable by
+  Lemma~\ref{lem:schur-stable-of-minimal}, and Lemma~\ref{lem:3.2.7} gives the ball condition.
+\end{proof}

@@ -223,8 +223,8 @@ namespace LinearSystem
 
 /-- The system `(A, B, XC, Y + XD)`, whose transfer function is `z ↦ Y + XG(z)`. -/
 @[simps]
-noncomputable def mapOutput (T : LinearSystem ℂ m n p) {q : ℕ} (X : Matrix (Fin q) (Fin p) ℂ)
-    (Y : Matrix (Fin q) (Fin m) ℂ) : LinearSystem ℂ m n q where
+noncomputable def mapOutput (T : LinearSystem 𝕜 m n p) {q : ℕ} (X : Matrix (Fin q) (Fin p) 𝕜)
+    (Y : Matrix (Fin q) (Fin m) 𝕜) : LinearSystem 𝕜 m n q where
   A := T.A
   B := T.B
   C := X * T.C
