@@ -149,11 +149,12 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12. | done |
 | 5.2 | Proposition 4.2.9. | done |
 | 5.3 | Proposition 5.4.1; Corollary 5.4.2, with the correction from Finding F20; Corollary 5.4.3, with the corrections from Finding F18. | done |
-| 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
+| 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5. | done |
 | 5.5 | Corollary 5.3.4, with the corrections from Finding F18. | done |
 | 5.6 | Proposition 4.3.2, part 1: the system (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}) of its proof and B_C(−LL♯, 1) ⊆ S_C(LG^{K₁}), with the correction from Finding F19. | done |
 | 5.7 | Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | done |
 | 5.8 | Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3; its key step (5.5.6) needs δ > 0 (Finding F21). | done |
+| 5.9 | Lemmas 3.2.18–3.2.19. | todo |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
@@ -173,7 +174,7 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 
 **F4. Typo in the proof of Theorem 5.3.1.** In (5.3.8) the left-hand side should read α₁(a s₁ + s₂), not α(a s₁ + s₂).
 
-**F5. Stability radius results.** Definition 3.2.14 defines r_C(A; B, C) only when σ(A) ⊆ D, but Proposition 3.2.15 and Corollaries 3.2.16–3.2.17 do not assume it. For Proposition 3.2.15 and Corollary 3.2.17 the assumption is clearly intended. Corollary 3.2.16 (c) concerns A_K, and (a) or (b) makes A_K stable only for stabilisable and detectable systems: for A = 2, B = 0 and C = 0, (a) and (b) hold for every K and r, but σ(A_K) = {2}. Corollary 3.2.17 also leaves the centre K of the ball B_C(K, r) unbound; with K = 0 it follows from Proposition 3.2.15 and Lemma 3.2.7. Resolution: assume σ(A) ⊆ D in Proposition 3.2.15 and Corollary 3.2.17, assume (A, B, C, 0) stabilisable and detectable in Corollary 3.2.16, and centre the ball in Corollary 3.2.17 at 0.
+**F5. Stability radius results.** Definition 3.2.14 defines r_C(A; B, C) only when σ(A) ⊆ D, but Proposition 3.2.15 and Corollaries 3.2.16–3.2.17 do not assume it. For Proposition 3.2.15 and Corollary 3.2.17 the assumption is clearly intended. Corollary 3.2.16 (c) concerns A_K, and (a) or (b) makes A_K stable only for stabilisable and detectable systems: for A = 2, B = 0 and C = 0, (a) and (b) hold for every K and r, but σ(A_K) = {2}. Corollary 3.2.17 also leaves the centre K of the ball B_C(K, r) unbound; with K = 0 it follows from Proposition 3.2.15 and Lemma 3.2.7. Resolution: Lean defines r_C for every A, as 0 when A is not Schur stable. Proposition 3.2.15 assumes σ(A) ⊆ D. Corollary 3.2.16 assumes (A, B, C, 0) stabilisable and detectable. Corollary 3.2.17 centres the ball at 0, and with Lean's r_C needs no assumption on σ(A).
 
 **F6. Positive real lemma over ℂ.** Lemma 2.2.8 is stated for real systems, as in its source [28]. The proof of Lemma 2.2.9 also uses it for F = ℂ. The proof of Lemma 3.2.13 applies it to (A_N, B_N, 2λC_N, I + 2λD_N), which is complex because λ ∈ ℂ, although Lemma 3.2.13 assumes a real system. Resolution: state `PositiveRealLemma` over ℂ. This assumes more than the cited source. The real case of Lemma 2.2.9 then follows as in Finding F3.
 

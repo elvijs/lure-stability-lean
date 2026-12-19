@@ -390,25 +390,41 @@
 \begin{definition}[Complex structured stability radius; p.~39]
   \label{def:3.2.14}
   \uses{def:2.1.1, def:schur-stable}
+  \lean{LureStability.stabilityRadius, LureStability.stabilityRadius_eq_zero_of_not_schurStable}
+  \leanok
   For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with $\sigma(A) \subseteq \Disc$,
   $\rC(A; B, C) := \inf\{\norm{M} : M \in \C^{m \times p},\ \sigma(A + BMC) \not\subseteq \Disc\}$.
+  Lean defines $\rC$ for every $A$, with values in $[0, \infty]$. It is $0$ when $A$ is not Schur
+  stable, as $M = 0$ destabilises.
 \end{definition}
 
 \begin{proposition}[p.~40]
   \label{prop:3.2.15}
   \uses{def:3.2.14, def:2.2.2}
+  \lean{LureStability.LinearSystem.stabilityRadius_eq_inv_hInfNorm}
+  \leanok
   Let $(A, B, C, 0) \in \Sys(m, n, p; \C)$ have transfer function $G$. Then
   $\rC(A; B, C) = \Hnorm{G}^{-1}$. (Definition~\ref{def:3.2.14} requires
-  $\sigma(A) \subseteq \Disc$; Finding~F5.)
+  $\sigma(A) \subseteq \Disc$; Finding~F5.) Lean states it over $\F$, with $\Hnorm{G}^{-1}$ in
+  $[0, \infty]$.
 \end{proposition}
 
 \begin{proof}
-  Cited: Hinrichsen and Pritchard~[27, Proposition~2.1]. The plan proves it in Stage~5.4.
+  \uses{lem:3.2.7, lem:radius-ball}
+  \leanok
+  Cited: Hinrichsen and Pritchard~[27, Proposition~2.1]. In Lean: for $r > 0$,
+  Lemma~\ref{lem:radius-ball} and Lemma~\ref{lem:3.2.7} with $K = 0$ give
+  $r \le \rC(A; B, C) \iff \BC(0, r) \subseteq \SC(G) \iff \Hnorm{G} \le 1/r$, as
+  $0 \in \SC(G)$ when $\sigma(A) \subseteq \Disc$. The proof of Lemma~\ref{lem:3.2.7} contains
+  the usual argument: if $\norm{G(z)} > 1/r$ at some $\abs{z} > 1$, a rank-one $M$ with
+  $\norm{M} < r$ puts $z$ in $\sigma(A + BMC)$.
 \end{proof}
 
 \begin{corollary}[p.~40]
   \label{cor:3.2.16}
   \uses{def:3.2.1, def:3.2.14}
+  \lean{LureStability.BoundedRealLemma.stabilityRadius_tfae}
+  \leanok
   Let $(A, B, C, 0) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \F^{m \times p}$. The following are equivalent:
   (a) $\BC(K, r) \subseteq \SC(G)$;
@@ -419,25 +435,34 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:3.2.7, prop:3.2.15, lem:3.1.4, lem:3.2.2}
-  The thesis gives no proof: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}, and
-  (b)$\Leftrightarrow$(c) is Proposition~\ref{prop:3.2.15} for the loop-shifted system,
-  whose transfer function is $G^K$ and whose state matrix is stable by
-  Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}.
+  \uses{lem:3.2.7, cor:3.2.6, lem:3.1.4, lem:3.2.2, lem:radius-ball}
+  \leanok
+  The thesis gives no proof. In Lean: (a)$\Leftrightarrow$(c) by Corollary~\ref{cor:3.2.6},
+  which turns (a) into $\BC(0, r) \subseteq \SC(G^K)$, and Lemma~\ref{lem:radius-ball} for the
+  loop-shifted system $(A_K, B_K, C_K, 0)$. (a)$\Rightarrow$(b) is Lemma~\ref{lem:3.2.7}. For
+  (b)$\Rightarrow$(a), $(A_K, B_K, C_K, 0)$ is stabilizable and detectable by
+  Lemma~\ref{lem:3.1.4}, so Lemma~\ref{lem:3.2.2} makes $A_K$ Schur stable, and
+  Lemma~\ref{lem:3.2.7} applies. In Lean $K$ ranges over $\C^{m \times p}$ and the bounded real
+  lemma is a named hypothesis, for Lemma~\ref{lem:3.2.2}.
 \end{proof}
 
 \begin{corollary}[p.~40]
   \label{cor:3.2.17}
   \uses{def:3.2.1, def:3.2.14}
+  \lean{LureStability.LinearSystem.stabilityRadius_eq_iSup}
+  \leanok
   For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with transfer function $G$,
   $\rC(A; B, C) = \sup\{r \ge 0 : \BC(0, r) \subseteq \SC(G)\}$. The thesis writes
-  $\BC(K, r)$ with $K$ unbound, and $\rC$ needs $\sigma(A) \subseteq \Disc$ (Finding~F5).
+  $\BC(K, r)$ with $K$ unbound, and $\rC$ needs $\sigma(A) \subseteq \Disc$ (Finding~F5). With
+  Lean's $\rC$ no assumption on $\sigma(A)$ is needed: both sides are $0$ when $A$ is not Schur
+  stable.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:3.2.15, lem:3.2.7}
-  The thesis gives no proof: Proposition~\ref{prop:3.2.15} and Lemma~\ref{lem:3.2.7} with
-  $K = 0$.
+  \uses{lem:radius-ball}
+  \leanok
+  The thesis gives no proof. By Lemma~\ref{lem:radius-ball}, the $r \ge 0$ with
+  $\BC(0, r) \subseteq \SC(G)$ are those with $r \le \rC(A; B, C)$.
 \end{proof}
 
 \begin{lemma}[p.~40; also Appendix~A.1, p.~202]
