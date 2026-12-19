@@ -304,12 +304,13 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, prop:4.2.9, lem:4.3.1}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, prop:4.2.9, lem:4.3.1, lem:circle-system}
   Thesis pp.~53--55: write the sector condition with $K$ and $L$; Lemma~\ref{lem:2.2.10}
   and Proposition~\ref{prop:3.2.12} give $\BC(-LL^\sharp, 1) \subseteq \SC(LG^{K_1})$;
   loop-shift by $K_1$ (Lemma~\ref{lem:3.1.4}) and apply Proposition~\ref{prop:4.2.9} to
   $(A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1}, g)$ with Lemma~\ref{lem:4.3.1}. The thesis checks
   that this system is stabilizable and detectable, but Proposition~\ref{prop:4.2.9} needs
   it controllable and observable; that holds by the same Hautus argument, since $L$ is
-  injective.
+  injective (Finding~F19). Lemma~\ref{lem:circle-system} collects what the application of
+  Proposition~\ref{prop:4.2.9} needs.
 \end{proof}
