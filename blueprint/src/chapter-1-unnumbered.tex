@@ -659,3 +659,23 @@
   The identity is $\operatorname{Re}\ip{u - v}{u + v} = \norm{u}^2 - \norm{v}^2$ with
   $u := w - K_1\zeta + L\zeta$ and $v := L\zeta$.
 \end{proof}
+
+\begin{lemma}[The change of variables in the proof of Proposition~5.4.1]
+  \label{lem:circle-transfer-iss}
+  \uses{def:5.2.1, def:5.2.2, def:loop-shift, lem:4.3.1}
+  \lean{LureStability.LinearSystem.mem_disturbedBehaviour_mapOutput,
+    LureStability.LinearSystem.isISS_of_mapOutput, LureStability.mul_comm_fin_one}
+  \leanok
+  Let $K_1 \in \AC(D)$, let $L$ be injective, and let $g(\eta) := f(L^\sharp\eta) - K_1L^\sharp\eta$.
+  If $(d, x, y)$ is a trajectory of $(A, B, C, D, f)$ with disturbance $d$, then $(d, x, Ly)$ is
+  one of $(A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1}, g)$. So if the latter Lur'e system is ISS, then
+  so is $(A, B, C, D, f)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4}
+  \leanok
+  As for Lemma~\ref{lem:circle-transfer}, with input $f(y) + d$: by Lemma~\ref{lem:3.1.4},
+  $(f(y) - K_1y + d, x, y)$ is a trajectory of $(A_{K_1}, B_{K_1}, C_{K_1}, D_{K_1})$, and
+  $g(Ly) = f(y) - K_1y$. The two systems have the same states and disturbances.
+\end{proof}

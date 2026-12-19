@@ -422,6 +422,8 @@
 \begin{proposition}[p.~76]
   \label{prop:5.4.1}
   \uses{def:5.2.2, def:2.2.7, def:3.1.1}
+  \lean{LureStability.BoundedRealLemma.isISS_of_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
   $(I - K_2G)(I - K_1G)^{-1}$ positive real. If there is $\alpha \in \Kinf$ with
@@ -430,41 +432,63 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:5.1.14, prop:5.3.5}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:5.1.14, prop:5.3.5, lem:circle-system,
+    lem:circle-transfer, lem:circle-transfer-iss}
+  \leanok
   Thesis pp.~76--78: the transformation of the proof of Proposition~\ref{prop:4.3.2}
   (Lemmas~\ref{lem:2.2.10} and~\ref{lem:3.1.4}, Proposition~\ref{prop:3.2.12}), then
-  Lemma~\ref{lem:5.1.14} and Proposition~\ref{prop:5.3.5} for the transformed system.
+  Lemma~\ref{lem:5.1.14} and Proposition~\ref{prop:5.3.5} for the transformed system. In
+  Lean, Lemma~\ref{lem:circle-system} gives the ball condition for the transformed system and
+  Lemma~\ref{lem:circle-transfer-iss} the passage back. As in Proposition~\ref{prop:4.3.2},
+  the thesis checks that the transformed system is stabilizable and detectable, but
+  Proposition~\ref{prop:5.3.5} needs it controllable and observable, which it is
+  (Finding~F19).
 \end{proof}
 
 \begin{corollary}[p.~78]
   \label{cor:5.4.2}
   \uses{def:5.2.2, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.isISS_of_isPositiveReal_one_sub}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $K_2 \in \F^{m \times p}$ (the thesis writes $K$) with $I - K_2G$
   positive real. If there is $\alpha \in \Kinf$ with
   $\operatorname{Re}\ip{f(\xi)}{f(\xi) - K_2\xi} \le -\norm{\xi}\alpha(\norm{\xi})$ for all
-  $\xi$, then $(A, B, C, D, f)$ is ISS.
+  $\xi$, then $(A, B, C, D, f)$ is ISS. The thesis introduces $K$ but uses $K_2$
+  (Finding~F20); Lean names it $K$.
 \end{corollary}
 
 \begin{proof}
   \uses{prop:5.4.1}
+  \leanok
   Proposition~\ref{prop:5.4.1} with $K_1 = 0$.
 \end{proof}
 
 \begin{corollary}[p.~78]
   \label{cor:5.4.3}
   \uses{def:5.2.2, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.isISS_of_sector_of_minimal}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be controllable and observable with transfer
   function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
-  real. If there is $\alpha \in \Kinf$ with
-  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
-  all $\xi \in \R$, then the Lur'e system is ISS.
+  real. If $f(0) = 0$ and there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \abs{\xi}\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \abs{\xi}\alpha(\abs{\xi})$
+  for all $\xi \in \R$, then the Lur'e system is ISS.
+
+  As in Corollary~\ref{cor:5.3.4}, the thesis writes $\xi\alpha(\abs{\xi})$ in place of
+  $\abs{\xi}\alpha(\abs{\xi})$ and does not assume $f(0) = 0$. The counterexamples of
+  Finding~F18 are controllable and observable, so this corollary needs both changes too.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:5.4.1}
-  Thesis pp.~78--79: rewrite the sector condition as in Corollary~\ref{cor:5.3.4} and apply
-  Proposition~\ref{prop:5.4.1}.
+  \uses{prop:5.4.1, lem:sector-norm}
+  \leanok
+  Thesis pp.~78--79: rewrite the sector condition as in Corollary~\ref{cor:5.3.4}
+  (Lemma~\ref{lem:sector-norm}) and apply Proposition~\ref{prop:5.4.1}. With
+  $k := \frac12(k_1 + k_2)$ and $r := \frac12(k_2 - k_1)$,
+  $\operatorname{Re}\ip{f(\xi) - k_1\xi}{f(\xi) - k_2\xi} = \abs{f(\xi) - k\xi}^2 - r^2\abs{\xi}^2
+  \le -2r\abs{\xi}\alpha(\abs{\xi}) + \alpha(\abs{\xi})^2 \le -r\abs{\xi}\alpha(\abs{\xi})$, as
+  $\alpha(\abs{\xi}) \le r\abs{\xi}$.
 \end{proof}
 
 \section{Exponential ISS}
