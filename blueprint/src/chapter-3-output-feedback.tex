@@ -291,48 +291,80 @@
 \begin{lemma}[p.~38]
   \label{lem:3.2.10}
   \uses{def:2.2.7, def:loop-shift}
+  \lean{LureStability.LinearSystem.hInfNorm_le_iff_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
   $\lambda \in \C \setminus \{0\}$ with $\lambda I \in \AC(D)$. Then
   $\Hnorm{G} \le 1/\abs{\lambda}$ if and only if $I + 2\lambda G^{\lambda I}$ is positive
-  real.
+  real. Lean states this for complex systems; for $\F = \R$ apply it to the complexified system.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.10}
+  \uses{lem:2.2.10, cor:3.2.11}
+  \leanok
   Thesis p.~38: apply Lemma~\ref{lem:2.2.10} to
-  $F := (I + \lambda G)(I - \lambda G)^{-1} = I + 2\lambda G^{\lambda I}$.
+  $F := (I + \lambda G)(I - \lambda G)^{-1} = I + 2\lambda G^{\lambda I}$. Lean derives it from
+  Corollary~\ref{cor:3.2.11} with $K := \lambda I$, since
+  $\Hnorm{\lambda G} = \abs{\lambda}\,\Hnorm{G}$.
 \end{proof}
 
 \begin{corollary}[p.~38]
   \label{cor:3.2.11}
   \uses{def:2.2.7, def:loop-shift}
+  \lean{LureStability.LinearSystem.hInfNorm_mul_le_one_iff_isPositiveReal,
+    LureStability.cayley_one_add_two_smul, LureStability.LinearSystem.mapOutput,
+    LureStability.LinearSystem.transferFunction_mapOutput,
+    LureStability.LinearSystem.transferFunction_of_finite,
+    LureStability.isClosed_setOf_posSemidef_conjTranspose_add}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$ be square. Then $\Hnorm{KG} \le 1$ if and only if $I + 2KG^K$ is
-  positive real.
+  positive real. Lean states this for complex systems, as Lemma~\ref{lem:3.2.10}.
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:2.2.10}
+  \uses{lem:2.2.10, lem:3.1.3, lem:3.1.4}
+  \leanok
   The thesis gives no proof (``the same technique''): apply Lemma~\ref{lem:2.2.10} to
-  $(I + KG)(I - KG)^{-1} = I + 2KG^K$.
+  $(I + KG)(I - KG)^{-1} = I + 2KG^K$. In Lean: let $z \in \Ext$ be outside the finite set
+  $\sigma(A) \cup \sigma(A_K)$. By Lemmas~\ref{lem:3.1.3} and~\ref{lem:3.1.4},
+  $KG^K(z) = N(I - N)^{-1}$ with $N := KG(z)$. The Cayley transform of
+  $I + 2N(I - N)^{-1}$ is $-N$, so by Lemma~\ref{lem:2.2.10} for a single matrix,
+  $\norm{KG(z)} \le 1$ exactly when $I + 2KG^K(z)$ has positive semi-definite Hermitian part.
+  Both are closed conditions on the transfer function of a system: $KG$ is that of
+  $(A, B, KC, KD)$, and $I + 2KG^K$ that of $(A_K, B_K, 2KC_K, I + 2KD_K)$. A closed condition
+  that holds on $\Ext$ outside a finite set holds on all of $\Ext$. Where $zI - A$ is invertible
+  the transfer function is continuous at $z$; elsewhere Lean's value is $D$, its limit at
+  infinity.
 \end{proof}
 
 \begin{proposition}[p.~38]
   \label{prop:3.2.12}
   \uses{def:3.2.1, def:2.2.7}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_tfae,
+    LureStability.exists_norm_eq_smul_one_mem_admissibleFeedback}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$, let $r > 0$ and
   $K \in \F^{m \times m}$. The following are equivalent:
   (a) $\BC(K, r) \subseteq \SC(G)$;
   (b) $\Hnorm{G^K} \le 1/r$;
   (c) there is $\lambda \in \C$ with $\abs{\lambda} = r$, $\lambda I + K \in \AC(D)$ and
   $I + 2\lambda G^{\lambda I + K}$ positive real.
+  In Lean, $K$ is complex (Finding~F1), and (b) and (c) also ask $K \in \SC(G)$, as in
+  Lemma~\ref{lem:3.2.7}: Lean's $\SC(G)$ asks $A_K$ to be Schur stable, which the transfer
+  function does not see.
 \end{proposition}
 
 \begin{proof}
   \uses{lem:3.2.7, lem:3.2.10, lem:3.1.5}
+  \leanok
   Thesis p.~39: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}; (a)$\Leftrightarrow$(c)
   by Lemmas~\ref{lem:3.2.10} and~\ref{lem:3.1.5}, choosing $\lambda$ off the finitely many
-  zeros of $\det(I - \lambda D^K)$.
+  zeros of $\det(I - \lambda D^K)$. In Lean, (b)$\Leftrightarrow$(c) applies
+  Lemma~\ref{lem:3.2.10} to the loop-shifted system $(A_K, B_K, C_K, D_K)$. For
+  (b)$\Rightarrow$(c), $\det(I - \lambda D^K) = 0$ with $\lambda \ne 0$ makes $1/\lambda$ an
+  eigenvalue of $D^K$. The circle $\abs{\lambda} = r$ is infinite, so it contains a $\lambda$ that
+  avoids these finitely many points.
 \end{proof}
 
 \begin{lemma}[p.~39; proof in Appendix~A.1, p.~201]

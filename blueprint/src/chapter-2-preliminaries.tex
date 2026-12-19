@@ -174,10 +174,16 @@
 \begin{definition}[Positive real; p.~25]
   \label{def:2.2.7}
   \uses{def:2.1.1}
+  \lean{LureStability.IsPositiveReal, LureStability.IsStrictlyPositiveReal,
+    LureStability.IsStronglyPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$. Then $G$ is positive
   real if $G(z)^* + G(z) \ge 0$ for every $z \in \Ext$ that is not a pole of $G$; strictly
   positive real if $z \mapsto G(\rho z)$ is positive real for some $\rho > 1$; and strongly
-  positive real if it is strictly positive real and $D^* + D > 0$.
+  positive real if it is strictly positive real and $D^* + D > 0$. Lean's $G(z)$ is defined for
+  every $z$, and is $D$ at an eigenvalue of $A$; Lean asks $G(z)^* + G(z) \ge 0$ at every
+  $z \in \Ext$. For a transfer function the two readings agree: the condition is closed, it holds
+  away from the finitely many eigenvalues of $A$, and $D$ is the limit of $G$ at infinity.
 \end{definition}
 
 \begin{lemma}[Positive real lemma; p.~25]
@@ -219,13 +225,25 @@
 \begin{lemma}[p.~25]
   \label{lem:2.2.10}
   \uses{def:2.2.7, def:2.2.2}
+  \lean{LureStability.isPositiveReal_iff, LureStability.posSemidef_conjTranspose_add_iff_cayley,
+    LureStability.posSemidef_conjTranspose_add_iff,
+    LureStability.norm_one_add_sq_sub_norm_one_sub_sq,
+    LureStability.exists_ne_zero_toEuclideanLin_eq_zero}
+  \leanok
   Let $G \in \F(z)^{m \times m}$. Then $G$ is positive real if and only if $I + G$ is
-  invertible and $\Hnorm{(I - G)(I + G)^{-1}} \le 1$.
+  invertible and $\Hnorm{(I - G)(I + G)^{-1}} \le 1$. Lean reads ``$I + G$ is invertible''
+  pointwise: $I + G(z)$ is invertible for every $z \in \Ext$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis p.~26: a direct computation with the Cayley transform
-  $F := (I - G)(I + G)^{-1}$, for which $G = (I - F)(I + F)^{-1}$.
+  $F := (I - G)(I + G)^{-1}$, for which $G = (I - F)(I + F)^{-1}$. Lean proves it for a single
+  matrix $M$ and applies that at each $z \in \Ext$. Since
+  $\norm{(I + M)x}^2 - \norm{(I - M)x}^2 = 4\Re\langle Mx, x\rangle$, the condition
+  $M^* + M \ge 0$ makes $I + M$ injective and gives $\norm{(I - M)x} \le \norm{(I + M)x}$, so
+  $\norm{(I - M)(I + M)^{-1}} \le 1$. Conversely that bound gives
+  $\Re\langle Mx, x\rangle \ge 0$ for all $x$.
 \end{proof}
 
 \section{Output injection}
