@@ -106,17 +106,17 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 2.3 | Lemmas 5.1.7–5.1.9. | done |
 | 2.4 | Definition 5.1.10; Lemmas 5.1.11–5.1.12. | done |
 | 2.5 | Lemma 4.3.1; Lemmas 5.1.13–5.1.14. | done |
-| 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | todo |
+| 2.6 | Definitions 5.2.2–5.2.3; Proposition 5.2.4. | done |
 
 ### Phase 3: Main results from the certificate
 
 | Stage | Content | Status |
 |---|---|---|
-| 3.1 | Definition 4.1.2; statements of Proposition 4.2.1 and Theorem 5.3.1 as `Prop`-valued definitions, with the certificate in place of the ball condition. | todo |
-| 3.2 | Proposition 4.2.1 (a). | todo |
-| 3.3 | Proposition 4.2.1 (b). | todo |
-| 3.4 | Proposition 4.2.1 (c). | todo |
-| 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | todo |
+| 3.1 | Definition 4.1.2; statements of Proposition 4.2.1 and Theorem 5.3.1 as `Prop`-valued definitions, with the certificate in place of the ball condition. | done |
+| 3.2 | Proposition 4.2.1 (a). | done |
+| 3.3 | Proposition 4.2.1 (b). | done |
+| 3.4 | Proposition 4.2.1 (c). | done |
+| 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | done |
 | 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | todo |
 | 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | todo |
 | 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
@@ -174,6 +174,8 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F10. Proof of Proposition 5.1.15.** With f(s) := s ∧ f̃(s), s² f(s²) = s⁴ ∧ sα(s), not s³ ∧ sα(s), so η should be s ↦ s⁴ ∧ sα(s). In the closing chain of inequalities the first, ∫f ≥ ∫f̃, is reversed, since f ≤ f̃, and the last needs the lower limit (α⁻¹(1))² instead of α⁻¹(1). The conclusion stands: f = f̃ on [c₁, ∞), and f̃(s) ≥ s^{−1/2} for s ≥ (α⁻¹(1))². The statement is unaffected.
 
 **F11. Typo in the proof of Lemma 2.3.1.** The proof takes H ∈ F^{n×m}; for A + HC to be defined, H ∈ F^{n×p}.
+
+**F12. Proof of Proposition 4.2.1 (c).** Global exponential stability bounds ‖y(t)‖ as well as ‖x(t)‖, but the proof bounds only ‖x(t)‖. The missing bound follows from the proof's own estimate V(x(t + 1)) − V(x(t)) ≤ −δ²‖y(t)‖². That estimate needs δ ≤ r, which the thesis uses silently; replacing δ by min(δ, r) keeps (4.2.3). Two displays also drop squares: (4.2.4) should end in −r²‖y(t)‖², and the first display of the proof of (c) should read (r − δ)²‖y(t)‖² − r²‖y(t)‖². Resolution: Stage 3.4 proves (c) as stated, with the bound on ‖y(t)‖ included.
 
 ## Workflow
 
