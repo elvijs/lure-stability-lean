@@ -632,3 +632,30 @@
   $\norm{N(I + N)^{-1}} \le 1$, so $\Hnorm{LG^K} \le 1$. Then $A_K$ is Schur stable by
   Lemma~\ref{lem:schur-stable-of-minimal}, and Lemma~\ref{lem:3.2.7} gives the ball condition.
 \end{proof}
+
+\begin{lemma}[The change of variables in the proof of Proposition~4.3.2]
+  \label{lem:circle-transfer}
+  \uses{def:4.1.1, def:4.1.2, def:loop-shift, lem:4.3.1}
+  \lean{LureStability.LinearSystem.mem_lureBehaviour_mapOutput,
+    LureStability.LinearSystem.isGloballyStable_of_mapOutput,
+    LureStability.LinearSystem.isGloballyAsymptoticallyStable_of_mapOutput,
+    LureStability.LinearSystem.isGloballyExponentiallyStable_of_mapOutput,
+    LureStability.norm_sq_sub_add_eq, LureStability.re_inner_add_sub_eq_norm_sq_sub}
+  \leanok
+  Let $K_1 \in \AC(D)$, let $L$ be injective, and let $g(\eta) := f(L^\sharp\eta) - K_1L^\sharp\eta$.
+  If $(x, y)$ is a trajectory of $(A, B, C, D, f)$, then $(x, Ly)$ is one of
+  $(A_{K_1}, B_{K_1}, LC_{K_1}, LD_{K_1}, g)$. So if the latter Lur'e system is globally stable,
+  globally asymptotically stable or globally exponentially stable, then so is
+  $(A, B, C, D, f)$. Moreover, for $K_1 - K_2 = 2L$,
+  $\norm{w - K_1\zeta + L\zeta}^2 = \operatorname{Re}\ip{w - K_1\zeta}{w - K_2\zeta} + \norm{L\zeta}^2$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:3.1.4}
+  \leanok
+  By Lemma~\ref{lem:3.1.4}, $(f(y) - K_1y, x, y)$ is a trajectory of
+  $(A_{K_1}, B_{K_1}, C_{K_1}, D_{K_1})$, and $g(Ly) = f(y) - K_1y$ since $L^\sharp L = I$.
+  The bounds pass back through $y = L^\sharp(Ly)$, with $\norm{y} \le \norm{L^\sharp}\norm{Ly}$.
+  The identity is $\operatorname{Re}\ip{u - v}{u + v} = \norm{u}^2 - \norm{v}^2$ with
+  $u := w - K_1\zeta + L\zeta$ and $v := L\zeta$.
+\end{proof}

@@ -152,7 +152,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
 | 5.5 | Corollary 5.3.4, with the corrections from Finding F18. | done |
 | 5.6 | Proposition 4.3.2, part 1: the system (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}) of its proof and B_C(−LL♯, 1) ⊆ S_C(LG^{K₁}), with the correction from Finding F19. | done |
-| 5.7 | Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
+| 5.7 | Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | done |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 

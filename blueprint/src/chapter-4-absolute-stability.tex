@@ -286,6 +286,10 @@
 \begin{proposition}[``Standard'' version of the circle criterion; p.~52]
   \label{prop:4.3.2}
   \uses{def:4.1.2, def:2.2.7, def:loop-shift}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_isPositiveReal,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_isPositiveReal,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
   $(I - K_2G)(I - K_1G)^{-1}$ positive real, and with $K := \frac12(K_1 + K_2)$ and
@@ -301,10 +305,14 @@
     \item[(c)] If $\operatorname{Re}\ip{f(\xi) - K_1\xi}{f(\xi) - K_2\xi} \le -\delta\norm{\xi}^2$
       for some $\delta > 0$, then it is globally exponentially stable.
   \end{enumerate}
+  In Lean, (b) also assumes $p \ge 1$, as Proposition~\ref{prop:4.2.1} does, and (c) does not
+  assume $\norm{LD^K} < 1$, which Proposition~\ref{prop:4.2.9}~(c) does not need.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, prop:4.2.9, lem:4.3.1, lem:circle-system}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, prop:4.2.9, lem:4.3.1, lem:circle-system,
+    lem:circle-transfer}
+  \leanok
   Thesis pp.~53--55: write the sector condition with $K$ and $L$; Lemma~\ref{lem:2.2.10}
   and Proposition~\ref{prop:3.2.12} give $\BC(-LL^\sharp, 1) \subseteq \SC(LG^{K_1})$;
   loop-shift by $K_1$ (Lemma~\ref{lem:3.1.4}) and apply Proposition~\ref{prop:4.2.9} to
@@ -312,5 +320,7 @@
   that this system is stabilizable and detectable, but Proposition~\ref{prop:4.2.9} needs
   it controllable and observable; that holds by the same Hautus argument, since $L$ is
   injective (Finding~F19). Lemma~\ref{lem:circle-system} collects what the application of
-  Proposition~\ref{prop:4.2.9} needs.
+  Proposition~\ref{prop:4.2.9} needs, and Lemma~\ref{lem:circle-transfer} the passage back to
+  $(A, B, C, D, f)$. In (b), continuity of $f$ and (4.3.2) give $f(0) = 0$, which the proof
+  uses where $L^\sharp\eta = 0$.
 \end{proof}
