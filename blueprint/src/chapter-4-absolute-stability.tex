@@ -36,6 +36,10 @@
 \begin{proposition}[Aizerman version of the circle criterion; p.~43]
   \label{prop:4.2.1}
   \uses{def:4.1.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$.
@@ -48,18 +52,26 @@
     \item[(c)] If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$
       and all $\xi$, then $(A, B, C, D, f)$ is globally exponentially stable.
   \end{enumerate}
+  Lean assumes $p \ge 1$ in (b), as the thesis does throughout.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.8, lem:2.3.1, lem:3.1.4, lem:3.2.3, lem:3.2.7, lem:2.4.2}
+  \uses{lem:3.2.8, prop:4.2.1-certificate}
+  \leanok
   Thesis pp.~44--47: combine the quadratic forms of Lemmas~\ref{lem:3.2.8}
   and~\ref{lem:2.3.1}; Lemmas~\ref{lem:3.1.4}, \ref{lem:3.2.3} and~\ref{lem:3.2.7} give the
-  estimates, and Lemma~\ref{lem:2.4.2} handles the limit in (b).
+  estimates, and Lemma~\ref{lem:2.4.2} handles the limit in (b). In Lean,
+  Lemma~\ref{lem:3.2.8} gives the certificate, and
+  Proposition~\ref{prop:4.2.1-certificate} does the rest.
 \end{proof}
 
 \begin{corollary}[p.~47]
   \label{cor:4.2.2}
   \uses{def:4.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_smallGain,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_smallGain,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Write
   $s := \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi}$.
@@ -70,13 +82,23 @@
       $\xi \ne 0$ and $\norm{D} s < 1$, then it is globally asymptotically stable.
     \item[(c)] If $\Hnorm{G} s < 1$, then it is globally exponentially stable.
   \end{enumerate}
+  Lean states $\norm{D} s < 1$ as $\norm{D}\gamma < 1$ for some $\gamma$ with
+  $\norm{f(\xi)} \le \gamma\norm{\xi}$ for all $\xi$, and similarly in (c).
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
+  \uses{prop:4.2.1-certificate, lem:2.2.5-general, lem:schur-stable-of-brl}
+  \leanok
   Thesis p.~47: Proposition~\ref{prop:4.2.1} with $K = 0$, using Lemma~\ref{lem:3.2.7} for
   the ball condition. The radius $r$ is left implicit and has to be chosen per part;
-  $r = \Hnorm{G}^{-1}$ fails in (a) when $\norm{D} = \Hnorm{G}$.
+  $r = \Hnorm{G}^{-1}$ fails in (a) when $\norm{D} = \Hnorm{G}$ (Finding~F16).
+
+  Lean takes $r := \Hnorm{G}^{-1}$ and builds the certificate for $K = 0$ from
+  Lemma~\ref{lem:2.2.5-general}; Lemma~\ref{lem:schur-stable-of-brl} gives the Schur stability
+  of $A$ that $0 \in \SC(G)$ needs. If $\norm{D} < \Hnorm{G}$, parts (a) and (b) are those of
+  Proposition~\ref{prop:4.2.1-certificate}. If $\norm{D} = \Hnorm{G}$, then
+  $\Hnorm{G}\gamma \le \norm{D}\gamma < 1$, and part (c) gives global exponential
+  stability.
 \end{proof}
 
 \begin{example}[p.~48]
@@ -103,6 +125,9 @@
 \begin{lemma}[p.~48]
   \label{lem:4.2.4}
   \uses{def:3.2.1, def:loop-shift}
+  \lean{LureStability.norm_loopShift_D_lt_iff, LureStability.LinearSystem.norm_D_lt_iff,
+    LureStability.LinearSystem.transferFunctionInv}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, and let
   $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and $r > 0$. Then
   $\norm{D^K} < 1/r$ if and only if $z \mapsto \norm{G^K(z)}$ on $\Ext$ is not the constant
@@ -110,15 +135,24 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{prop:3.2.12}
+  \uses{lem:3.2.7, lem:norm-map-to-complex}
+  \leanok
   Thesis p.~49: $\Hnorm{G^K} \le 1/r$ by Proposition~\ref{prop:3.2.12}; if
   $\norm{D^K} = 1/r$, the maximum modulus principle applied to
-  $z \mapsto \ip{G^K(1/z)\xi}{\mu}$ on $\Disc$ forces $\norm{G^K} \equiv 1/r$.
+  $z \mapsto \ip{G^K(1/z)\xi}{\mu}$ on $\Disc$ forces $\norm{G^K} \equiv 1/r$. Lean takes
+  $\Hnorm{G^K} \le 1/r$ from Lemma~\ref{lem:3.2.7}, and applies the maximum modulus principle
+  to the matrix-valued $w \mapsto wC_K(I - wA_K)^{-1}B_K + D_K$, which is $G^K(1/w)$ for
+  $w \ne 0$ and $D^K$ at $w = 0$. Lemma~\ref{lem:norm-map-to-complex} compares $\norm{D^K}$
+  over $\F$ with its norm over $\C$.
 \end{proof}
 
 \begin{corollary}[p.~49]
   \label{cor:4.2.5}
   \uses{def:4.1.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable_of_lt_hInfNorm,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable_of_lt_hInfNorm,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable_of_lt_hInfNorm}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \F)$ be stabilizable and detectable with
   non-constant transfer function $g$. Let $k \in \F$ and $r > 0$ with
   $\BC(k, r) \subseteq \SC(g)$, and let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
@@ -131,18 +165,25 @@
     \item[(c)] If $\abs{f(\xi) - k\xi} \le (r - \delta)\abs{\xi}$ for some $\delta > 0$,
       then it is globally exponentially stable.
   \end{enumerate}
+  Lean proves this for any number of inputs and outputs, without assuming that $g$ is not
+  constant (Finding~F17). Part (b) assumes $p \ge 1$, as Proposition~\ref{prop:4.2.1} does.
 \end{corollary}
 
 \begin{proof}
   \uses{prop:4.2.1, lem:4.2.4, lem:3.2.7}
+  \leanok
   The thesis gives no proof: Proposition~\ref{prop:4.2.1}, where Lemma~\ref{lem:4.2.4}
   supplies $\abs{d^k} < 1/r$ because $\abs{g^k}$ is not constant, and
-  Lemma~\ref{lem:3.2.7} the bound $\Hnorm{g^k} \le 1/r$.
+  Lemma~\ref{lem:3.2.7} the bound $\Hnorm{g^k} \le 1/r$. In Lean, if $\abs{g^k} \equiv 1/r$
+  on $\Ext$, then $\abs{g^k(z_0)} = 1/r \ge \Hnorm{g^k}$ by continuity at $z_0$, against the
+  assumption; so Lemma~\ref{lem:4.2.4} applies without $g$ being non-constant.
 \end{proof}
 
 \begin{example}[p.~50]
   \label{ex:4.2.6}
   \uses{def:4.1.2}
+  \lean{LureStability.f426, LureStability.not_isGloballyStable_example426}
+  \leanok
   Examples~\ref{ex:4.2.6}--\ref{ex:4.2.8} use the system $(\frac12, 1, 1, 0)$, with
   $g(z) = (z - \frac12)^{-1}$, $\Hnorm{g} = 2$ and $\BC(0, \frac12) \subseteq \SC(g)$. For
   $\varepsilon > 0$ and $f_1(\xi) := (\frac12 + \varepsilon)\xi$, the Lur'e system is not
@@ -150,24 +191,34 @@
 \end{example}
 
 \begin{proof}
+  \leanok
   Thesis p.~50: $\abs{x(t+1)} = (1 + \varepsilon)\abs{x(t)}$.
 \end{proof}
 
 \begin{example}[p.~50]
   \label{ex:4.2.7}
   \uses{def:4.1.2}
+  \lean{LureStability.f427, LureStability.isGloballyStable_example427,
+    LureStability.not_isGloballyAsymptoticallyStable_example427}
+  \leanok
   With $f_2(\xi) := \frac12\xi$ the Lur'e system $(\frac12, 1, 1, 0, f_2)$ is globally
   stable but not globally asymptotically stable.
 \end{example}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
-  Thesis p.~50: global stability by Proposition~\ref{prop:4.2.1}~(a), and $x(t) = x(0)$.
+  \uses{prop:4.2.1-certificate, ex:5.3.3-certificate}
+  \leanok
+  Thesis p.~50: global stability by Proposition~\ref{prop:4.2.1}~(a), and $x(t) = x(0)$. Lean
+  applies Proposition~\ref{prop:4.2.1-certificate} with the certificate of
+  Example~\ref{ex:5.3.3-certificate}, which has the same system.
 \end{proof}
 
 \begin{example}[p.~50]
   \label{ex:4.2.8}
   \uses{def:4.1.2}
+  \lean{LureStability.f428, LureStability.isGloballyAsymptoticallyStable_example428,
+    LureStability.not_isGloballyExponentiallyStable_example428}
+  \leanok
   With $f_3(\xi) := \xi(\frac12 - \abs{\xi})$ for $\abs{\xi} < \frac12$ and
   $f_3(\xi) := 0$ otherwise, the Lur'e system $(\frac12, 1, 1, 0, f_3)$ is globally
   asymptotically stable but not globally exponentially stable. The thesis cuts $f_3$ off at
@@ -175,10 +226,14 @@
 \end{example}
 
 \begin{proof}
-  \uses{prop:4.2.1, lem:3.2.7}
+  \uses{prop:4.2.1-certificate, ex:5.3.3-certificate}
+  \leanok
   Thesis pp.~50--51: global asymptotic stability by Proposition~\ref{prop:4.2.1}~(b), which
   needs $f_3$ continuous, and a direct argument against exponential stability. That argument
-  only uses small $\abs{x(t)}$, so the new cut-off does not affect it.
+  only uses small $\abs{x(t)}$, so the new cut-off does not affect it. Lean takes
+  $x(0) = \frac14$, so that $x(t + 1) = x(t)(1 - x(t))$ and $x(t)(4 + 2t) \ge 1$ for all $t$,
+  while exponential stability would give $x(t) \le \frac14 c a^t$ with
+  $a^t(4 + 2t) \to 0$.
 \end{proof}
 
 \begin{proposition}[p.~51]
