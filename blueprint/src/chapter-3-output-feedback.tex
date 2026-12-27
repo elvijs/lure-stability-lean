@@ -35,6 +35,8 @@
 \begin{lemma}[p.~30]
   \label{lem:3.1.3}
   \uses{def:3.1.1}
+  \lean{LureStability.inv_one_sub_mul_mul}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $I_p - GK$ and $I_m - KG$ are invertible in the rational matrices,
   and $(I_p - GK)^{-1}G = G(I_m - KG)^{-1}$.
@@ -42,15 +44,20 @@
 
 \begin{proof}
   \uses{lem:3.1.2}
+  \leanok
   Thesis p.~30: invertibility from $\det(I_p - G(\infty)K) \ne 0$ and
-  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$.
+  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$. Lean proves the identity at each
+  point $z$, for every matrix in place of $G(z)$: when $I_p - G(z)K$ is singular, so is
+  $I_m - KG(z)$, and Lean's inverses make both sides $0$.
 \end{proof}
 
 \begin{lemma}[Loop shift lemma; p.~31]
   \label{lem:3.1.4}
   \uses{def:2.1.2, def:loop-shift}
   \lean{LureStability.LinearSystem.mem_behaviour_loopShift_iff,
+    LureStability.LinearSystem.transferFunction_loopShift,
     LureStability.LinearSystem.stabilizable_and_detectable_loopShift_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$.
   \begin{enumerate}
@@ -64,25 +71,34 @@
 
 \begin{proof}
   \uses{lem:3.1.2, lem:3.1.3}
+  \leanok
   Thesis pp.~31--32: (a) by solving the output equation for $y$; (b) by a computation
   using Lemmas~\ref{lem:3.1.2} and~\ref{lem:3.1.3}; (c) by the Hautus test, using
   $B_K = B(I_m - KD)^{-1}$. The formal proof of (c) transforms the feedback matrices instead:
   $A_K + B_K F' = A + BF$ for $F' := (I_m - KD)(F - K(I_p - DK)^{-1}C)$, and
-  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$.
+  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$. The formal proof of (b) works at a
+  point $z$ with $zI - A$ and $zI - A_K$ invertible. If $z\xi = A_K\xi + B_Kv$ and
+  $\eta = C_K\xi + D_Kv$, then (a) gives $z\xi = A\xi + B(v + K\eta)$ and
+  $\eta = C\xi + D(v + K\eta)$, so $\eta = G(z)(v + K\eta)$. Hence
+  $(I - G(z)K)H(z) = G(z)$ for the transfer function $H$ of $(A_K, B_K, C_K, D_K)$, so
+  $(I - G(z)K)(I + H(z)K) = I$, and $H(z) = G^K(z)$.
 \end{proof}
 
 \begin{lemma}[p.~32]
   \label{lem:3.1.5}
   \uses{def:loop-shift}
-  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff}
+  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff,
+    LureStability.feedbackShift_feedbackShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, let
   $K \in \AC(D)$ and $M \in \F^{m \times p}$. Then $M \in \AC(D^K)$ if and only if
   $K + M \in \AC(D)$, and then $(G^K)^M = G^{K+M}$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~32--33: $(I - DK)^{-1}(I - DK - DM) = I - D^K M$, and a similar identity for
-  $G$.
+  $G$. Lean proves $(G^K)^M = G^{K+M}$ at each $z$ with $I - G(z)K$ invertible.
 \end{proof}
 
 \section{Stabilization by linear output feedback}
@@ -90,9 +106,13 @@
 \begin{definition}[Stabilizing output feedback; p.~33]
   \label{def:3.2.1}
   \uses{def:loop-shift, def:2.2.2}
+  \lean{LureStability.LinearSystem.stabilizingFeedback}
+  \leanok
   For $(A, B, C, D) \in \Sys(m, n, p; \F)$ with transfer function $G$,
   $\SC(G) := \{K \in \AC(D) : G^K \in \Hinf\}$. Lean takes $K$ complex for both fields
-  (Finding~F1).
+  (Finding~F1), and uses the state-space form $\{K \in \AC(D) : \sigma(A_K) \subseteq \Disc\}$,
+  which agrees with $\SC(G)$ for stabilizable and detectable systems by
+  Lemma~\ref{lem:3.2.2}.
 \end{definition}
 
 \begin{lemma}[p.~33]

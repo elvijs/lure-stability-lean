@@ -1,10 +1,12 @@
 module
 
+public import LureStability.BallConditionISS
 public import LureStability.Certificate
 public import LureStability.CircleCriterion
 public import LureStability.Comparison
 public import LureStability.ComparisonEstimates
 public import LureStability.Conventions
+public import LureStability.Examples
 public import LureStability.GrowthCondition
 public import LureStability.ISS
 public import LureStability.LeftInverse
@@ -17,6 +19,7 @@ public import LureStability.QuadraticForm
 public import LureStability.SchurStability
 public import LureStability.Stabilizability
 public import LureStability.StateBound
+public import LureStability.TransferFunction
 
 /-!
 # LureStability
