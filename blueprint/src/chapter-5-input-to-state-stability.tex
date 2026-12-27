@@ -303,6 +303,8 @@
 \begin{theorem}[p.~70]
   \label{thm:5.3.1}
   \uses{def:5.2.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isISS}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$
@@ -311,16 +313,21 @@
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:3.2.8, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.8, thm:5.3.1-certificate}
+  \leanok
   Thesis pp.~70--73: take $V$ from Lemma~\ref{lem:3.2.8} and $U$ from
   Lemma~\ref{lem:2.3.1}; Lemmas~\ref{lem:5.1.8}, \ref{lem:5.1.9} and~\ref{lem:5.1.12} give
   the estimates showing that $V + \alpha_1(cU)$ is an ISS-Lyapunov function; conclude by
-  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4).
+  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4). In Lean,
+  Lemma~\ref{lem:3.2.8} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does
+  the rest.
 \end{proof}
 
 \begin{corollary}[p.~73]
   \label{cor:5.3.2}
   \uses{def:5.2.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isISS_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. If there is
   $\alpha \in \Kinf$ with $\Hnorm{G}\norm{f(\xi)} \le \norm{\xi} - \alpha(\norm{\xi})$ for
@@ -328,9 +335,12 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{thm:5.3.1, lem:3.2.7}
+  \uses{thm:5.3.1-certificate, lem:2.2.5-general, lem:schur-stable-of-brl}
+  \leanok
   Thesis p.~73: Theorem~\ref{thm:5.3.1} with $K = 0$ and $r = \Hnorm{G}^{-1}$, using
-  Lemma~\ref{lem:3.2.7}.
+  Lemma~\ref{lem:3.2.7}. Lean builds the certificate for $K = 0$ as in
+  Corollary~\ref{cor:4.2.2}, and applies Theorem~\ref{thm:5.3.1-certificate} with
+  $r\alpha \in \Kinf$ in place of $\alpha$.
 \end{proof}
 
 \begin{example}[p.~73]
@@ -371,8 +381,10 @@
 
 \begin{proposition}[p.~75]
   \label{prop:5.3.5}
-  \uses{def:5.2.2, def:3.2.1}
-  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable (Finding~F2) with
+  \uses{def:5.2.2, def:3.2.1, def:2.1.1}
+  \lean{LureStability.BoundedRealLemma.isISS_of_minimal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable (Finding~F2) with
   transfer function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $r > 0$ and
   $K \in \F^{m \times p}$. If there is $\alpha \in \Kinf$ with
   $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi$, then
@@ -380,10 +392,14 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.9, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.9, thm:5.3.1-certificate}
+  \leanok
   Thesis p.~75: the proof of Theorem~\ref{thm:5.3.1} with Lemma~\ref{lem:3.2.9} in place
-  of Lemma~\ref{lem:3.2.8}. Lemma~\ref{lem:3.2.9} needs a controllable and observable
-  system (Finding~F2).
+  of Lemma~\ref{lem:3.2.8}. The thesis assumes a stabilizable and detectable system, but
+  Lemma~\ref{lem:3.2.9} needs a controllable and observable one (Finding~F2). In Lean,
+  Lemma~\ref{lem:3.2.9} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does the
+  rest. Its detectability hypothesis follows from the ball condition, as
+  $A_K = A + (BK(I - DK)^{-1})C$ is Schur stable.
 \end{proof}
 
 \section{Positive real assumptions}

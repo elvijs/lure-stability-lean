@@ -8,8 +8,11 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
-  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
-    LureStability.LinearSystem.Detectable}
+  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Controllable,
+    LureStability.LinearSystem.Observable, LureStability.LinearSystem.Stabilizable,
+    LureStability.LinearSystem.Detectable, LureStability.LinearSystem.complexify,
+    LureStability.LinearSystem.transferFunction}
+  \leanok
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -51,19 +54,31 @@
 
 \begin{definition}[Hardy space; p.~21]
   \label{def:2.2.2}
+  \lean{LureStability.hInfNorm, LureStability.hInfNorm_le_ofReal_iff}
+  \leanok
   $\Hinf = \Hinf(\Ext, \C^{p \times m})$ is the space of bounded analytic
   $F \colon \Ext \to \C^{p \times m}$, normed by $\Hnorm{F} := \sup_{z \in \Ext} \norm{F(z)}$.
+  Lean defines only the norm, for any $F \colon \C \to \C^{p \times m}$, as a supremum in
+  $[0, \infty]$, so an unbounded $F$ has norm $\infty$.
 \end{definition}
 
 \begin{lemma}[Bounded real lemma, stabilizable and detectable systems; p.~22]
   \label{lem:2.2.3}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma, LureStability.LinearSystem.IsDissipative,
+    LureStability.BoundedRealLemma.exists_posSemidef_isDissipative}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, $\Hnorm{G} \le 1$ and $\norm{G(z_0)} < 1$ for some $\abs{z_0} = 1$. Then
   there are matrices $L$, $W$ and a positive semi-definite $P = P^* \in \F^{n \times n}$ with
   \[
     A^*PA - P + C^*C = -L^*L, \quad A^*PB + C^*D = -L^*W, \quad B^*PB + D^*D = I - W^*W.
   \]
+  Lean states the complex case as a named hypothesis in dissipation-inequality form: there is
+  a positive semi-definite $P$ with
+  $\ip{P(A\xi + Bu)}{A\xi + Bu} - \ip{P\xi}{\xi} \le \norm{u}^2 - \norm{C\xi + Du}^2$ for all
+  $\xi$ and $u$. The equations above give this with slack $\norm{L\xi + Wu}^2$. The case
+  $\F = \R$ is derived from the complex one (Finding~F3).
 \end{lemma}
 
 \begin{proof}
@@ -71,26 +86,46 @@
   Cited: Wimmer~[62, Theorem~5.3], which is complex; the thesis extends it to $\F = \R$ by
   inspection (Finding~F3). Before citing it, the thesis notes $\sigma(A) \subseteq \Disc$,
   which is Lemma~\ref{lem:3.2.2}. In Lean this is the named hypothesis
-  \texttt{BoundedRealLemma}.
+  \texttt{BoundedRealLemma}. For $\F = \R$, Lean applies it to the complexified system and
+  takes the real part of $P$: for real $\xi$, $\ip{P\xi}{\xi} = \ip{(\operatorname{Re} P)\xi}{\xi}$.
 \end{proof}
 
 \begin{lemma}[Bounded real lemma, minimal systems; p.~22]
   \label{lem:2.2.4}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_posSemidef_isDissipative_of_minimal,
+    LureStability.BoundedRealLemma.exists_posSemidef_isDissipative_of_minimal_complex}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$ and $\Hnorm{G} \le 1$. Then there are $L$, $W$ and a positive semi-definite
-  $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}.
+  $P = P^*$ satisfying the equations of Lemma~\ref{lem:2.2.3}. As for Lemma~\ref{lem:2.2.3},
+  Lean states the conclusion in dissipation-inequality form.
 \end{lemma}
 
 \begin{proof}
+  \uses{lem:2.2.3, lem:scaled-storage, lem:storage-bound, lem:controllable-kernel}
+  \leanok
   Cited: Haddad and Bernstein~[22, Lemma~3.1], which is real; the thesis extends it to
-  $\F = \C$ by inspection. In Lean this is part of the named hypothesis
-  \texttt{BoundedRealLemma}.
+  $\F = \C$ by inspection. Lean derives it from Lemma~\ref{lem:2.2.3} instead, over $\C$, and
+  obtains the case $\F = \R$ through the complexified system.
+
+  Let $\sigma_0 \ge 1$ bound the moduli of the eigenvalues of $A$, with $\sigma_0 = 1$ or
+  $\sigma_0 = \abs{\mu}$ for an eigenvalue $\mu$. For $\sigma_k := \sigma_0 + 1/(k + 1)$,
+  Lemma~\ref{lem:scaled-storage} gives positive semi-definite $P_k$ with
+  $V(A\xi + Bu) - \sigma_k^2 V(\xi) \le \sigma_k^2 \norm{u}^2 - \norm{C\xi + Du}^2$, and
+  Lemma~\ref{lem:storage-bound} bounds the $P_k$ uniformly. A subsequence converges to some
+  $P \ge 0$, which satisfies the same inequality with $\sigma_0$ in place of $\sigma_k$. If
+  $\sigma_0 = \abs{\mu}$ and $Av = \mu v$ with $v \ne 0$, then $\xi := v$ and $u := 0$ give
+  $0 \le -\norm{Cv}^2$. Then $CA^kv = \mu^k Cv = 0$ for every $k$, against observability
+  (Lemma~\ref{lem:controllable-kernel}). Hence $\sigma_0 = 1$, and the inequality with
+  $\sigma_0 = 1$ is the dissipation inequality.
 \end{proof}
 
 \begin{lemma}[p.~23]
   \label{lem:2.2.5}
   \uses{def:2.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_storage}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G \in \Hinf$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Then
   there is a positive semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
@@ -103,26 +138,37 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.3, lem:2.2.1}
+  \uses{lem:2.2.5-general, lem:2.2.1}
+  \leanok
   Thesis pp.~23--24: apply Lemma~\ref{lem:2.2.3} to $(A, \rho B, C, \rho D)$ with
   $\rho := \Hnorm{G}^{-1}$, expand $V(x(t+1)) - V(x(t))$ with the bounded real equations,
-  and take $\Pi$ from Lemma~\ref{lem:2.2.1}.
+  and take $\Pi$ from Lemma~\ref{lem:2.2.1}. Lean applies Lemma~\ref{lem:2.2.5-general} with
+  $\rho := \Hnorm{G}^{-1}$.
 \end{proof}
 
 \begin{lemma}[p.~24]
   \label{lem:2.2.6}
-  \uses{def:2.1.2, def:2.2.2}
-  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and detectable with transfer
-  function $G \in \Hinf$. Then the conclusions of Lemma~\ref{lem:2.2.5} hold.
+  \uses{def:2.1.1, def:2.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_storage_of_minimal,
+    LureStability.BoundedRealLemma.exists_storage_of_minimal_of_le}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable (Finding~F15) with
+  transfer function $G \in \Hinf$. Then the conclusions of Lemma~\ref{lem:2.2.5} hold.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.4, lem:2.2.1}
-  The thesis omits the proof (``an almost identical line of reasoning''). Without the
-  assumption on the unit circle, Lemma~\ref{lem:2.2.3} does not apply. A route: apply
-  Lemma~\ref{lem:2.2.4} to the observable part of $(A, B, C, D)$ in a Kalman
-  decomposition, which is controllable and observable and has transfer function $G$, and
-  argue as in Lemma~\ref{lem:2.2.5}.
+  \uses{lem:2.2.4, lem:2.2.1, lem:controllable-preserved}
+  \leanok
+  The thesis omits the proof (``an almost identical line of reasoning''), and assumes a
+  controllable and detectable system. Lemma~\ref{lem:2.2.4} needs a controllable and
+  observable one, and the only use of this lemma, in Lemma~\ref{lem:3.2.9}, has an observable
+  system (Finding~F15). For $\rho > 0$ with $\Hnorm{G} \le 1/\rho$, apply
+  Lemma~\ref{lem:2.2.4} to $(A, B, \rho C, \rho D)$, which is controllable and observable and
+  has transfer function $\rho G$. As in Lemma~\ref{lem:2.2.5-general}, this gives a positive
+  semi-definite $P$ with $\ker P \subseteq \ker C$ and
+  $V(A\xi + Bu) - V(\xi) \le \norm{u}^2 - \rho^2 \norm{C\xi + Du}^2$. Take
+  $\rho := \Hnorm{G}^{-1}$, or $\rho := 1$ if $G = 0$, and take $\Pi$ from
+  Lemma~\ref{lem:2.2.1}.
 \end{proof}
 
 \begin{definition}[Positive real; p.~25]

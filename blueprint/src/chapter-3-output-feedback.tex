@@ -35,6 +35,8 @@
 \begin{lemma}[p.~30]
   \label{lem:3.1.3}
   \uses{def:3.1.1}
+  \lean{LureStability.inv_one_sub_mul_mul}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $I_p - GK$ and $I_m - KG$ are invertible in the rational matrices,
   and $(I_p - GK)^{-1}G = G(I_m - KG)^{-1}$.
@@ -42,15 +44,20 @@
 
 \begin{proof}
   \uses{lem:3.1.2}
+  \leanok
   Thesis p.~30: invertibility from $\det(I_p - G(\infty)K) \ne 0$ and
-  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$.
+  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$. Lean proves the identity at each
+  point $z$, for every matrix in place of $G(z)$: when $I_p - G(z)K$ is singular, so is
+  $I_m - KG(z)$, and Lean's inverses make both sides $0$.
 \end{proof}
 
 \begin{lemma}[Loop shift lemma; p.~31]
   \label{lem:3.1.4}
   \uses{def:2.1.2, def:loop-shift}
   \lean{LureStability.LinearSystem.mem_behaviour_loopShift_iff,
+    LureStability.LinearSystem.transferFunction_loopShift,
     LureStability.LinearSystem.stabilizable_and_detectable_loopShift_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$.
   \begin{enumerate}
@@ -64,25 +71,34 @@
 
 \begin{proof}
   \uses{lem:3.1.2, lem:3.1.3}
+  \leanok
   Thesis pp.~31--32: (a) by solving the output equation for $y$; (b) by a computation
   using Lemmas~\ref{lem:3.1.2} and~\ref{lem:3.1.3}; (c) by the Hautus test, using
   $B_K = B(I_m - KD)^{-1}$. The formal proof of (c) transforms the feedback matrices instead:
   $A_K + B_K F' = A + BF$ for $F' := (I_m - KD)(F - K(I_p - DK)^{-1}C)$, and
-  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$.
+  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$. The formal proof of (b) works at a
+  point $z$ with $zI - A$ and $zI - A_K$ invertible. If $z\xi = A_K\xi + B_Kv$ and
+  $\eta = C_K\xi + D_Kv$, then (a) gives $z\xi = A\xi + B(v + K\eta)$ and
+  $\eta = C\xi + D(v + K\eta)$, so $\eta = G(z)(v + K\eta)$. Hence
+  $(I - G(z)K)H(z) = G(z)$ for the transfer function $H$ of $(A_K, B_K, C_K, D_K)$, so
+  $(I - G(z)K)(I + H(z)K) = I$, and $H(z) = G^K(z)$.
 \end{proof}
 
 \begin{lemma}[p.~32]
   \label{lem:3.1.5}
   \uses{def:loop-shift}
-  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff}
+  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff,
+    LureStability.feedbackShift_feedbackShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, let
   $K \in \AC(D)$ and $M \in \F^{m \times p}$. Then $M \in \AC(D^K)$ if and only if
   $K + M \in \AC(D)$, and then $(G^K)^M = G^{K+M}$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~32--33: $(I - DK)^{-1}(I - DK - DM) = I - D^K M$, and a similar identity for
-  $G$.
+  $G$. Lean proves $(G^K)^M = G^{K+M}$ at each $z$ with $I - G(z)K$ invertible.
 \end{proof}
 
 \section{Stabilization by linear output feedback}
@@ -90,9 +106,13 @@
 \begin{definition}[Stabilizing output feedback; p.~33]
   \label{def:3.2.1}
   \uses{def:loop-shift, def:2.2.2}
+  \lean{LureStability.LinearSystem.stabilizingFeedback}
+  \leanok
   For $(A, B, C, D) \in \Sys(m, n, p; \F)$ with transfer function $G$,
   $\SC(G) := \{K \in \AC(D) : G^K \in \Hinf\}$. Lean takes $K$ complex for both fields
-  (Finding~F1).
+  (Finding~F1), and uses the state-space form $\{K \in \AC(D) : \sigma(A_K) \subseteq \Disc\}$,
+  which agrees with $\SC(G)$ for stabilizable and detectable systems by
+  Lemma~\ref{lem:3.2.2}.
 \end{definition}
 
 \begin{lemma}[p.~33]
@@ -125,6 +145,9 @@
 
 \begin{lemma}[p.~34]
   \label{lem:3.2.4}
+  \lean{LureStability.one_div_norm_le_of_det_eq_zero,
+    LureStability.exists_norm_eq_one_div_and_det_eq_zero}
+  \leanok
   Let $D \in \F^{p \times m} \setminus \{0\}$.
   \begin{enumerate}
     \item[(a)] If $M \in \F^{m \times p}$ and $\det(I_p - DM) = 0$, then
@@ -135,51 +158,80 @@
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~34--35: (a) from $DM\xi = \xi$ for some $\xi \ne 0$; (b) with
   $M := \norm{D}^{-2} \xi\xi^* D^*$ for a unit vector $\xi$ with $\norm{D\xi} = \norm{D}$.
+  Part (a) holds for $D = 0$ too. The formal proof of (b) takes $M := \norm{D}^{-2} D^*$
+  for the same $\xi$: then $\norm{M} = 1/\norm{D}$, and $D^*D\xi = \norm{D}^2\xi$ gives
+  $(I - DM)D\xi = 0$. That $D^*D\xi = \norm{D}^2\xi$ follows from
+  $\norm{D^*D\xi - \norm{D}^2\xi}^2 = \norm{D^*D\xi}^2 - \norm{D}^4 \le 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]
   \label{lem:3.2.5}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.mem_stabilizingFeedback_loopShift_iff,
+    LureStability.LinearSystem.loopShift_loopShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $\SC(G) + \{-K\} = \SC(G^K)$ (Minkowski sum).
 \end{lemma}
 
 \begin{proof}
   \uses{lem:3.1.5}
-  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}.
+  \leanok
+  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}. Lean states it as
+  $M \in \SC(G^K) \iff K + M \in \SC(G)$. For $\SC$ in state-space form it uses
+  $(A_K)_M = A_{K+M}$, which follows by comparing the two systems' equations through
+  Lemma~\ref{lem:3.1.4}~(a).
 \end{proof}
 
 \begin{corollary}[p.~35]
   \label{cor:3.2.6}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff}
+  \leanok
   With $G$ as above and $K \in \F^{m \times p}$:
   $\BC(K, r) \subseteq \SC(G)$ if and only if $\BC(0, r) \subseteq \SC(G^K)$.
 \end{corollary}
 
 \begin{proof}
   \uses{lem:3.2.5}
-  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35).
+  \leanok
+  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35). Lean assumes
+  $K \in \AC(D)$, which $\BC(K, r) \subseteq \SC(G)$ implies for $r > 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]
   \label{lem:3.2.7}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff_hInfNorm_le,
+    LureStability.LinearSystem.ball_zero_subset_stabilizingFeedback_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \F^{m \times p}$ and $r > 0$. Then $\BC(K, r) \subseteq \SC(G)$ if and only if
-  $\Hnorm{G^K} \le 1/r$.
+  $\Hnorm{G^K} \le 1/r$. With $\SC$ in state-space form, Lean's right-hand side is
+  $K \in \SC(G)$ and $\Hnorm{G^K} \le 1/r$, where $G^K$ is the transfer function of
+  $(A_K, B_K, C_K, D_K)$.
 \end{lemma}
 
 \begin{proof}
-  \uses{cor:3.2.6, lem:3.2.4}
+  \uses{cor:3.2.6, lem:3.2.4, lem:feedback-determinant}
+  \leanok
   Thesis p.~36: Corollary~\ref{cor:3.2.6} reduces to $K = 0$, and Lemma~\ref{lem:3.2.4}
-  gives both directions.
+  gives both directions. Lean locates the eigenvalues of $A_M$ with
+  Lemma~\ref{lem:feedback-determinant} instead of rational functions. For ``only if'', $M$
+  from Lemma~\ref{lem:3.2.4}~(b) makes $\det(zI - A_M) = 0$ at some $\abs{z} > 1$. For
+  ``if'', $\norm{G(z)M} < 1$ for all $\abs{z} \ge 1$ and $\norm{DM} < 1$. The bound on
+  $\abs{z} = 1$ uses continuity of $G$ there, and the bound on $\norm{D}$ uses
+  $G(z) \to D$ as $\abs{z} \to \infty$.
 \end{proof}
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.8}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.certificate}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. Then there is a positive
@@ -190,32 +242,50 @@
   for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$. Moreover there are a
   projection $\Pi$ with $\ker \Pi \subseteq \ker C$ and $c > 0$ such that
   $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi$.
+  Lean concludes that $(A, B, C, D)$, $K$ and $r$ have a certificate
+  (Definition~\ref{def:certificate}). Its condition $\ker P \subseteq \ker C$ is equivalent to
+  the projection condition by Lemma~\ref{lem:2.2.1}.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5}
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5-general}
+  \leanok
   Thesis p.~37: the loop-shifted system is stabilizable and detectable
   (Lemma~\ref{lem:3.1.4}~(c)) and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), so
   Lemma~\ref{lem:2.2.5} applies to it; Lemma~\ref{lem:3.1.4}~(a) transfers the estimate to
-  $(A, B, C, D)$.
+  $(A, B, C, D)$. Lemma~\ref{lem:2.2.5} needs $\norm{G^K(z_0)} < \Hnorm{G^K}$, which fails when
+  $G^K$ is constant and $\Hnorm{G^K} < 1/r$ (Finding~F14). Lean applies
+  Lemma~\ref{lem:2.2.5-general} with $\rho := r$ instead.
 \end{proof}
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.9}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.1, def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.exists_posDef_storage_of_minimal,
+    LureStability.BoundedRealLemma.certificate_of_minimal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
   $r > 0$. Then there is a positive definite $P = P^*$ satisfying the estimate of
-  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there.
+  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there. Lean states the positive definite $P$ and
+  the estimate, since $\Pi = I$ then serves. It also concludes that $(A, B, C, D)$, $K$ and $r$
+  have a certificate (Definition~\ref{def:certificate}).
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.4}
-  The thesis omits the proof (``similarly''). A route: argue as for
-  Lemma~\ref{lem:3.2.8} with Lemma~\ref{lem:2.2.4} in place of Lemma~\ref{lem:2.2.3}.
-  This needs the loop-shifted system to be controllable and observable, which
-  Lemma~\ref{lem:3.1.4}~(c) does not state; the same Hautus argument, run over all
-  $\lambda \in \C$, gives it. Observability makes $P$ positive definite, so $\Pi = I$.
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.6, lem:2.2.1, lem:controllable-preserved,
+    lem:controllable-kernel}
+  \leanok
+  The thesis omits the proof (``similarly''). Argue as for Lemma~\ref{lem:3.2.8}: $K$ is
+  admissible and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), and the loop-shifted system is
+  controllable and observable (Lemma~\ref{lem:controllable-preserved}). So
+  Lemma~\ref{lem:2.2.6} in its general form, with $\rho := r$, gives a positive semi-definite
+  $P$ with $\ker P \subseteq \ker C_K$ and the estimate for $(A_K, B_K, C_K, D_K)$, which
+  Lemma~\ref{lem:3.1.4}~(a) transfers to $(A, B, C, D)$. If $P\xi = 0$, the estimate with input
+  $0$ gives $0 \le V(A_K\xi) \le -r^2 \norm{C_K\xi}^2$, so $PA_K\xi = 0$ by
+  Lemma~\ref{lem:2.2.1}. Hence $\ker P$ is invariant under $A_K$ and lies in $\ker C_K$. So
+  $C_K A_K^k \xi = 0$ for every $k$ and every $\xi \in \ker P$, and observability gives
+  $\ker P = 0$.
 \end{proof}
 
 \begin{lemma}[p.~38]
