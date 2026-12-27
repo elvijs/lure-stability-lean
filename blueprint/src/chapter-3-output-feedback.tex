@@ -35,6 +35,8 @@
 \begin{lemma}[p.~30]
   \label{lem:3.1.3}
   \uses{def:3.1.1}
+  \lean{LureStability.inv_one_sub_mul_mul}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $I_p - GK$ and $I_m - KG$ are invertible in the rational matrices,
   and $(I_p - GK)^{-1}G = G(I_m - KG)^{-1}$.
@@ -42,15 +44,20 @@
 
 \begin{proof}
   \uses{lem:3.1.2}
+  \leanok
   Thesis p.~30: invertibility from $\det(I_p - G(\infty)K) \ne 0$ and
-  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$.
+  Lemma~\ref{lem:3.1.2}; then $G(I_m - KG) = (I_p - GK)G$. Lean proves the identity at each
+  point $z$, for every matrix in place of $G(z)$: when $I_p - G(z)K$ is singular, so is
+  $I_m - KG(z)$, and Lean's inverses make both sides $0$.
 \end{proof}
 
 \begin{lemma}[Loop shift lemma; p.~31]
   \label{lem:3.1.4}
   \uses{def:2.1.2, def:loop-shift}
   \lean{LureStability.LinearSystem.mem_behaviour_loopShift_iff,
+    LureStability.LinearSystem.transferFunction_loopShift,
     LureStability.LinearSystem.stabilizable_and_detectable_loopShift_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$.
   \begin{enumerate}
@@ -64,25 +71,34 @@
 
 \begin{proof}
   \uses{lem:3.1.2, lem:3.1.3}
+  \leanok
   Thesis pp.~31--32: (a) by solving the output equation for $y$; (b) by a computation
   using Lemmas~\ref{lem:3.1.2} and~\ref{lem:3.1.3}; (c) by the Hautus test, using
   $B_K = B(I_m - KD)^{-1}$. The formal proof of (c) transforms the feedback matrices instead:
   $A_K + B_K F' = A + BF$ for $F' := (I_m - KD)(F - K(I_p - DK)^{-1}C)$, and
-  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$.
+  $A_K + H'C_K = A + HC$ for $H' := H(I_p - DK) - BK$. The formal proof of (b) works at a
+  point $z$ with $zI - A$ and $zI - A_K$ invertible. If $z\xi = A_K\xi + B_Kv$ and
+  $\eta = C_K\xi + D_Kv$, then (a) gives $z\xi = A\xi + B(v + K\eta)$ and
+  $\eta = C\xi + D(v + K\eta)$, so $\eta = G(z)(v + K\eta)$. Hence
+  $(I - G(z)K)H(z) = G(z)$ for the transfer function $H$ of $(A_K, B_K, C_K, D_K)$, so
+  $(I - G(z)K)(I + H(z)K) = I$, and $H(z) = G^K(z)$.
 \end{proof}
 
 \begin{lemma}[p.~32]
   \label{lem:3.1.5}
   \uses{def:loop-shift}
-  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff}
+  \lean{LureStability.mem_admissibleFeedback_inv_mul_iff,
+    LureStability.feedbackShift_feedbackShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$, let
   $K \in \AC(D)$ and $M \in \F^{m \times p}$. Then $M \in \AC(D^K)$ if and only if
   $K + M \in \AC(D)$, and then $(G^K)^M = G^{K+M}$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~32--33: $(I - DK)^{-1}(I - DK - DM) = I - D^K M$, and a similar identity for
-  $G$.
+  $G$. Lean proves $(G^K)^M = G^{K+M}$ at each $z$ with $I - G(z)K$ invertible.
 \end{proof}
 
 \section{Stabilization by linear output feedback}
@@ -90,9 +106,13 @@
 \begin{definition}[Stabilizing output feedback; p.~33]
   \label{def:3.2.1}
   \uses{def:loop-shift, def:2.2.2}
+  \lean{LureStability.LinearSystem.stabilizingFeedback}
+  \leanok
   For $(A, B, C, D) \in \Sys(m, n, p; \F)$ with transfer function $G$,
   $\SC(G) := \{K \in \AC(D) : G^K \in \Hinf\}$. Lean takes $K$ complex for both fields
-  (Finding~F1).
+  (Finding~F1), and uses the state-space form $\{K \in \AC(D) : \sigma(A_K) \subseteq \Disc\}$,
+  which agrees with $\SC(G)$ for stabilizable and detectable systems by
+  Lemma~\ref{lem:3.2.2}.
 \end{definition}
 
 \begin{lemma}[p.~33]
@@ -125,6 +145,9 @@
 
 \begin{lemma}[p.~34]
   \label{lem:3.2.4}
+  \lean{LureStability.one_div_norm_le_of_det_eq_zero,
+    LureStability.exists_norm_eq_one_div_and_det_eq_zero}
+  \leanok
   Let $D \in \F^{p \times m} \setminus \{0\}$.
   \begin{enumerate}
     \item[(a)] If $M \in \F^{m \times p}$ and $\det(I_p - DM) = 0$, then
@@ -135,51 +158,80 @@
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Thesis pp.~34--35: (a) from $DM\xi = \xi$ for some $\xi \ne 0$; (b) with
   $M := \norm{D}^{-2} \xi\xi^* D^*$ for a unit vector $\xi$ with $\norm{D\xi} = \norm{D}$.
+  Part (a) holds for $D = 0$ too. The formal proof of (b) takes $M := \norm{D}^{-2} D^*$
+  for the same $\xi$: then $\norm{M} = 1/\norm{D}$, and $D^*D\xi = \norm{D}^2\xi$ gives
+  $(I - DM)D\xi = 0$. That $D^*D\xi = \norm{D}^2\xi$ follows from
+  $\norm{D^*D\xi - \norm{D}^2\xi}^2 = \norm{D^*D\xi}^2 - \norm{D}^4 \le 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]
   \label{lem:3.2.5}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.mem_stabilizingFeedback_loopShift_iff,
+    LureStability.LinearSystem.loopShift_loopShift}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$. Then $\SC(G) + \{-K\} = \SC(G^K)$ (Minkowski sum).
 \end{lemma}
 
 \begin{proof}
   \uses{lem:3.1.5}
-  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}.
+  \leanok
+  Thesis p.~35: rewrite the set with Lemma~\ref{lem:3.1.5}. Lean states it as
+  $M \in \SC(G^K) \iff K + M \in \SC(G)$. For $\SC$ in state-space form it uses
+  $(A_K)_M = A_{K+M}$, which follows by comparing the two systems' equations through
+  Lemma~\ref{lem:3.1.4}~(a).
 \end{proof}
 
 \begin{corollary}[p.~35]
   \label{cor:3.2.6}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff}
+  \leanok
   With $G$ as above and $K \in \F^{m \times p}$:
   $\BC(K, r) \subseteq \SC(G)$ if and only if $\BC(0, r) \subseteq \SC(G^K)$.
 \end{corollary}
 
 \begin{proof}
   \uses{lem:3.2.5}
-  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35).
+  \leanok
+  $\BC(K, r) = \BC(0, r) + \{K\}$ and Lemma~\ref{lem:3.2.5} (thesis p.~35). Lean assumes
+  $K \in \AC(D)$, which $\BC(K, r) \subseteq \SC(G)$ implies for $r > 0$.
 \end{proof}
 
 \begin{lemma}[p.~35]
   \label{lem:3.2.7}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_iff_hInfNorm_le,
+    LureStability.LinearSystem.ball_zero_subset_stabilizingFeedback_iff}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \F^{m \times p}$ and $r > 0$. Then $\BC(K, r) \subseteq \SC(G)$ if and only if
-  $\Hnorm{G^K} \le 1/r$.
+  $\Hnorm{G^K} \le 1/r$. With $\SC$ in state-space form, Lean's right-hand side is
+  $K \in \SC(G)$ and $\Hnorm{G^K} \le 1/r$, where $G^K$ is the transfer function of
+  $(A_K, B_K, C_K, D_K)$.
 \end{lemma}
 
 \begin{proof}
-  \uses{cor:3.2.6, lem:3.2.4}
+  \uses{cor:3.2.6, lem:3.2.4, lem:feedback-determinant}
+  \leanok
   Thesis p.~36: Corollary~\ref{cor:3.2.6} reduces to $K = 0$, and Lemma~\ref{lem:3.2.4}
-  gives both directions.
+  gives both directions. Lean locates the eigenvalues of $A_M$ with
+  Lemma~\ref{lem:feedback-determinant} instead of rational functions. For ``only if'', $M$
+  from Lemma~\ref{lem:3.2.4}~(b) makes $\det(zI - A_M) = 0$ at some $\abs{z} > 1$. For
+  ``if'', $\norm{G(z)M} < 1$ for all $\abs{z} \ge 1$ and $\norm{DM} < 1$. The bound on
+  $\abs{z} = 1$ uses continuity of $G$ there, and the bound on $\norm{D}$ uses
+  $G(z) \to D$ as $\abs{z} \to \infty$.
 \end{proof}
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.8}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.certificate}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. Then there is a positive
@@ -190,79 +242,129 @@
   for all $t \in \N_0$ and all $(u, x, y) \in \Beh(A, B, C, D)$. Moreover there are a
   projection $\Pi$ with $\ker \Pi \subseteq \ker C$ and $c > 0$ such that
   $V(\xi) \ge c \norm{\Pi\xi}^2$ for all $\xi$.
+  Lean concludes that $(A, B, C, D)$, $K$ and $r$ have a certificate
+  (Definition~\ref{def:certificate}). Its condition $\ker P \subseteq \ker C$ is equivalent to
+  the projection condition by Lemma~\ref{lem:2.2.1}.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5}
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.5-general}
+  \leanok
   Thesis p.~37: the loop-shifted system is stabilizable and detectable
   (Lemma~\ref{lem:3.1.4}~(c)) and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), so
   Lemma~\ref{lem:2.2.5} applies to it; Lemma~\ref{lem:3.1.4}~(a) transfers the estimate to
-  $(A, B, C, D)$.
+  $(A, B, C, D)$. Lemma~\ref{lem:2.2.5} needs $\norm{G^K(z_0)} < \Hnorm{G^K}$, which fails when
+  $G^K$ is constant and $\Hnorm{G^K} < 1/r$ (Finding~F14). Lean applies
+  Lemma~\ref{lem:2.2.5-general} with $\rho := r$ instead.
 \end{proof}
 
 \begin{lemma}[p.~37]
   \label{lem:3.2.9}
-  \uses{def:2.1.2, def:3.2.1}
+  \uses{def:2.1.1, def:2.1.2, def:3.2.1, def:certificate}
+  \lean{LureStability.BoundedRealLemma.exists_posDef_storage_of_minimal,
+    LureStability.BoundedRealLemma.certificate_of_minimal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $K \in \F^{m \times p}$ and
   $r > 0$. Then there is a positive definite $P = P^*$ satisfying the estimate of
-  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there.
+  Lemma~\ref{lem:3.2.8}, and $\Pi$ and $c$ as there. Lean states the positive definite $P$ and
+  the estimate, since $\Pi = I$ then serves. It also concludes that $(A, B, C, D)$, $K$ and $r$
+  have a certificate (Definition~\ref{def:certificate}).
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.4}
-  The thesis omits the proof (``similarly''). A route: argue as for
-  Lemma~\ref{lem:3.2.8} with Lemma~\ref{lem:2.2.4} in place of Lemma~\ref{lem:2.2.3}.
-  This needs the loop-shifted system to be controllable and observable, which
-  Lemma~\ref{lem:3.1.4}~(c) does not state; the same Hautus argument, run over all
-  $\lambda \in \C$, gives it. Observability makes $P$ positive definite, so $\Pi = I$.
+  \uses{lem:3.1.4, lem:3.2.7, lem:2.2.6, lem:2.2.1, lem:controllable-preserved,
+    lem:controllable-kernel}
+  \leanok
+  The thesis omits the proof (``similarly''). Argue as for Lemma~\ref{lem:3.2.8}: $K$ is
+  admissible and $\Hnorm{G^K} \le 1/r$ (Lemma~\ref{lem:3.2.7}), and the loop-shifted system is
+  controllable and observable (Lemma~\ref{lem:controllable-preserved}). So
+  Lemma~\ref{lem:2.2.6} in its general form, with $\rho := r$, gives a positive semi-definite
+  $P$ with $\ker P \subseteq \ker C_K$ and the estimate for $(A_K, B_K, C_K, D_K)$, which
+  Lemma~\ref{lem:3.1.4}~(a) transfers to $(A, B, C, D)$. If $P\xi = 0$, the estimate with input
+  $0$ gives $0 \le V(A_K\xi) \le -r^2 \norm{C_K\xi}^2$, so $PA_K\xi = 0$ by
+  Lemma~\ref{lem:2.2.1}. Hence $\ker P$ is invariant under $A_K$ and lies in $\ker C_K$. So
+  $C_K A_K^k \xi = 0$ for every $k$ and every $\xi \in \ker P$, and observability gives
+  $\ker P = 0$.
 \end{proof}
 
 \begin{lemma}[p.~38]
   \label{lem:3.2.10}
   \uses{def:2.2.7, def:loop-shift}
+  \lean{LureStability.LinearSystem.hInfNorm_le_iff_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
   $\lambda \in \C \setminus \{0\}$ with $\lambda I \in \AC(D)$. Then
   $\Hnorm{G} \le 1/\abs{\lambda}$ if and only if $I + 2\lambda G^{\lambda I}$ is positive
-  real.
+  real. Lean states this for complex systems; for $\F = \R$ apply it to the complexified system.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.10}
+  \uses{lem:2.2.10, cor:3.2.11}
+  \leanok
   Thesis p.~38: apply Lemma~\ref{lem:2.2.10} to
-  $F := (I + \lambda G)(I - \lambda G)^{-1} = I + 2\lambda G^{\lambda I}$.
+  $F := (I + \lambda G)(I - \lambda G)^{-1} = I + 2\lambda G^{\lambda I}$. Lean derives it from
+  Corollary~\ref{cor:3.2.11} with $K := \lambda I$, since
+  $\Hnorm{\lambda G} = \abs{\lambda}\,\Hnorm{G}$.
 \end{proof}
 
 \begin{corollary}[p.~38]
   \label{cor:3.2.11}
   \uses{def:2.2.7, def:loop-shift}
+  \lean{LureStability.LinearSystem.hInfNorm_mul_le_one_iff_isPositiveReal,
+    LureStability.cayley_one_add_two_smul, LureStability.LinearSystem.mapOutput,
+    LureStability.LinearSystem.transferFunction_mapOutput,
+    LureStability.LinearSystem.transferFunction_of_finite,
+    LureStability.isClosed_setOf_posSemidef_conjTranspose_add}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$ and let
   $K \in \AC(D)$ be square. Then $\Hnorm{KG} \le 1$ if and only if $I + 2KG^K$ is
-  positive real.
+  positive real. Lean states this for complex systems, as Lemma~\ref{lem:3.2.10}.
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:2.2.10}
+  \uses{lem:2.2.10, lem:3.1.3, lem:3.1.4}
+  \leanok
   The thesis gives no proof (``the same technique''): apply Lemma~\ref{lem:2.2.10} to
-  $(I + KG)(I - KG)^{-1} = I + 2KG^K$.
+  $(I + KG)(I - KG)^{-1} = I + 2KG^K$. In Lean: let $z \in \Ext$ be outside the finite set
+  $\sigma(A) \cup \sigma(A_K)$. By Lemmas~\ref{lem:3.1.3} and~\ref{lem:3.1.4},
+  $KG^K(z) = N(I - N)^{-1}$ with $N := KG(z)$. The Cayley transform of
+  $I + 2N(I - N)^{-1}$ is $-N$, so by Lemma~\ref{lem:2.2.10} for a single matrix,
+  $\norm{KG(z)} \le 1$ exactly when $I + 2KG^K(z)$ has positive semi-definite Hermitian part.
+  Both are closed conditions on the transfer function of a system: $KG$ is that of
+  $(A, B, KC, KD)$, and $I + 2KG^K$ that of $(A_K, B_K, 2KC_K, I + 2KD_K)$. A closed condition
+  that holds on $\Ext$ outside a finite set holds on all of $\Ext$. Where $zI - A$ is invertible
+  the transfer function is continuous at $z$; elsewhere Lean's value is $D$, its limit at
+  infinity.
 \end{proof}
 
 \begin{proposition}[p.~38]
   \label{prop:3.2.12}
   \uses{def:3.2.1, def:2.2.7}
+  \lean{LureStability.LinearSystem.ball_subset_stabilizingFeedback_tfae,
+    LureStability.exists_norm_eq_smul_one_mem_admissibleFeedback}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, m; \F)$ have transfer function $G$, let $r > 0$ and
   $K \in \F^{m \times m}$. The following are equivalent:
   (a) $\BC(K, r) \subseteq \SC(G)$;
   (b) $\Hnorm{G^K} \le 1/r$;
   (c) there is $\lambda \in \C$ with $\abs{\lambda} = r$, $\lambda I + K \in \AC(D)$ and
   $I + 2\lambda G^{\lambda I + K}$ positive real.
+  In Lean, $K$ is complex (Finding~F1), and (b) and (c) also ask $K \in \SC(G)$, as in
+  Lemma~\ref{lem:3.2.7}: Lean's $\SC(G)$ asks $A_K$ to be Schur stable, which the transfer
+  function does not see.
 \end{proposition}
 
 \begin{proof}
   \uses{lem:3.2.7, lem:3.2.10, lem:3.1.5}
+  \leanok
   Thesis p.~39: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}; (a)$\Leftrightarrow$(c)
   by Lemmas~\ref{lem:3.2.10} and~\ref{lem:3.1.5}, choosing $\lambda$ off the finitely many
-  zeros of $\det(I - \lambda D^K)$.
+  zeros of $\det(I - \lambda D^K)$. In Lean, (b)$\Leftrightarrow$(c) applies
+  Lemma~\ref{lem:3.2.10} to the loop-shifted system $(A_K, B_K, C_K, D_K)$. For
+  (b)$\Rightarrow$(c), $\det(I - \lambda D^K) = 0$ with $\lambda \ne 0$ makes $1/\lambda$ an
+  eigenvalue of $D^K$. The circle $\abs{\lambda} = r$ is infinite, so it contains a $\lambda$ that
+  avoids these finitely many points.
 \end{proof}
 
 \begin{lemma}[p.~39; proof in Appendix~A.1, p.~201]
@@ -288,25 +390,41 @@
 \begin{definition}[Complex structured stability radius; p.~39]
   \label{def:3.2.14}
   \uses{def:2.1.1, def:schur-stable}
+  \lean{LureStability.stabilityRadius, LureStability.stabilityRadius_eq_zero_of_not_schurStable}
+  \leanok
   For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with $\sigma(A) \subseteq \Disc$,
   $\rC(A; B, C) := \inf\{\norm{M} : M \in \C^{m \times p},\ \sigma(A + BMC) \not\subseteq \Disc\}$.
+  Lean defines $\rC$ for every $A$, with values in $[0, \infty]$. It is $0$ when $A$ is not Schur
+  stable, as $M = 0$ destabilises.
 \end{definition}
 
 \begin{proposition}[p.~40]
   \label{prop:3.2.15}
   \uses{def:3.2.14, def:2.2.2}
+  \lean{LureStability.LinearSystem.stabilityRadius_eq_inv_hInfNorm}
+  \leanok
   Let $(A, B, C, 0) \in \Sys(m, n, p; \C)$ have transfer function $G$. Then
   $\rC(A; B, C) = \Hnorm{G}^{-1}$. (Definition~\ref{def:3.2.14} requires
-  $\sigma(A) \subseteq \Disc$; Finding~F5.)
+  $\sigma(A) \subseteq \Disc$; Finding~F5.) Lean states it over $\F$, with $\Hnorm{G}^{-1}$ in
+  $[0, \infty]$.
 \end{proposition}
 
 \begin{proof}
-  Cited: Hinrichsen and Pritchard~[27, Proposition~2.1]. The plan proves it in Stage~5.4.
+  \uses{lem:3.2.7, lem:radius-ball}
+  \leanok
+  Cited: Hinrichsen and Pritchard~[27, Proposition~2.1]. In Lean: for $r > 0$,
+  Lemma~\ref{lem:radius-ball} and Lemma~\ref{lem:3.2.7} with $K = 0$ give
+  $r \le \rC(A; B, C) \iff \BC(0, r) \subseteq \SC(G) \iff \Hnorm{G} \le 1/r$, as
+  $0 \in \SC(G)$ when $\sigma(A) \subseteq \Disc$. The proof of Lemma~\ref{lem:3.2.7} contains
+  the usual argument: if $\norm{G(z)} > 1/r$ at some $\abs{z} > 1$, a rank-one $M$ with
+  $\norm{M} < r$ puts $z$ in $\sigma(A + BMC)$.
 \end{proof}
 
 \begin{corollary}[p.~40]
   \label{cor:3.2.16}
   \uses{def:3.2.1, def:3.2.14}
+  \lean{LureStability.BoundedRealLemma.stabilityRadius_tfae}
+  \leanok
   Let $(A, B, C, 0) \in \Sys(m, n, p; \F)$ have transfer function $G$ and let
   $K \in \F^{m \times p}$. The following are equivalent:
   (a) $\BC(K, r) \subseteq \SC(G)$;
@@ -317,50 +435,71 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:3.2.7, prop:3.2.15, lem:3.1.4, lem:3.2.2}
-  The thesis gives no proof: (a)$\Leftrightarrow$(b) is Lemma~\ref{lem:3.2.7}, and
-  (b)$\Leftrightarrow$(c) is Proposition~\ref{prop:3.2.15} for the loop-shifted system,
-  whose transfer function is $G^K$ and whose state matrix is stable by
-  Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}.
+  \uses{lem:3.2.7, cor:3.2.6, lem:3.1.4, lem:3.2.2, lem:radius-ball}
+  \leanok
+  The thesis gives no proof. In Lean: (a)$\Leftrightarrow$(c) by Corollary~\ref{cor:3.2.6},
+  which turns (a) into $\BC(0, r) \subseteq \SC(G^K)$, and Lemma~\ref{lem:radius-ball} for the
+  loop-shifted system $(A_K, B_K, C_K, 0)$. (a)$\Rightarrow$(b) is Lemma~\ref{lem:3.2.7}. For
+  (b)$\Rightarrow$(a), $(A_K, B_K, C_K, 0)$ is stabilizable and detectable by
+  Lemma~\ref{lem:3.1.4}, so Lemma~\ref{lem:3.2.2} makes $A_K$ Schur stable, and
+  Lemma~\ref{lem:3.2.7} applies. In Lean $K$ ranges over $\C^{m \times p}$ and the bounded real
+  lemma is a named hypothesis, for Lemma~\ref{lem:3.2.2}.
 \end{proof}
 
 \begin{corollary}[p.~40]
   \label{cor:3.2.17}
   \uses{def:3.2.1, def:3.2.14}
+  \lean{LureStability.LinearSystem.stabilityRadius_eq_iSup}
+  \leanok
   For $(A, B, C, 0) \in \Sys(m, n, p; \F)$ with transfer function $G$,
   $\rC(A; B, C) = \sup\{r \ge 0 : \BC(0, r) \subseteq \SC(G)\}$. The thesis writes
-  $\BC(K, r)$ with $K$ unbound, and $\rC$ needs $\sigma(A) \subseteq \Disc$ (Finding~F5).
+  $\BC(K, r)$ with $K$ unbound, and $\rC$ needs $\sigma(A) \subseteq \Disc$ (Finding~F5). With
+  Lean's $\rC$ no assumption on $\sigma(A)$ is needed: both sides are $0$ when $A$ is not Schur
+  stable.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:3.2.15, lem:3.2.7}
-  The thesis gives no proof: Proposition~\ref{prop:3.2.15} and Lemma~\ref{lem:3.2.7} with
-  $K = 0$.
+  \uses{lem:radius-ball}
+  \leanok
+  The thesis gives no proof. By Lemma~\ref{lem:radius-ball}, the $r \ge 0$ with
+  $\BC(0, r) \subseteq \SC(G)$ are those with $r \le \rC(A; B, C)$.
 \end{proof}
 
 \begin{lemma}[p.~40; also Appendix~A.1, p.~202]
   \label{lem:3.2.18}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.isOpen_stabilizingFeedback}
+  \leanok
   $\SC(G)$ is open in $\C^{m \times p}$.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.2.7}
+  \uses{lem:3.2.7, lem:schur-bounded}
+  \leanok
   Thesis pp.~40 and~202: for $M \in \SC(G)$, Lemma~\ref{lem:3.2.7} gives
-  $\BC(M, \Hnorm{G^M}^{-1}) \subseteq \SC(G)$.
+  $\BC(M, \Hnorm{G^M}^{-1}) \subseteq \SC(G)$. In Lean, $\Hnorm{G^M} \le c$ for some
+  $c \ge 1$ by Lemma~\ref{lem:schur-bounded}, and the ball is $\BC(M, 1/c)$.
 \end{proof}
 
 \begin{lemma}[p.~40; proof in Appendix~A.1, p.~201]
   \label{lem:3.2.19}
   \uses{def:3.2.1, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.negDef_subset_stabilizingFeedback_iff}
+  \leanok
   Let $G \in \F(z)^{m \times m}$ and
   $\mathbb{M} := \{K \in \C^{m \times m} : K + K^* \text{ is negative definite}\}$. Then
-  $\mathbb{M} \subseteq \SC(G)$ if and only if $G$ is positive real.
+  $\mathbb{M} \subseteq \SC(G)$ if and only if $G$ is positive real. Lean states it for a
+  stabilizable and detectable system with transfer function $G$, because its $\SC(G)$ asks for
+  $A_K$ to be Schur stable.
 \end{lemma}
 
 \begin{proof}
-  \uses{prop:3.2.12, lem:2.2.10}
+  \uses{prop:3.2.12, lem:2.2.10, lem:3.2.2, lem:3.2.7, lem:3.2.10, lem:neg-def-balls,
+    lem:pr-scaled}
+  \leanok
   Thesis pp.~201--202: $\mathbb{M} = \bigcup_{r > 0} \BC(-rI, r)$; $G$ is positive real if
   and only if $2rG + I$ is for every $r > 0$; then Proposition~\ref{prop:3.2.12} and
-  Lemma~\ref{lem:2.2.10}. The thesis notes that nothing later uses this lemma.
+  Lemma~\ref{lem:2.2.10}. In Lean these are Lemmas~\ref{lem:neg-def-balls}
+  and~\ref{lem:pr-scaled}, and Lemmas~\ref{lem:3.2.7}, \ref{lem:3.2.10} and~\ref{lem:3.2.2}
+  show that $\BC(-rI, r) \subseteq \SC(G)$ exactly when $I + 2rG$ is positive real. The thesis notes that nothing later uses this lemma.
 \end{proof}
