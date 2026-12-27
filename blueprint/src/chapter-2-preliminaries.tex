@@ -8,8 +8,11 @@
 \begin{definition}[Linear systems; p.~19]
   \label{def:2.1.1}
   \uses{def:schur-stable}
-  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Stabilizable,
-    LureStability.LinearSystem.Detectable}
+  \lean{LureStability.LinearSystem, LureStability.LinearSystem.Controllable,
+    LureStability.LinearSystem.Observable, LureStability.LinearSystem.Stabilizable,
+    LureStability.LinearSystem.Detectable, LureStability.LinearSystem.complexify,
+    LureStability.LinearSystem.transferFunction}
+  \leanok
   A linear state-space system is a quadruple
   $(A, B, C, D) \in \F^{n \times n} \times \F^{n \times m} \times \F^{p \times n} \times \F^{p \times m}$;
   these form the set $\Sys(m, n, p; \F)$. Its transfer function is
@@ -51,19 +54,31 @@
 
 \begin{definition}[Hardy space; p.~21]
   \label{def:2.2.2}
+  \lean{LureStability.hInfNorm, LureStability.hInfNorm_le_ofReal_iff}
+  \leanok
   $\Hinf = \Hinf(\Ext, \C^{p \times m})$ is the space of bounded analytic
   $F \colon \Ext \to \C^{p \times m}$, normed by $\Hnorm{F} := \sup_{z \in \Ext} \norm{F(z)}$.
+  Lean defines only the norm, for any $F \colon \C \to \C^{p \times m}$, as a supremum in
+  $[0, \infty]$, so an unbounded $F$ has norm $\infty$.
 \end{definition}
 
 \begin{lemma}[Bounded real lemma, stabilizable and detectable systems; p.~22]
   \label{lem:2.2.3}
   \uses{def:2.1.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma, LureStability.LinearSystem.IsDissipative,
+    LureStability.BoundedRealLemma.exists_posSemidef_isDissipative}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, $\Hnorm{G} \le 1$ and $\norm{G(z_0)} < 1$ for some $\abs{z_0} = 1$. Then
   there are matrices $L$, $W$ and a positive semi-definite $P = P^* \in \F^{n \times n}$ with
   \[
     A^*PA - P + C^*C = -L^*L, \quad A^*PB + C^*D = -L^*W, \quad B^*PB + D^*D = I - W^*W.
   \]
+  Lean states the complex case as a named hypothesis in dissipation-inequality form: there is
+  a positive semi-definite $P$ with
+  $\ip{P(A\xi + Bu)}{A\xi + Bu} - \ip{P\xi}{\xi} \le \norm{u}^2 - \norm{C\xi + Du}^2$ for all
+  $\xi$ and $u$. The equations above give this with slack $\norm{L\xi + Wu}^2$. The case
+  $\F = \R$ is derived from the complex one (Finding~F3).
 \end{lemma}
 
 \begin{proof}
@@ -71,7 +86,8 @@
   Cited: Wimmer~[62, Theorem~5.3], which is complex; the thesis extends it to $\F = \R$ by
   inspection (Finding~F3). Before citing it, the thesis notes $\sigma(A) \subseteq \Disc$,
   which is Lemma~\ref{lem:3.2.2}. In Lean this is the named hypothesis
-  \texttt{BoundedRealLemma}.
+  \texttt{BoundedRealLemma}. For $\F = \R$, Lean applies it to the complexified system and
+  takes the real part of $P$: for real $\xi$, $\ip{P\xi}{\xi} = \ip{(\operatorname{Re} P)\xi}{\xi}$.
 \end{proof}
 
 \begin{lemma}[Bounded real lemma, minimal systems; p.~22]
@@ -91,6 +107,8 @@
 \begin{lemma}[p.~23]
   \label{lem:2.2.5}
   \uses{def:2.1.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.exists_storage}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G \in \Hinf$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. Then
   there is a positive semi-definite $P = P^*$ such that $V(\xi) := \ip{P\xi}{\xi}$ satisfies
@@ -103,10 +121,12 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:2.2.3, lem:2.2.1}
+  \uses{lem:2.2.5-general, lem:2.2.1}
+  \leanok
   Thesis pp.~23--24: apply Lemma~\ref{lem:2.2.3} to $(A, \rho B, C, \rho D)$ with
   $\rho := \Hnorm{G}^{-1}$, expand $V(x(t+1)) - V(x(t))$ with the bounded real equations,
-  and take $\Pi$ from Lemma~\ref{lem:2.2.1}.
+  and take $\Pi$ from Lemma~\ref{lem:2.2.1}. Lean applies Lemma~\ref{lem:2.2.5-general} with
+  $\rho := \Hnorm{G}^{-1}$.
 \end{proof}
 
 \begin{lemma}[p.~24]
