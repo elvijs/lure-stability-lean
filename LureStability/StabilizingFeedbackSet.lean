@@ -1,5 +1,6 @@
 module
 
+public import LureStability.BoundedTransferFunction
 public import LureStability.SmallGain
 public import LureStability.StandardCircleCriterion
 
@@ -53,33 +54,6 @@ variable {𝕜 : Type*} [RCLike 𝕜] {m n p : ℕ}
 /-! ### Lemma 3.2.18 -/
 
 namespace LinearSystem
-
-/-- A Schur stable system has a bounded transfer function on `|z| ≥ 1`: `G` is continuous there,
-and `G(z) → D` as `|z| → ∞`. -/
-theorem exists_norm_transferFunction_le_of_schurStable (T : LinearSystem ℂ m n p)
-    (hA : SchurStable T.A) : ∃ c, ∀ z : ℂ, 1 ≤ ‖z‖ → ‖T.transferFunction z‖ ≤ c := by
-  have hcont : ContinuousOn T.transferFunction {z : ℂ | 1 ≤ ‖z‖} := fun z hz ↦
-    (T.continuousAt_transferFunction (isUnit_iff_ne_zero.mpr
-      (schurStable_iff_det.mp hA z hz))).continuousWithinAt
-  -- Outside a bounded set, `‖G(z)‖ < ‖D‖ + 1`; the rest of `|z| ≥ 1` is compact.
-  have hev : ∀ᶠ z in Bornology.cobounded ℂ, ‖T.transferFunction z‖ < ‖T.D‖ + 1 :=
-    T.tendsto_transferFunction_cobounded.norm.eventually (gt_mem_nhds (lt_add_one _))
-  have hFc : IsClosed ({z : ℂ | 1 ≤ ‖z‖} ∩
-      (fun z ↦ ‖T.transferFunction z‖) ⁻¹' Set.Ici (‖T.D‖ + 1)) :=
-    hcont.norm.preimage_isClosed_of_isClosed (isClosed_le continuous_const continuous_norm)
-      isClosed_Ici
-  have hFb : Bornology.IsBounded ({z : ℂ | 1 ≤ ‖z‖} ∩
-      (fun z ↦ ‖T.transferFunction z‖) ⁻¹' Set.Ici (‖T.D‖ + 1)) := by
-    refine (Bornology.isBounded_compl_iff.mpr (Bornology.isCobounded_def.mpr hev)).subset ?_
-    intro z hz
-    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_lt]
-    exact hz.2
-  obtain ⟨c, hc⟩ := (Metric.isCompact_of_isClosed_isBounded hFc hFb).exists_bound_of_continuousOn
-    (hcont.mono Set.inter_subset_left)
-  refine ⟨max c (‖T.D‖ + 1), fun z hz ↦ ?_⟩
-  by_cases hzD : ‖T.D‖ + 1 ≤ ‖T.transferFunction z‖
-  · exact (hc z ⟨hz, hzD⟩).trans (le_max_left _ _)
-  · exact (not_le.mp hzD).le.trans (le_max_right _ _)
 
 /-- Lemma 3.2.18: `S_C(G)` is open. For `K ∈ S_C(G)`, `A_K` is Schur stable, so `‖G^K(z)‖ ≤ c` on
 `|z| > 1` for some `c ≥ 1`, and Lemma 3.2.7 gives `B_C(K, 1/c) ⊆ S_C(G)`. -/
