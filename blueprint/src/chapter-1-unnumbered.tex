@@ -770,3 +770,27 @@
   $\operatorname{Re}\ip{(I + 2rG(z))x}{x} = \norm{x}^2 + 2r\operatorname{Re}\ip{G(z)x}{x}$.
   If this is non-negative for every $r > 0$, then so is $\operatorname{Re}\ip{G(z)x}{x}$.
 \end{proof}
+
+\begin{lemma}[A bounded transfer function gives Schur stability]
+  \label{lem:hinf-schur}
+  \uses{def:2.1.1, def:2.2.2, def:schur-stable}
+  \lean{LureStability.LinearSystem.schurStable_of_hInfNorm_ne_top,
+    LureStability.LinearSystem.schurStable_of_norm_transferFunction_le,
+    LureStability.LinearSystem.exists_norm_le_mul_norm_of_smul_eq}
+  \leanok
+  If $(A, B, C, D)$ is stabilizable and detectable and $\Hnorm{G} < \infty$, then $A$ is Schur
+  stable. This is the direction of Lemma~\ref{lem:3.2.2} that the thesis uses, and its proof does
+  not use the bounded real lemma.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:schur-bounded}
+  \leanok
+  Let $A + BF$ and $A + HC$ be Schur stable, and let $z\xi = A\xi + v$ with $\abs{z} > 1$. The
+  solution $x$ of $zx = (A + BF)x + v$ is bounded by a multiple of $\norm{v}$. Then
+  $e := \xi - x$ solves $ze = Ae + Bu$ with $u := -Fx$, so $Ce = G(z)u - Du$ is bounded, and so is
+  $e$, as $ze = (A + HC)e + (Bu - HCe)$. So $\norm{\xi} \le M\norm{v}$ with $M$ independent of
+  $z$. If $A$ had an eigenvalue of modulus at least $1$, take one, $\mu$, of largest modulus, with
+  eigenvector $w$. For $t > 0$, $z := (1 + t)\mu$ and $\xi := (t\mu)^{-1}w$ solve
+  $z\xi = A\xi + w$, so $1 \le Mt\abs{\mu}$ for every $t > 0$, a contradiction.
+\end{proof}

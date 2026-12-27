@@ -62,9 +62,9 @@ Phase 3 proves the main results from the certificate. Phase 4 then derives the c
 
 | Name | Thesis | Used by | Plan |
 |---|---|---|---|
-| `BoundedRealLemma` | Lemma 2.2.3, citing Wimmer [62, Thm 5.3] | Lemmas 2.2.4–2.2.6, 3.2.8, 3.2.9 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. A proof is a later block. |
+| `BoundedRealLemma` | Lemma 2.2.3, citing Wimmer [62, Thm 5.3] | Lemmas 2.2.4–2.2.6, 3.2.8, 3.2.9 and everything after them | Stated over ℂ in dissipation-inequality form; the real case is derived in Stage 4.4. Phase 6 proves it. |
 | `PositiveRealLemma` | Lemma 2.2.8, citing [28] | Lemmas 2.2.9 and 3.2.13, which nothing later uses | Optional. Stated over ℂ (Finding F6). |
-| `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | Its direction "stabilisable, detectable and G ∈ H∞ imply σ(A) ⊆ 𝔻" follows from `BoundedRealLemma` (Stage 4.15). A proof of the rest is a later block. |
+| `StableIffStabilisableDetectableHInf` | Lemma 3.2.2, citing [42, Thm 2] | Only the match between our S_C and Definition 3.2.1 | Its direction "stabilisable, detectable and G ∈ H∞ imply σ(A) ⊆ 𝔻" follows from `BoundedRealLemma` (Stage 4.15), and Stage 6.1 proves it without that lemma. A proof of the rest is a later block. |
 
 Three further cited results are planned as theorems rather than hypotheses:
 
@@ -158,9 +158,28 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
+### Phase 6: the bounded real lemma
+
+This phase proves `BoundedRealLemma` and then removes it as a hypothesis. It needs only the dissipation inequality, not Wimmer's Riccati equation.
+
+| Stage | Content | Status |
+|---|---|---|
+| 6.1 | Lemma 3.2.2, "stabilisable, detectable and G ∈ H∞ imply σ(A) ⊆ 𝔻", without the bounded real lemma. | done |
+| 6.2 | The available storage: if for every ξ the energies Σ_{t<T} (‖y(t)‖² − ‖u(t)‖²) from x(0) = ξ are bounded above over all T and u, then their supremum V(ξ) is ⟨Pξ, ξ⟩ for some P ≥ 0, and V satisfies the dissipation inequality. | todo |
+| 6.3 | The energy estimate, by the discrete Fourier transform. Let A be Schur stable, and let φ be a polynomial of degree d with ‖G(z)a + φ(z)C(zI − A)⁻¹b‖² ≤ ‖a‖² + ‖b‖² for all \|z\| = 1, a and b. Then the energies from x(0) = φ(A)b are at most ‖b‖². | todo |
+| 6.4 | The polynomial φ. If ‖G‖_H∞ ≤ 1 and ‖G(z₀)‖ < 1 for some \|z₀\| = 1, then some φ satisfies the condition of Stage 6.3 and has all its zeros on \|z\| = 1, so φ(A) is invertible. | todo |
+| 6.5 | `BoundedRealLemma` as a theorem. | todo |
+| 6.6 | Remove the hypothesis `BoundedRealLemma` from every statement. | todo |
+
+The argument, with the points to check:
+
+- **Stage 6.2.** The energy q_T(ξ, u) is a quadratic form in (ξ, u) jointly. So q_T(ξ + ξ', u + u') + q_T(ξ − ξ', u − u') = 2q_T(ξ, u) + 2q_T(ξ', u'), and the supremum over u satisfies the parallelogram law. V ≥ 0 because u = 0 is allowed. Starting with one step (ξ, u) gives V(Aξ + Bu) + ‖y‖² − ‖u‖² ≤ V(ξ).
+- **Stage 6.3.** Write φ(z) = Σ φ_k z^k. Drive the state with v(t) := φ_{d−t}b for t ≤ d and the input with 0, so that x(d + 1) = φ(A)b, and then apply u. Take the N-periodic response to this pair for large N. At each N-th root of unity ω the transform of the output is G(ω)û(ω) + ω^{-d}φ(ω)C(ωI − A)⁻¹b, up to the convention for shifts. The assumption and Parseval for ℤ/N give Σ‖y‖² ≤ Σ‖u‖² + ‖b‖². As N → ∞ the periodic response tends to the response from rest, because A^N → 0.
+- **Stage 6.4.** On \|z\| = 1, I − GG* ≥ δI with δ := det(I − GG*), because the eigenvalues of I − GG* are in [0, 1]. The product \|det(zI − A)\|^{2p} δ is \|Q\| for a polynomial Q, and Q ≠ 0 because δ(z₀) > 0. Let φ be a small multiple of the product of the factors of Q with zeros on \|z\| = 1. The other factors are bounded below there, so \|φ\|²‖C(zI − A)⁻¹‖² ≤ δ, which is what Stage 6.3 needs. This is where ‖G(z₀)‖ < 1 enters. It is the step that deals with uncontrollable states.
+
 ## Later blocks
 
-- **Cited results.** Prove Lemma 3.2.2, then the bounded real lemma: first with strict inequality, then Wimmer's non-strict version for stabilisable and detectable systems. The non-strict version is research-level.
+- **Cited results.** The rest of Lemma 3.2.2, and optionally Lemma 2.2.8.
 - **Part II** (Chapters 7–10, Appendices C–D, Proposition 5.1.15 with Finding F10). Carathéodory and maximal solutions (Appendix D); the chain rule for absolutely continuous functions (Lemma 7.2.4); the continuous-time Lyapunov equation and bounded real lemma (proved in Appendix C); Proposition 8.2.1; Theorem 9.2.1; Corollaries 9.3.2–9.3.3.
 - **Part III** (Chapters 11–13). Polynomial matrices (row reduced, unimodular, coprime); the Z-transform; realisation theory (Theorems 11.3.3, 11.4.5 and 11.4.8); then Propositions 12.1.7 and 12.1.10 and Theorem 12.1.13.
 
