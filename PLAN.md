@@ -154,7 +154,7 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 5.6 | Proposition 4.3.2, part 1: the system (A_{K₁}, B_{K₁}, LC_{K₁}, LD_{K₁}) of its proof and B_C(−LL♯, 1) ⊆ S_C(LG^{K₁}), with the correction from Finding F19. | done |
 | 5.7 | Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | done |
 | 5.8 | Corollary 5.5.5, whose proof is that of Proposition 5.4.1 with Proposition 5.5.3; its key step (5.5.6) needs δ > 0 (Finding F21). | done |
-| 5.9 | Lemmas 3.2.18–3.2.19. | todo |
+| 5.9 | Lemmas 3.2.18–3.2.19; Lemma 3.2.19 for stabilizable and detectable systems. | done |
 
 Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and 3.2.13 (through `PositiveRealLemma`) and the rest of Appendix A.1.
 
@@ -212,4 +212,5 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 
 - One branch per stage, named `stage/<id>-<slug>`. Commits follow Conventional Commits.
 - Pull request titles read `Stage <id>: <summary>`. The description lists the thesis references, the verification checklist and any statement cards.
-- Elvijs reviews and merges. Each stage's pull request also updates that stage's status in this file.
+- Every pull request targets `main`. Its description names the pull request it depends on, and links to a comparison that shows only its own changes. The next one to review is the one that depends on nothing open.
+- Elvijs reviews and merges, with merge commits, so that the later branches keep a shared history with `main`. Each stage's pull request also updates that stage's status in this file.

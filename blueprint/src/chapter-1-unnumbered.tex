@@ -722,3 +722,51 @@
   For $D = 0$ every $M$ is admissible and $A_M = A + BMC$. So both conditions say that
   $A + BMC$ is Schur stable whenever $\norm{M} < r$.
 \end{proof}
+
+\begin{lemma}[Transfer functions of Schur stable systems are bounded]
+  \label{lem:schur-bounded}
+  \uses{def:2.2.2, def:schur-stable}
+  \lean{LureStability.LinearSystem.exists_norm_transferFunction_le_of_schurStable}
+  \leanok
+  If $A$ is Schur stable, then the transfer function of $(A, B, C, D)$ is bounded on
+  $\abs{z} \ge 1$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $G$ is continuous on $\abs{z} \ge 1$ and tends to $D$ as $\abs{z} \to \infty$.
+\end{proof}
+
+\begin{lemma}[The set $\mathbb{M}$ as a union of balls]
+  \label{lem:neg-def-balls}
+  \lean{LureStability.ball_neg_smul_one_subset_negDef,
+    LureStability.exists_mem_ball_neg_smul_one,
+    LureStability.exists_re_inner_le_neg_mul_norm_sq,
+    LureStability.posDef_neg_add_conjTranspose_iff,
+    LureStability.norm_add_smul_one_apply_sq}
+  \leanok
+  $\{K \in \C^{m \times m} : K + K^* \text{ is negative definite}\} =
+  \bigcup_{r > 0} \BC(-rI, r)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\norm{(K + rI)x}^2 = \norm{Kx}^2 + 2r\operatorname{Re}\ip{Kx}{x} + r^2\norm{x}^2$. So
+  $\norm{K + rI} < r$ gives $\operatorname{Re}\ip{Kx}{x} < 0$ for $x \ne 0$. Conversely, by
+  compactness of the unit sphere, $\operatorname{Re}\ip{Kx}{x} \le -c\norm{x}^2$ for some
+  $c > 0$, and $r := \norm{K}^2/c + c$ has $\norm{K + rI} \le r - c/2$.
+\end{proof}
+
+\begin{lemma}[Positive realness of $I + 2rG$]
+  \label{lem:pr-scaled}
+  \uses{def:2.2.7}
+  \lean{LureStability.isPositiveReal_iff_forall_one_add_smul}
+  \leanok
+  $G$ is positive real if and only if $I + 2rG$ is positive real for every $r > 0$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\operatorname{Re}\ip{(I + 2rG(z))x}{x} = \norm{x}^2 + 2r\operatorname{Re}\ip{G(z)x}{x}$.
+  If this is non-negative for every $r > 0$, then so is $\operatorname{Re}\ip{G(z)x}{x}$.
+\end{proof}

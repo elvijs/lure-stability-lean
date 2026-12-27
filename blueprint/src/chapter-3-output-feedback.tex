@@ -468,26 +468,38 @@
 \begin{lemma}[p.~40; also Appendix~A.1, p.~202]
   \label{lem:3.2.18}
   \uses{def:3.2.1}
+  \lean{LureStability.LinearSystem.isOpen_stabilizingFeedback}
+  \leanok
   $\SC(G)$ is open in $\C^{m \times p}$.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.2.7}
+  \uses{lem:3.2.7, lem:schur-bounded}
+  \leanok
   Thesis pp.~40 and~202: for $M \in \SC(G)$, Lemma~\ref{lem:3.2.7} gives
-  $\BC(M, \Hnorm{G^M}^{-1}) \subseteq \SC(G)$.
+  $\BC(M, \Hnorm{G^M}^{-1}) \subseteq \SC(G)$. In Lean, $\Hnorm{G^M} \le c$ for some
+  $c \ge 1$ by Lemma~\ref{lem:schur-bounded}, and the ball is $\BC(M, 1/c)$.
 \end{proof}
 
 \begin{lemma}[p.~40; proof in Appendix~A.1, p.~201]
   \label{lem:3.2.19}
   \uses{def:3.2.1, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.negDef_subset_stabilizingFeedback_iff}
+  \leanok
   Let $G \in \F(z)^{m \times m}$ and
   $\mathbb{M} := \{K \in \C^{m \times m} : K + K^* \text{ is negative definite}\}$. Then
-  $\mathbb{M} \subseteq \SC(G)$ if and only if $G$ is positive real.
+  $\mathbb{M} \subseteq \SC(G)$ if and only if $G$ is positive real. Lean states it for a
+  stabilizable and detectable system with transfer function $G$, because its $\SC(G)$ asks for
+  $A_K$ to be Schur stable.
 \end{lemma}
 
 \begin{proof}
-  \uses{prop:3.2.12, lem:2.2.10}
+  \uses{prop:3.2.12, lem:2.2.10, lem:3.2.2, lem:3.2.7, lem:3.2.10, lem:neg-def-balls,
+    lem:pr-scaled}
+  \leanok
   Thesis pp.~201--202: $\mathbb{M} = \bigcup_{r > 0} \BC(-rI, r)$; $G$ is positive real if
   and only if $2rG + I$ is for every $r > 0$; then Proposition~\ref{prop:3.2.12} and
-  Lemma~\ref{lem:2.2.10}. The thesis notes that nothing later uses this lemma.
+  Lemma~\ref{lem:2.2.10}. In Lean these are Lemmas~\ref{lem:neg-def-balls}
+  and~\ref{lem:pr-scaled}, and Lemmas~\ref{lem:3.2.7}, \ref{lem:3.2.10} and~\ref{lem:3.2.2}
+  show that $\BC(-rI, r) \subseteq \SC(G)$ exactly when $I + 2rG$ is positive real. The thesis notes that nothing later uses this lemma.
 \end{proof}
