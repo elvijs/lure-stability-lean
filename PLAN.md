@@ -116,29 +116,32 @@ Each row is one pull request. Every stage produces the standard artefacts listed
 | 3.2 | Proposition 4.2.1 (a). | done |
 | 3.3 | Proposition 4.2.1 (b). | done |
 | 3.4 | Proposition 4.2.1 (c). | done |
-| 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | todo |
-| 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | todo |
-| 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | todo |
-| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | todo |
+| 3.5 | Theorem 5.3.1, step 1: estimate (5.3.4) for V. | done |
+| 3.6 | Theorem 5.3.1, step 2: construction of W and its estimate. | done |
+| 3.7 | Theorem 5.3.1, step 3: V + W is an ISS-Lyapunov function. | done |
+| 3.8 | Examples 4.2.3 and 5.3.3 as negative tests, with α in Example 5.3.3 corrected as in Finding F9. Extra artefact: proofs that each conclusion fails exactly when the dropped hypothesis fails. | done |
 
 ### Phase 4: Frequency-domain bridge
 
 | Stage | Content | Status |
 |---|---|---|
-| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b); the second part of Lemma 3.1.5. | todo |
-| 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | todo |
-| 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | todo |
-| 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | todo |
-| 4.5 | Lemmas 2.2.5, 2.2.6, 3.2.8 and 3.2.9. | todo |
-| 4.6 | Proposition 4.2.1, Theorem 5.3.1 and Proposition 5.3.5 as stated in the thesis, with the correction from Finding F2; Corollaries 4.2.2, 4.2.5, 5.3.2 and 5.3.4; Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | todo |
-| 4.7 | Lemma 4.2.4, via the maximum modulus principle. | todo |
+| 4.1 | Transfer functions; Definition 2.2.2, as the H∞ norm of the transfer function for Schur stable A; Definition 3.2.1 in state-space form; Lemma 3.1.3; Lemma 3.1.4 (b); the second part of Lemma 3.1.5. | done |
+| 4.2 | Lemma 3.2.4; the identity det(zI − A_M) · det(I − DM) = det(zI − A) · det(I − G(z)M). | done |
+| 4.3 | Lemma 3.2.5; Corollary 3.2.6; Lemma 3.2.7, via the identity from 4.2. | done |
+| 4.4 | `BoundedRealLemma` over ℂ; the real case derived from it (Finding F3). | done |
+| 4.5 | Lemmas 2.2.5 and 3.2.8, with the correction from Finding F14. | done |
+| 4.6 | Proposition 4.2.1 and Theorem 5.3.1 as stated in the thesis. | done |
+| 4.7 | Lemma 4.2.4, via the maximum modulus principle. | done |
 | 4.8 | Lemma 5.5.2, with ℓ² gain ≤ ‖G‖_H∞ via Parseval; Definition 5.5.1; Proposition 5.5.3; Corollaries 5.5.4–5.5.5. | todo |
+| 4.9 | Controllability and observability (Definition 2.1.1); Lemma 2.2.4 as the named hypothesis `BoundedRealLemmaMinimal` over ℂ, with its real case; Lemmas 2.2.6 and 3.2.9, with the correction from Finding F15; Proposition 5.3.5, with the correction from Finding F2. | todo |
+| 4.10 | Corollaries 4.2.2, 4.2.5 and 5.3.2, with the corrections from Findings F16 and F17. | done |
+| 4.11 | Examples 4.2.6–4.2.8, with Example 4.2.8 corrected as in Finding F8. | done |
 
 ### Phase 5: Positive-real side
 
 | Stage | Content | Status |
 |---|---|---|
-| 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12. | todo |
+| 5.1 | Definition 2.2.7; Lemma 2.2.10; Lemma 3.2.10; Corollary 3.2.11; Proposition 3.2.12; Corollary 5.3.4. | todo |
 | 5.2 | Proposition 4.2.9; Proposition 4.3.2 (circle criterion), with the correction from Finding F7. | todo |
 | 5.3 | Proposition 5.4.1; Corollaries 5.4.2–5.4.3. | todo |
 | 5.4 | Definition 3.2.14; Proposition 3.2.15; Corollaries 3.2.16–3.2.17, with the corrections from Finding F5; Lemmas 3.2.18–3.2.19. | todo |
@@ -176,6 +179,16 @@ Optional, because nothing later in the thesis uses them: Lemmas 2.2.8, 2.2.9 and
 **F11. Typo in the proof of Lemma 2.3.1.** The proof takes H ∈ F^{n×m}; for A + HC to be defined, H ∈ F^{n×p}.
 
 **F12. Proof of Proposition 4.2.1 (c).** Global exponential stability bounds ‖y(t)‖ as well as ‖x(t)‖, but the proof bounds only ‖x(t)‖. The missing bound follows from the proof's own estimate V(x(t + 1)) − V(x(t)) ≤ −δ²‖y(t)‖². That estimate needs δ ≤ r, which the thesis uses silently; replacing δ by min(δ, r) keeps (4.2.3). Two displays also drop squares: (4.2.4) should end in −r²‖y(t)‖², and the first display of the proof of (c) should read (r − δ)²‖y(t)‖² − r²‖y(t)‖². Resolution: Stage 3.4 proves (c) as stated, with the bound on ‖y(t)‖ included.
+
+**F13. Example 4.2.3 and Proposition 4.2.1 (b).** The example's f(ξ) := diag(0, ½)ξ has ‖f(ξ)‖ = ½‖ξ‖ at ξ = (0, 1), so it does not satisfy the strict inequality (4.2.2) of Proposition 4.2.1 (b). The example therefore shows only that (a) needs ‖D^K‖ < 1/r, although the thesis claims it for (b) as well. The claim holds: the continuous f(ξ) := (0, ½ min(1, |ξ₁|) ξ₂) satisfies (4.2.2), and from x(0) = (1, 0) the output equation leaves y(0)₂ free, so the system is not globally stable. Resolution: Stage 3.8 uses this f for (b).
+
+**F14. Proof of Lemma 3.2.8.** The proof applies Lemma 2.2.5 to the loop-shifted system, which needs ‖G^K(z₀)‖ < ‖G^K‖_H∞. The hypotheses give only ‖G^K(z₀)‖ < 1/r and ‖G^K‖_H∞ ≤ 1/r. When ‖G^K‖_H∞ < 1/r and G^K is constant, Lemma 2.2.5 does not apply. An example is (A, B, C, D) = (0, 0, 0, d) with d ≠ 0, K = 0 and 0 < r < 1/|d|. The statement still holds. The proof of Lemma 2.2.5 needs only ‖G‖_H∞ ≤ 1/ρ and ‖G(z₀)‖ < 1/ρ for some |z₀| = 1, not ρ = ‖G‖_H∞⁻¹, and ρ := r gives Lemma 3.2.8. Resolution: Stage 4.5 proves Lemma 2.2.5 in this form.
+
+**F15. Hypotheses of Lemma 2.2.6.** The lemma assumes a controllable and detectable system. Its proof is "an almost identical line of reasoning" to that of Lemma 2.2.5, with Lemma 2.2.4 in place of Lemma 2.2.3, and Lemma 2.2.4 needs a controllable and observable system. The statement still holds: the quotient by the unobservable subspace is controllable and observable and has the same transfer function, and P pulls back from it. Its only use, in the proof of Lemma 3.2.9, has an observable system. Resolution: Stage 4.9 states Lemma 2.2.6 for controllable and observable systems.
+
+**F16. Corollary 4.2.2 (a) and (b).** The corollary is Proposition 4.2.1 with K = 0, and parts (a) and (b) assume ‖D‖ sup ‖f(ξ)‖/‖ξ‖ < 1 where Proposition 4.2.1 needs ‖D‖ < 1/r. The radius r is left implicit. With r := ‖G‖_H∞⁻¹, the hypothesis ‖G‖_H∞‖f(ξ)‖ ≤ ‖ξ‖ is the sector condition, but ‖D‖ < ‖G‖_H∞ can fail: ‖D‖ ≤ ‖G‖_H∞ always, with equality possible. The statements still hold. When ‖D‖ = ‖G‖_H∞, the assumption forces sup ‖f(ξ)‖/‖ξ‖ < ‖G‖_H∞⁻¹, and part (c) gives global exponential stability. Resolution: Stage 4.10 proves (a) and (b) by this case split.
+
+**F17. Corollary 4.2.5 assumes more than it needs.** The corollary assumes that the transfer function g is not constant, so that Lemma 4.2.4 gives |d^k| < 1/r. But Lemma 4.2.4 needs only that |g^k| is not the constant 1/r on |z| > 1, and the corollary's hypothesis |g^k(z₀)| < ‖g^k‖_H∞ already rules that out: if |g^k| ≡ 1/r there, then |g^k(z₀)| = 1/r ≥ ‖g^k‖_H∞ by continuity at z₀. The argument needs neither the non-constancy nor a SISO system. Resolution: Stage 4.10 states the corollary for any number of inputs and outputs, without the non-constancy assumption.
 
 ## Workflow
 
