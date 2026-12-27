@@ -36,6 +36,10 @@
 \begin{proposition}[Aizerman version of the circle criterion; p.~43]
   \label{prop:4.2.1}
   \uses{def:4.1.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isGloballyStable,
+    LureStability.BoundedRealLemma.isGloballyAsymptoticallyStable,
+    LureStability.BoundedRealLemma.isGloballyExponentiallyStable}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $K \in \F^{m \times p}$ and $r > 0$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$.
@@ -48,13 +52,17 @@
     \item[(c)] If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$
       and all $\xi$, then $(A, B, C, D, f)$ is globally exponentially stable.
   \end{enumerate}
+  Lean assumes $p \ge 1$ in (b), as the thesis does throughout.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.8, lem:2.3.1, lem:3.1.4, lem:3.2.3, lem:3.2.7, lem:2.4.2}
+  \uses{lem:3.2.8, prop:4.2.1-certificate}
+  \leanok
   Thesis pp.~44--47: combine the quadratic forms of Lemmas~\ref{lem:3.2.8}
   and~\ref{lem:2.3.1}; Lemmas~\ref{lem:3.1.4}, \ref{lem:3.2.3} and~\ref{lem:3.2.7} give the
-  estimates, and Lemma~\ref{lem:2.4.2} handles the limit in (b).
+  estimates, and Lemma~\ref{lem:2.4.2} handles the limit in (b). In Lean,
+  Lemma~\ref{lem:3.2.8} gives the certificate, and
+  Proposition~\ref{prop:4.2.1-certificate} does the rest.
 \end{proof}
 
 \begin{corollary}[p.~47]
