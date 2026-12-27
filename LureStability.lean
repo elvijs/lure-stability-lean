@@ -36,6 +36,7 @@ public import LureStability.SchurStability
 public import LureStability.SectorCondition
 public import LureStability.SmallGain
 public import LureStability.StabilityRadius
+public import LureStability.StabilizingFeedbackSet
 public import LureStability.Stabilizability
 public import LureStability.StandardCircleCriterion
 public import LureStability.StateBound
