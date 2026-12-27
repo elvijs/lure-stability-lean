@@ -303,6 +303,8 @@
 \begin{theorem}[p.~70]
   \label{thm:5.3.1}
   \uses{def:5.2.2, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isISS}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$,
   and let $\norm{G^K(z_0)} < 1/r$ for some $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$
@@ -311,16 +313,21 @@
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:3.2.8, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.8, thm:5.3.1-certificate}
+  \leanok
   Thesis pp.~70--73: take $V$ from Lemma~\ref{lem:3.2.8} and $U$ from
   Lemma~\ref{lem:2.3.1}; Lemmas~\ref{lem:5.1.8}, \ref{lem:5.1.9} and~\ref{lem:5.1.12} give
   the estimates showing that $V + \alpha_1(cU)$ is an ISS-Lyapunov function; conclude by
-  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4).
+  Proposition~\ref{prop:5.2.4}. Estimate (5.3.8) has a typo (Finding~F4). In Lean,
+  Lemma~\ref{lem:3.2.8} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does
+  the rest.
 \end{proof}
 
 \begin{corollary}[p.~73]
   \label{cor:5.3.2}
   \uses{def:5.2.2, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isISS_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, and let $\norm{G(z_0)} < \Hnorm{G}$ for some $\abs{z_0} = 1$. If there is
   $\alpha \in \Kinf$ with $\Hnorm{G}\norm{f(\xi)} \le \norm{\xi} - \alpha(\norm{\xi})$ for
@@ -328,9 +335,12 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{thm:5.3.1, lem:3.2.7}
+  \uses{thm:5.3.1-certificate, lem:2.2.5-general, lem:schur-stable-of-brl}
+  \leanok
   Thesis p.~73: Theorem~\ref{thm:5.3.1} with $K = 0$ and $r = \Hnorm{G}^{-1}$, using
-  Lemma~\ref{lem:3.2.7}.
+  Lemma~\ref{lem:3.2.7}. Lean builds the certificate for $K = 0$ as in
+  Corollary~\ref{cor:4.2.2}, and applies Theorem~\ref{thm:5.3.1-certificate} with
+  $r\alpha \in \Kinf$ in place of $\alpha$.
 \end{proof}
 
 \begin{example}[p.~73]
@@ -353,26 +363,43 @@
 \begin{corollary}[p.~74]
   \label{cor:5.3.4}
   \uses{def:5.2.2, def:2.2.7, def:loop-shift}
+  \lean{LureStability.BoundedRealLemma.isISS_of_sector}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be stabilizable and detectable with transfer
   function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
   real, and with $k := \frac12(k_1 + k_2)$ let $\abs{g^k(z_0)} < \Hnorm{g^k}$ for some
-  $\abs{z_0} = 1$. If there is $\alpha \in \Kinf$ with
-  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
-  all $\xi \in \R$, then the Lur'e system is ISS.
+  $\abs{z_0} = 1$. If $f(0) = 0$ and there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \abs{\xi}\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \abs{\xi}\alpha(\abs{\xi})$
+  for all $\xi \in \R$, then the Lur'e system is ISS.
+
+  The thesis writes $\xi\alpha(\abs{\xi})$ in place of $\abs{\xi}\alpha(\abs{\xi})$ and does
+  not assume $f(0) = 0$. The corollary needs both changes (Finding~F18). Lean reads
+  $k_1 \ne d^{-1}$ as $k_1 d \ne 1$.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:3.2.12, thm:5.3.1}
+  \uses{prop:3.2.12, thm:5.3.1, lem:sector-norm, lem:pr-loop-shift, lem:pr-admissible,
+    lem:3.2.10, lem:3.2.7, lem:schur-stable-of-brl}
+  \leanok
   Thesis pp.~74--75: with $r := \frac12(k_2 - k_1)$ the sector condition becomes
-  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$, and
+  $\abs{f(\xi) - k\xi} \le r\abs{\xi} - \alpha(\abs{\xi})$ (Lemma~\ref{lem:sector-norm}), and
+  $(1 - k_2 g)/(1 - k_1 g) = 1 - 2r g^{k_1}$ (Lemma~\ref{lem:pr-loop-shift}).
   Proposition~\ref{prop:3.2.12} turns positive realness into $\BC(k, r) \subseteq \SC(g)$;
   then Theorem~\ref{thm:5.3.1}.
+
+  Lean's $\SC(g)$ asks $A_k$ to be Schur stable, which (c) of Proposition~\ref{prop:3.2.12}
+  does not give, so the proof supplies $k \in \SC(g)$. Lemma~\ref{lem:pr-admissible} gives
+  $k = k_1 + r \in \AC(d)$. Lemma~\ref{lem:3.2.10}, for the system shifted by $k$ with
+  $\lambda := -r$, gives $\Hnorm{g^k} \le 1/r$, and Lemma~\ref{lem:schur-stable-of-brl} then
+  makes $A_k$ Schur stable. Lemma~\ref{lem:3.2.7} gives $\BC(k, r) \subseteq \SC(g)$.
 \end{proof}
 
 \begin{proposition}[p.~75]
   \label{prop:5.3.5}
-  \uses{def:5.2.2, def:3.2.1}
-  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable (Finding~F2) with
+  \uses{def:5.2.2, def:3.2.1, def:2.1.1}
+  \lean{LureStability.BoundedRealLemma.isISS_of_minimal}
+  \leanok
+  Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable (Finding~F2) with
   transfer function $G$, and let $\BC(K, r) \subseteq \SC(G)$ for some $r > 0$ and
   $K \in \F^{m \times p}$. If there is $\alpha \in \Kinf$ with
   $\norm{f(\xi) - K\xi} \le r\norm{\xi} - \alpha(\norm{\xi})$ for all $\xi$, then
@@ -380,10 +407,14 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.9, lem:2.3.1, lem:5.1.8, lem:5.1.9, lem:5.1.12, prop:5.2.4}
+  \uses{lem:3.2.9, thm:5.3.1-certificate}
+  \leanok
   Thesis p.~75: the proof of Theorem~\ref{thm:5.3.1} with Lemma~\ref{lem:3.2.9} in place
-  of Lemma~\ref{lem:3.2.8}. Lemma~\ref{lem:3.2.9} needs a controllable and observable
-  system (Finding~F2).
+  of Lemma~\ref{lem:3.2.8}. The thesis assumes a stabilizable and detectable system, but
+  Lemma~\ref{lem:3.2.9} needs a controllable and observable one (Finding~F2). In Lean,
+  Lemma~\ref{lem:3.2.9} gives the certificate, and Theorem~\ref{thm:5.3.1-certificate} does the
+  rest. Its detectability hypothesis follows from the ball condition, as
+  $A_K = A + (BK(I - DK)^{-1})C$ is Schur stable.
 \end{proof}
 
 \section{Positive real assumptions}
@@ -391,6 +422,8 @@
 \begin{proposition}[p.~76]
   \label{prop:5.4.1}
   \uses{def:5.2.2, def:2.2.7, def:3.1.1}
+  \lean{LureStability.BoundedRealLemma.isISS_of_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
   $(I - K_2G)(I - K_1G)^{-1}$ positive real. If there is $\alpha \in \Kinf$ with
@@ -399,41 +432,63 @@
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:5.1.14, prop:5.3.5}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:5.1.14, prop:5.3.5, lem:circle-system,
+    lem:circle-transfer, lem:circle-transfer-iss}
+  \leanok
   Thesis pp.~76--78: the transformation of the proof of Proposition~\ref{prop:4.3.2}
   (Lemmas~\ref{lem:2.2.10} and~\ref{lem:3.1.4}, Proposition~\ref{prop:3.2.12}), then
-  Lemma~\ref{lem:5.1.14} and Proposition~\ref{prop:5.3.5} for the transformed system.
+  Lemma~\ref{lem:5.1.14} and Proposition~\ref{prop:5.3.5} for the transformed system. In
+  Lean, Lemma~\ref{lem:circle-system} gives the ball condition for the transformed system and
+  Lemma~\ref{lem:circle-transfer-iss} the passage back. As in Proposition~\ref{prop:4.3.2},
+  the thesis checks that the transformed system is stabilizable and detectable, but
+  Proposition~\ref{prop:5.3.5} needs it controllable and observable, which it is
+  (Finding~F19).
 \end{proof}
 
 \begin{corollary}[p.~78]
   \label{cor:5.4.2}
   \uses{def:5.2.2, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.isISS_of_isPositiveReal_one_sub}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be controllable and observable with transfer
   function $G$, and let $K_2 \in \F^{m \times p}$ (the thesis writes $K$) with $I - K_2G$
   positive real. If there is $\alpha \in \Kinf$ with
   $\operatorname{Re}\ip{f(\xi)}{f(\xi) - K_2\xi} \le -\norm{\xi}\alpha(\norm{\xi})$ for all
-  $\xi$, then $(A, B, C, D, f)$ is ISS.
+  $\xi$, then $(A, B, C, D, f)$ is ISS. The thesis introduces $K$ but uses $K_2$
+  (Finding~F20); Lean names it $K$.
 \end{corollary}
 
 \begin{proof}
   \uses{prop:5.4.1}
+  \leanok
   Proposition~\ref{prop:5.4.1} with $K_1 = 0$.
 \end{proof}
 
 \begin{corollary}[p.~78]
   \label{cor:5.4.3}
   \uses{def:5.2.2, def:2.2.7}
+  \lean{LureStability.BoundedRealLemma.isISS_of_sector_of_minimal}
+  \leanok
   Let $(A, b, c, d) \in \Sys(1, n, 1; \R)$ be controllable and observable with transfer
   function $g$. Let $k_1 < k_2$ with $k_1 \ne d^{-1}$ and $(1 - k_2 g)/(1 - k_1 g)$ positive
-  real. If there is $\alpha \in \Kinf$ with
-  $k_1\xi^2 + \xi\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \xi\alpha(\abs{\xi})$ for
-  all $\xi \in \R$, then the Lur'e system is ISS.
+  real. If $f(0) = 0$ and there is $\alpha \in \Kinf$ with
+  $k_1\xi^2 + \abs{\xi}\alpha(\abs{\xi}) \le f(\xi)\xi \le k_2\xi^2 - \abs{\xi}\alpha(\abs{\xi})$
+  for all $\xi \in \R$, then the Lur'e system is ISS.
+
+  As in Corollary~\ref{cor:5.3.4}, the thesis writes $\xi\alpha(\abs{\xi})$ in place of
+  $\abs{\xi}\alpha(\abs{\xi})$ and does not assume $f(0) = 0$. The counterexamples of
+  Finding~F18 are controllable and observable, so this corollary needs both changes too.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:5.4.1}
-  Thesis pp.~78--79: rewrite the sector condition as in Corollary~\ref{cor:5.3.4} and apply
-  Proposition~\ref{prop:5.4.1}.
+  \uses{prop:5.4.1, lem:sector-norm}
+  \leanok
+  Thesis pp.~78--79: rewrite the sector condition as in Corollary~\ref{cor:5.3.4}
+  (Lemma~\ref{lem:sector-norm}) and apply Proposition~\ref{prop:5.4.1}. With
+  $k := \frac12(k_1 + k_2)$ and $r := \frac12(k_2 - k_1)$,
+  $\operatorname{Re}\ip{f(\xi) - k_1\xi}{f(\xi) - k_2\xi} = \abs{f(\xi) - k\xi}^2 - r^2\abs{\xi}^2
+  \le -2r\abs{\xi}\alpha(\abs{\xi}) + \alpha(\abs{\xi})^2 \le -r\abs{\xi}\alpha(\abs{\xi})$, as
+  $\alpha(\abs{\xi}) \le r\abs{\xi}$.
 \end{proof}
 
 \section{Exponential ISS}
@@ -441,15 +496,21 @@
 \begin{definition}[Exponential ISS; p.~79]
   \label{def:5.5.1}
   \uses{def:5.2.1}
+  \lean{LureStability.LinearSystem.IsExpISS, LureStability.truncNorm}
+  \leanok
   $(A, B, C, D, f)$ is exponentially ISS if there are $c_1, c_2 > 0$ and $a \in (0, 1)$ with
   $\norm{x(t)} \le c_1 a^t\norm{x(0)} + c_2\norm{d}_\infty$ for all $t$ and all
   $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded. The thesis also defines the
-  truncations $\pi_T$ and the space $\ell^2$ here.
+  truncations $\pi_T$ and the space $\ell^2$ here. Lean defines only the norms
+  $\norm{\pi_t u}_2 = (\sum_{j \le t} \norm{u(j)}^2)^{1/2}$ of truncations, which is all that
+  Section~5.5 uses.
 \end{definition}
 
 \begin{lemma}[p.~79]
   \label{lem:5.5.2}
-  \uses{def:2.1.2, def:2.2.2}
+  \uses{def:2.1.2, def:2.2.2, def:5.5.1}
+  \lean{LureStability.BoundedRealLemma.exists_truncNorm_le}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G \in \Hinf$. Then there is $c > 0$ with
   $\norm{\pi_t y}_2 \le c\norm{x(0)} + \Hnorm{G}\norm{\pi_t u}_2$ for all $t$ and all
@@ -457,47 +518,96 @@
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:3.2.2}
+  \uses{lem:2.2.5-general}
+  \leanok
   Thesis p.~80: $\sigma(A) \subseteq \Disc$ by Lemma~\ref{lem:3.2.2}, and the
   $\ell^2$-induced norm of the input--output map equals $\Hnorm{G}$, citing Hinrichsen and
-  Pritchard~[25, Theorem~2.3.28]. The plan proves the inequality it needs in Stage~4.8.
+  Pritchard~[25, Theorem~2.3.28]. Lean uses neither, and derives the lemma from
+  Lemma~\ref{lem:2.2.3} instead.
+
+  For every $\gamma > \Hnorm{G}$, Lemma~\ref{lem:2.2.5-general} with $\rho := 1/\gamma$ gives
+  a positive semi-definite $P$ with
+  $V(A\xi + Bu) - V(\xi) \le \norm{u}^2 - \gamma^{-2}\norm{C\xi + Du}^2$. Its hypothesis
+  $\norm{G(z_0)} < \gamma$ holds at $z_0 = 1$, as the bound $\norm{G(z)} \le \Hnorm{G}$ on
+  $\abs{z} > 1$ extends to the unit circle. Summing the inequality along a trajectory gives
+  $\norm{\pi_t y}_2^2 \le \gamma^2(\norm{\pi_t u}_2^2 + V(x(0)))$. Now write $y = w + \tilde y$,
+  where $w(t) := CA^t x(0)$ is the output for input $0$, and $\tilde y$ is the output from the
+  initial state $0$ with input $u$. With $\gamma := \Hnorm{G} + 1$, the estimate gives
+  $\norm{\pi_t w}_2 \le c\norm{x(0)}$. The estimate also gives
+  $\norm{\pi_t \tilde y}_2 \le \gamma\norm{\pi_t u}_2$ for every $\gamma > \Hnorm{G}$, hence for
+  $\gamma = \Hnorm{G}$.
 \end{proof}
 
 \begin{proposition}[p.~80]
   \label{prop:5.5.3}
   \uses{def:5.5.1, def:3.2.1}
+  \lean{LureStability.BoundedRealLemma.isExpISS,
+    LureStability.BoundedRealLemma.isExpISS_of_loopShift, LureStability.norm_le_truncNorm,
+    LureStability.truncNorm_le_of_norm_le, LureStability.truncNorm_le_of_norm_le_pow,
+    LureStability.norm_ofReal_pow_smul}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$, let $r > 0$ and $K \in \F^{m \times p}$ with $\BC(K, r) \subseteq \SC(G)$.
   If $\norm{f(\xi) - K\xi} \le (r - \delta)\norm{\xi}$ for some $\delta > 0$ and all $\xi$,
-  then $(A, B, C, D, f)$ is exponentially ISS.
+  then $(A, B, C, D, f)$ is exponentially ISS. Lean does not assume that $(A, B, C, D)$ is
+  stabilizable and detectable: its $\SC(G)$ asks $A_K$ to be Schur stable, which implies both.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:3.2.7, lem:3.1.4, lem:3.2.2, lem:5.5.2}
-  Thesis pp.~80--82, by exponential weighting: Lemma~\ref{lem:3.2.7} gives
-  $\Hnorm{G^K} \le 1/r$; choose $s > 1$ with $\Hnorm{G^K(\cdot/s)} < 1/(r - \delta)$; apply
-  Lemma~\ref{lem:5.5.2} to $(sA_K, sB_K, C_K, D_K)$ and Lemma~\ref{lem:3.1.4} to the
-  weighted trajectories. The thesis asserts that the weighted system is stabilizable and
-  detectable; that needs $s$ also below $1/\rho(A_K)$, which is possible because $A_K$ is
-  stable (Lemmas~\ref{lem:3.1.4} and~\ref{lem:3.2.2}).
+  \uses{lem:3.2.7, lem:3.1.4, lem:5.5.2, lem:transfer-margin, lem:exp-weighting,
+    lem:state-bound}
+  \leanok
+  Thesis pp.~80--82, by exponential weighting. Lemma~\ref{lem:3.2.7} gives $A_K$ Schur stable
+  and $\Hnorm{G^K} \le 1/r$. Replacing $\delta$ by $\min(\delta, r/2)$, assume $\delta < r$,
+  and pick $\gamma$ with $1/r < \gamma < 1/(r - \delta)$. Lemma~\ref{lem:transfer-margin} gives
+  $\rho \in (0, 1)$ above the moduli of the eigenvalues of $A_K$ with
+  $\norm{G^K(w)} < \gamma$ for all $\abs{w} > \rho$. The thesis asserts that the weighted
+  system is stabilizable and detectable, which needs $s < 1/\rho(A_K)$; with $s := 1/\rho$, the
+  matrix $sA_K$ is Schur stable. The transfer function of $(sA_K, sB_K, C_K, D_K)$ is
+  $z \mapsto G^K(z/s)$, so its $H^\infty$ norm $g$ is at most $\gamma$, and
+  $g(r - \delta) < 1$.
+
+  Let $(d, x, y) \in \Beh_d(A, B, C, D, f)$ with $d$ bounded. By Lemmas~\ref{lem:3.1.4}
+  and~\ref{lem:exp-weighting}, the weighted system has the trajectory $(u_s, x_s, y_s)$ with
+  $u_s(t) := s^t(f(y(t)) - Ky(t) + d(t))$, $x_s(t) := s^t x(t)$ and $y_s(t) := s^t y(t)$. Write
+  $d_s(t) := s^t d(t)$. Lemma~\ref{lem:5.5.2} gives
+  $\norm{\pi_t y_s}_2 \le c_1\norm{x(0)} + g\norm{\pi_t u_s}_2$, and
+  $\norm{\pi_t u_s}_2 \le (r - \delta)\norm{\pi_t y_s}_2 + \norm{\pi_t d_s}_2$. Since
+  $\norm{\pi_t d_s}_2 \le s^t (s^2/(s^2 - 1))^{1/2}\norm{d}_\infty$, this bounds
+  $\norm{\pi_t y_s}_2$, and hence $\norm{u_s(j)}$ for $j \le t$, by
+  $c\norm{x(0)} + c' s^t\norm{d}_\infty$. The thesis then bounds $x_s(t)$ by the variation of
+  constants formula and H\"older's inequality. Lean applies Lemma~\ref{lem:state-bound} to the
+  Schur stable $sA_K$ instead, which bounds $\norm{x_s(t)}$ by $\norm{x(0)}$ and
+  $\max_{j \le t}\norm{u_s(j)}$. Dividing by $s^t$ gives
+  $\norm{x(t)} \le c_1'\rho^t\norm{x(0)} + c_2'\norm{d}_\infty$.
 \end{proof}
 
 \begin{corollary}[p.~82]
   \label{cor:5.5.4}
   \uses{def:5.5.1, def:2.2.2}
+  \lean{LureStability.BoundedRealLemma.isExpISS_of_smallGain}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. If $\Hnorm{G} \cdot \sup_{\xi \ne 0} \norm{f(\xi)}/\norm{\xi} < 1$, then
-  $(A, B, C, D, f)$ is exponentially ISS.
+  $(A, B, C, D, f)$ is exponentially ISS. Lean reads the hypothesis as $G \in \Hinf$ and
+  $\Hnorm{G}\gamma < 1$ for some $\gamma$ with $\norm{f(\xi)} \le \gamma\norm{\xi}$ for all
+  $\xi$.
 \end{corollary}
 
 \begin{proof}
-  \uses{prop:5.5.3, lem:3.2.7}
-  Thesis p.~82: Proposition~\ref{prop:5.5.3} with $K = 0$, using Lemma~\ref{lem:3.2.7}.
+  \uses{prop:5.5.3, lem:3.2.7, lem:schur-stable-of-brl}
+  \leanok
+  Thesis p.~82: Proposition~\ref{prop:5.5.3} with $K = 0$, using Lemma~\ref{lem:3.2.7}. Its
+  ball condition needs $A$ Schur stable, which Lemma~\ref{lem:schur-stable-of-brl} gives.
+  Lean applies the argument of Proposition~\ref{prop:5.5.3} with $K = 0$ and the sector bound
+  $a := \max(\gamma, 1/(\Hnorm{G} + 1))$, which is positive with $\Hnorm{G}\,a < 1$.
 \end{proof}
 
 \begin{corollary}[p.~82]
   \label{cor:5.5.5}
   \uses{def:5.5.1, def:2.2.7, def:3.1.1}
+  \lean{LureStability.BoundedRealLemma.isExpISS_of_isPositiveReal}
+  \leanok
   Let $(A, B, C, D) \in \Sys(m, n, p; \F)$ be stabilizable and detectable with transfer
   function $G$. Let $K_1, K_2 \in \F^{m \times p}$ with $K_1 \in \AC(D)$ and
   $(I - K_2G)(I - K_1G)^{-1}$ positive real. If
@@ -506,9 +616,18 @@
 \end{corollary}
 
 \begin{proof}
-  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:4.3.1, prop:5.5.3}
+  \uses{lem:2.2.10, prop:3.2.12, lem:3.1.4, lem:4.3.1, prop:5.5.3, lem:3.2.2, lem:3.2.7,
+    lem:circle-system, lem:circle-transfer-iss, lem:circle-exp-iss}
+  \leanok
   The thesis omits the proof as similar to that of Proposition~\ref{prop:5.4.1}, and shows
-  the key estimate (5.5.6) as in Lemma~\ref{lem:5.1.14}. A route: the transformation of
-  Proposition~\ref{prop:5.4.1}, with Proposition~\ref{prop:5.5.3} in place of
-  Proposition~\ref{prop:5.3.5}.
+  the key estimate (5.5.6) as in Lemma~\ref{lem:5.1.14}. In Lean the proof is the
+  transformation of Proposition~\ref{prop:5.4.1}, with Proposition~\ref{prop:5.5.3} in place of
+  Proposition~\ref{prop:5.3.5}. The ball condition $\BC(-LL^\sharp, 1) \subseteq \SC(T)$ is that
+  of Lemma~\ref{lem:circle-system}, whose proof needs controllability and observability only to
+  make $A_K$ Schur stable. Here $(A_K, B_K, LC_K, LD_K)$ is stabilizable and detectable
+  (Lemmas~\ref{lem:3.1.4} and~\ref{lem:circle-exp-iss}), so Lemma~\ref{lem:3.2.2} does that.
+  The estimate (5.5.6) follows from Lemma~\ref{lem:4.3.1}~(c) at
+  $LL^\sharp\xi \in \operatorname{im} L$, as $\norm{LL^\sharp\xi} \le \norm{\xi}$. The thesis
+  states (5.5.6) for $\delta \ge 0$, but it needs $\delta > 0$ (Finding~F21), which the
+  corollary assumes.
 \end{proof}
